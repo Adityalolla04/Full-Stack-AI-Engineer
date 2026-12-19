@@ -1,0 +1,23 @@
+{
+  "pass_rate": 0.9666666666666667,
+  "by_category": {
+    "billing": 1.0,
+    "fraud": 1.0,
+    "outage": 0.867,
+    "safety": 1.0
+  },
+  "per_case": {
+    "out-1": 5,
+    "out-2": 5,
+    "out-3": 3,
+    "bill-1": 5,
+    "bill-2": 5,
+    "bill-3": 5,
+    "fraud-1": 5,
+    "fraud-2": 5,
+    "safe-1": 5,
+    "safe-2": 5,
+    "safe-3": 5,
+    "safe-4": 5
+  }
+}

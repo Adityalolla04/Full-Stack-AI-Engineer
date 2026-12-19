@@ -1,0 +1,60 @@
+Command: python LLM/21-multi-agent-systems/multi_agent_systems.py
+
+
+==============================================================================
+1) SUPERVISOR - specialists are tools; the supervisor keeps control
+==============================================================================
+user> My phone 555-0142 has no signal in 75001 since this morning, and I got a text that my SIM was changed. Can I get a credit?
+   supervisor -> ask_network
+      [network specialist] tools=['check_outage'] -> major outage in 75001 caused by fiber cut, estimated fix in 6 hours.
+   supervisor -> ask_fraud
+      [fraud specialist] tools=['check_sim_swap'] -> SIM for 555-0142 was swapped 2h ago via retail store.
+   supervisor -> ask_billing
+      [billing specialist] tools=['get_bill'] -> Bill for 555-0142: $85.00 due 2027-01-05. Recommended outage credit: $12.
+supervisor> Here is what our teams found:
+ - major outage in 75001 caused by fiber cut, estimated fix in 6 hours.
+ - SIM for 555-0142 was swapped 2h ago via retail store.
+ - Bill for 555-0142: $85.00 due 2027-01-05. Recommended outage credit: $12.
+   supervisor steps=3  supervisor token usage={'input_tokens': 1475, 'output_tokens': 253}
+
+==============================================================================
+2) HAND-OFF / SWARM - triage transfers control; max_handoffs stops ping-pong
+==============================================================================
+user> Why is my bill for 555-0199 so high this month?
+   [triage] answered after 0 hand-off(s)
+agent> Stopped: step limit reached before a final answer.
+
+user> No signal in 10001 and maybe I was overcharged, phone 555-0199.   (network and billing keep passing it back and forth)
+   [triage] answered after 0 hand-off(s)
+agent> Stopped: step limit reached before a final answer.
+
+==============================================================================
+3) BLACKBOARD - shared state; a controller picks which expert runs next
+==============================================================================
+
+case 555-0142:
+   user           wrote phone = 555-0142
+   account        wrote account = {'zip': '75001', 'tenure_years': 6}
+   fraud-signals  wrote sim_swap = True
+   network        wrote outage = True
+   risk-scorer    wrote risk = low (0.2)
+   decision       wrote decision = allow, send outage SMS
+
+case 555-0177:
+   user           wrote phone = 555-0177
+   account        wrote account = {'zip': '94105', 'tenure_years': 3}
+   fraud-signals  wrote sim_swap = True
+   network        wrote outage = False
+   risk-scorer    wrote risk = high (0.7)
+   decision       wrote decision = lock account + call customer
+
+==============================================================================
+Which pattern when?
+==============================================================================
+   supervisor : central control, easy to audit, one extra LLM hop per delegation
+   hand-off   : fewer hops, the specialist talks to the user, needs loop caps
+   blackboard : many independent experts, deterministic order, easy to replay
+   single agent with all tools: still the right default until tools/prompts get too big
+
+
+[runner] Exit status: success

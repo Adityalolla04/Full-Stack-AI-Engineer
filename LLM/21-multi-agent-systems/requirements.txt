@@ -1,0 +1,6 @@
+# multi_agent_systems.py needs only the standard library (+ anthropic for USE_CLAUDE=1).
+# The CrewAI version lives in ./crewai and has its own venv:
+#   cd LLM/21-multi-agent-systems/crewai
+#   python -m venv .venv
+#   .venv\Scripts\python -m pip install -r requirements.txt
+anthropic>=0.40

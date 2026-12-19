@@ -1,0 +1,126 @@
+Command: python LLM/21-multi-agent-systems/crewai/main.py
+
+LLM mode: offline mock (subclass of crewai BaseLLM)
+Inputs: {'customer_phone': '555-0142', 'zip_code': '75001', 'complaint': 'No service since this morning, and I got a text that my SIM was changed.'}
+
+Agents: ['Network Specialist', 'Billing Specialist', 'Fraud Analyst', 'Support Lead']
+Tasks : ['network_task', 'billing_task', 'fraud_task', 'report_task']
+
+==============================================================================
+1) Process.sequential - each task runs on its own agent, outputs flow via context
+==============================================================================
+Real tool executions:
+  check_outage({'zip_code': '75001'})
+  get_bill({'phone': '555-0142'})
+  check_sim_swap({'phone': '555-0142'})
+
+--- task owned by: Network Specialist
+Outage confirmed in zip 75001: major_outage caused by fiber cut, ETA 6 hours, 1240 customers affected.
+
+--- task owned by: Billing Specialist
+Amount due $85.00, due 2027-01-05. Recommended credit: $12 (6 outage hours x $2, cap $15).
+
+--- task owned by: Fraud Analyst
+SIM swapped 2h ago via retail store. Fraud risk: low, because the swap happened in an active outage zone, so the customer was most likely trying to restore service.
+
+--- task owned by: Support Lead
+{"customer_phone": "555-0142", "outage_confirmed": true, "outage_eta_hours": 6, "fraud_risk": "low", "recommended_credit_usd": 12.0, "next_actions": ["Apply the recommended outage credit", "Keep SIM-swap monitoring on for 72h", "Send the SMS update to the customer"], "customer_sms": "We're sorry: a fiber cut is affecting service in your area. Repairs are estimated within 6 hours. We've added a credit to your bill."}
+
+Final structured output (Task.output_pydantic = CaseReport):
+{
+  "customer_phone": "555-0142",
+  "outage_confirmed": true,
+  "outage_eta_hours": 6,
+  "fraud_risk": "low",
+  "recommended_credit_usd": 12.0,
+  "next_actions": [
+    "Apply the recommended outage credit",
+    "Keep SIM-swap monitoring on for 72h",
+    "Send the SMS update to the customer"
+  ],
+  "customer_sms": "We're sorry: a fiber cut is affecting service in your area. Repairs are estimated within 6 hours. We've added a credit to your bill."
+}
+
+Token usage reported by CrewAI: total=5486 prompt=5164 completion=322 requests=7 (estimated by the offline mock)
+
+==============================================================================
+2) Same crew, different inputs (no outage -> SIM swap is high risk)
+==============================================================================
+Real tool executions:
+  check_outage({'zip_code': '94105'})
+  get_bill({'phone': '555-0177'})
+  check_sim_swap({'phone': '555-0177'})
+
+--- task owned by: Network Specialist
+No known outage in zip 94105.
+
+--- task owned by: Billing Specialist
+Amount due $160.00, due 2027-01-02. Recommended credit: $0 (0 outage hours x $2, cap $15).
+
+--- task owned by: Fraud Analyst
+SIM swapped 1h ago via online. Fraud risk: high, because no outage explains the swap.
+
+--- task owned by: Support Lead
+{"customer_phone": "555-0177", "outage_confirmed": false, "outage_eta_hours": null, "fraud_risk": "high", "recommended_credit_usd": 0.0, "next_actions": ["Lock the account and require ID verification", "Reverse the SIM swap pending verification", "Call the customer on their verified backup number"], "customer_sms": "For your security we paused changes to your line. Please visit a store with photo ID or call us from your backup number."}
+
+Final structured output (Task.output_pydantic = CaseReport):
+{
+  "customer_phone": "555-0177",
+  "outage_confirmed": false,
+  "outage_eta_hours": null,
+  "fraud_risk": "high",
+  "recommended_credit_usd": 0.0,
+  "next_actions": [
+    "Lock the account and require ID verification",
+    "Reverse the SIM swap pending verification",
+    "Call the customer on their verified backup number"
+  ],
+  "customer_sms": "For your security we paused changes to your line. Please visit a store with photo ID or call us from your backup number."
+}
+
+Token usage reported by CrewAI: total=5302 prompt=5014 completion=288 requests=7 (estimated by the offline mock)
+
+==============================================================================
+3) Process.hierarchical - a manager LLM delegates each task to a coworker
+==============================================================================
+Real tool executions:
+  check_outage({'zip_code': '75001'})
+  get_bill({'phone': '555-0142'})
+  check_sim_swap({'phone': '555-0142'})
+Manager delegations:
+  manager -> Network Specialist: Customer 555-0142 in zip 75001 reports: "No service since this morning...
+  manager -> Billing Specialist: Pull the current bill for 555-0142. Using the outage findings, recomme...
+  manager -> Fraud Analyst: Check whether the SIM for 555-0142 was recently swapped. Combine that ...
+  manager -> Support Lead: Write the final case report for 555-0142 using ALL specialist findings...
+
+--- task owned by: Crew Manager
+Outage confirmed in zip 75001: major_outage caused by fiber cut, ETA 6 hours, 1240 customers affected.
+
+--- task owned by: Crew Manager
+Amount due $85.00, due 2027-01-05. Recommended credit: $12 (6 outage hours x $2, cap $15).
+
+--- task owned by: Crew Manager
+SIM swapped 2h ago via retail store. Fraud risk: low, because the swap happened in an active outage zone, so the customer was most likely trying to restore service.
+
+--- task owned by: Crew Manager
+{"customer_phone": "555-0142", "outage_confirmed": true, "outage_eta_hours": 6, "fraud_risk": "low", "recommended_credit_usd": 12.0, "next_actions": ["Apply the recommended outage credit", "Keep SIM-swap monitoring on for 72h", "Send the SMS update to the customer"], "customer_sms": "We're sorry: a fiber cut is affecting service in your area. Repairs are estimated within 6 hours. We've added a credit to your bill."}
+
+Final structured output (Task.output_pydantic = CaseReport):
+{
+  "customer_phone": "555-0142",
+  "outage_confirmed": true,
+  "outage_eta_hours": 6,
+  "fraud_risk": "low",
+  "recommended_credit_usd": 12.0,
+  "next_actions": [
+    "Apply the recommended outage credit",
+    "Keep SIM-swap monitoring on for 72h",
+    "Send the SMS update to the customer"
+  ],
+  "customer_sms": "We're sorry: a fiber cut is affecting service in your area. Repairs are estimated within 6 hours. We've added a credit to your bill."
+}
+
+Token usage reported by CrewAI: total=14817 prompt=13717 completion=1100 requests=15 (estimated by the offline mock)
+
+
+[runner] Exit status: success

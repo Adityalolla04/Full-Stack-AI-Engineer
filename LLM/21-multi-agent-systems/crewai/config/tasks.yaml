@@ -1,0 +1,38 @@
+# Tasks = WHAT must be done. Each entry becomes crewai.Task(config=...).
+# description     -> the instruction given to the agent (inputs are interpolated)
+# expected_output -> the shape/quality bar of the answer (the agent sees it)
+# agent           -> default owner (used in Process.sequential)
+# context         -> set in tasks.py: outputs of earlier tasks passed in as input
+
+network_task:
+  description: >
+    Customer {customer_phone} in zip {zip_code} reports: "{complaint}".
+    Check the outage map for zip {zip_code} and report status, cause and ETA.
+  expected_output: >
+    One paragraph: outage yes/no, cause, ETA in hours, number of affected customers.
+  agent: network_specialist
+
+billing_task:
+  description: >
+    Pull the current bill for {customer_phone}. Using the outage findings, recommend
+    a credit of 2 USD per outage hour, capped at 15 USD.
+  expected_output: >
+    Amount due, due date, recommended credit in USD and a one-line justification.
+  agent: billing_specialist
+
+fraud_task:
+  description: >
+    Check whether the SIM for {customer_phone} was recently swapped. Combine that
+    with the outage findings to rate account-takeover risk as low, medium or high.
+  expected_output: >
+    SIM swap facts, the risk rating and the reason for it.
+  agent: fraud_analyst
+
+report_task:
+  description: >
+    Write the final case report for {customer_phone} using ALL specialist findings.
+    Return ONLY JSON matching the CaseReport schema.
+  expected_output: >
+    A CaseReport JSON object: customer_phone, outage_confirmed, outage_eta_hours,
+    fraud_risk, recommended_credit_usd, next_actions, customer_sms.
+  agent: support_lead

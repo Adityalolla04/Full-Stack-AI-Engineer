@@ -1,0 +1,4 @@
+# Tested with crewai 1.15.54 on Python 3.12 (Windows).
+crewai==1.15.54
+# For real Claude via CrewAI's native Anthropic provider:
+#   pip install "crewai[anthropic]==1.15.54"

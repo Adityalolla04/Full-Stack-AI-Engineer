@@ -1,0 +1,97 @@
+Command: python LLM/22-agent-orchestration/agent_orchestration.py
+
+
+==============================================================================
+A1) Prompt chaining with gates
+==============================================================================
+input: 'Customer in 75001 says nothing works'
+  step 1 extract -> {'zip_code': '75001'}
+  step 2 draft   -> Service alert for 75001: fiber cut is affecting service. Crews are working on it; estimated restore in about 6 hours.
+  step 3 sms     -> Alert 75001: fiber cut is affecting service. estimated restore in about 6 hours. (80 chars)
+  chain complete
+input: 'Customer in 30301 says data is slow'
+  step 1 extract -> {'zip_code': '30301'}
+  gate failed: no known outage for 30301 -> stop, no LLM calls wasted
+
+==============================================================================
+A2) Routing - classify once, then a specialised flow
+==============================================================================
+  My bill has a $20 charge I don't know                => billing  -> billing flow: get_bill + credit policy (cheaper model is fine)
+  No signal at home since 8am                          => network  -> network flow: check_outage + ETA
+  Someone swapped my SIM, I think I'm hacked           => fraud    -> fraud flow: lock account, strongest model, human review
+  How do I set up voicemail?                           => general  -> FAQ flow: retrieval over help articles
+
+==============================================================================
+A3) Parallelization - sectioning with asyncio.gather
+==============================================================================
+  outage {"zip_code": "75001", "status": "major_outage", "cause": "fiber cut", "eta_hours": 6, "aff
+  bill   {"phone": "555-0142", "amount_due": 85.0, "due_date": "2027-01-05", "line_items": [["Unlim
+  sim    {"phone": "555-0142", "swapped": true, "hours_ago": 2, "channel": "retail store"}
+  3 checks in 66 ms (sequential would be ~150 ms)
+
+==============================================================================
+A3) Parallelization - voting (5 noisy judges, majority wins)
+==============================================================================
+  votes=['fraud', 'fraud', 'legit', 'fraud', 'fraud'] -> fraud (4/5)
+  one judge is wrong 30% of the time; a majority of 5 is wrong 16.3% (if errors are independent - real LLM samples are correlated, so gains are smaller)
+
+==============================================================================
+A4) Orchestrator-workers - the plan is decided at runtime
+==============================================================================
+  orchestrator planned 3 sub-tasks (decided at runtime): [{'worker': 'outage_report', 'zip_code': '75001'}, {'worker': 'outage_report', 'zip_code': '10001'}, {'worker': 'outage_report', 'zip_code': '94105'}]
+    worker[outage_report] 75001: major_outage, ETA 6h
+    worker[outage_report] 10001: degraded, ETA 2h
+    worker[outage_report] 94105: no_known_issue
+  Regional summary: 75001: major_outage, ETA 6h | 10001: degraded, ETA 2h | 94105: no_known_issue
+
+==============================================================================
+A5) Evaluator-optimizer - generate, critique, repeat (round cap 4)
+==============================================================================
+  round 1: Your service is down. We guarantee it will be fixed soon!!! Thank you ...
+           evaluator -> {'pass': False, 'problems': ['too long (179 chars > 160)', "contains a promise ('guarantee')", 'missing the ETA', 'missing opt-out text']}
+  round 2: Your service is down due to a fiber cut. We guarantee a fix in 6 hours...
+           evaluator -> {'pass': False, 'problems': ["contains a promise ('guarantee')", 'missing opt-out text']}
+  round 3: Outage in 75001 (fiber cut). Estimated fix: 6 hours. Reply STOP to opt...
+           evaluator -> {'pass': True, 'problems': []}
+  final SMS: Outage in 75001 (fiber cut). Estimated fix: 6 hours. Reply STOP to opt out.
+
+==============================================================================
+B) Mini state graph - retries, checkpoints, conditional edges, human-in-the-loop
+==============================================================================
+
+thread A: small credit, flaky outage API (retries with backoff + jitter)
+   step 1: classify       update={'intent': 'network'}  -> next=lookup_outage
+     ! lookup_outage attempt 1 failed (outage API timeout); backoff 20 ms + jitter -> sleep 21 ms
+     ! lookup_outage attempt 2 failed (outage API timeout); backoff 40 ms + jitter -> sleep 31 ms
+   step 2: lookup_outage  update={'outage_hours': 6}  -> next=compute_credit
+   step 3: compute_credit update={'credit': 10.0}  -> next=approval
+   step 4: approval       update={'approved': True}  -> next=apply_credit
+   step 5: apply_credit   update={'credit_id': 'CR-0001'}  -> next=reply
+   step 6: reply          update={'reply': 'Applied $10.00 credit (CR-0001).'}  -> next=__end__
+   final reply: Applied $10.00 credit (CR-0001).
+
+thread B: $25 credit needs a human (> $15 threshold)
+   step 1: classify       update={'intent': 'network'}  -> next=lookup_outage
+   step 2: lookup_outage  update={'outage_hours': 2}  -> next=compute_credit
+   step 3: compute_credit update={'credit': 25.0}  -> next=approval
+   INTERRUPT at 'approval': Approve a $25.00 credit for 555-0199?
+   paused: Approve a $25.00 credit for 555-0199?   (state is saved; the process could even restart)
+   ... supervisor clicks APPROVE ...
+   resuming thread B at node 'approval' (checkpoint step 3)
+   step 4: approval       update={'approved': True}  -> next=apply_credit
+   step 5: apply_credit   update={'credit_id': 'CR-0002'}  -> next=reply
+   step 6: reply          update={'reply': 'Applied $25.00 credit (CR-0002).'}  -> next=__end__
+   final reply: Applied $25.00 credit (CR-0002).
+
+thread C: billing question takes the other branch
+   step 1: classify       update={'intent': 'billing'}  -> next=reply
+   step 2: reply          update={'reply': 'Routed to the general queue.'}  -> next=__end__
+   final reply: Routed to the general queue.
+
+checkpoint history (time travel / audit):
+   thread A: classify@1 -> lookup_outage@2 -> compute_credit@3 -> approval@4 -> apply_credit@5 -> reply@6
+   thread B: classify@1 -> lookup_outage@2 -> compute_credit@3 -> approval(paused)@3 -> approval@4 -> apply_credit@5 -> reply@6
+   thread C: classify@1 -> reply@2
+
+
+[runner] Exit status: success
