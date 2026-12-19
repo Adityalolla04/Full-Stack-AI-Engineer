@@ -1,15 +1,13 @@
 # 22. Agent Orchestration (Workflows and State Graphs)
 
-## In simple words
-
-Orchestration is the **control flow around LLM calls**: which call happens first, what is checked between steps, what runs in parallel, when to loop, when to stop, how to survive a crash, and when to ask a human. There is a spectrum:
+Orchestration defines the **control flow around LLM calls**: which steps run, what is checked between them, which tasks can run in parallel, when to retry or stop, how state survives a failure, and when a person must approve an action. Most systems combine deterministic workflows with smaller agentic steps:
 
 - **Workflows** – *your code* decides the path; LLMs fill in steps. Predictable, testable, cheap.
 - **Agents** – *the model* decides the path in a loop with tools. Flexible, but harder to predict.
 
-Most production systems are workflows with small agentic pieces inside.
+In practice, many production systems use a workflow for the overall process and let an agent handle only the steps that need flexible reasoning.
 
-## Real-world example
+## Example: handling an outage credit
 
 A telecom outage desk: extract the zip code → check the outage API → draft a notice → shorten it to an SMS, with **gates** so a bad step stops the chain early. Credits run through a **state graph**: classify → look up the outage (the API is flaky, so retry with backoff) → compute the credit → if it is over **$15, pause for a supervisor** → resume exactly where it stopped → apply the credit → reply.
 
@@ -20,7 +18,7 @@ python LLM/22-agent-orchestration/agent_orchestration.py               # offline
 USE_CLAUDE=1 python LLM/22-agent-orchestration/agent_orchestration.py  # real Claude for the LLM steps
 ```
 
-## Part A – the five workflow patterns
+## Part A: workflow patterns
 
 These are the building blocks from Anthropic's *Building effective agents*.
 
@@ -33,7 +31,7 @@ These are the building blocks from Anthropic's *Building effective agents*.
 | **Orchestrator-workers** | An LLM plans sub-tasks *at runtime*, workers execute, a synthesiser merges | Number/kind of sub-tasks is not known in advance | plan one worker per zip mentioned, then a regional summary |
 | **Evaluator-optimizer** | Generator writes, evaluator critiques against criteria, loop with a round cap | Clear evaluation criteria and iterative refinement helps | SMS must be ≤160 chars, have the ETA, no "guarantee", include opt-out; passes in round 3 |
 
-## Part B – a mini LangGraph from scratch
+## Part B: a small state graph
 
 | Concept | What it means | In the code |
 |---|---|---|
@@ -68,15 +66,9 @@ Why it matters: an agent that waits hours for a human approval cannot keep a Pyt
 - Lost state on crash or deploy → checkpoint after each node; resume by `thread_id`.
 - Human approval with stale data → re-validate state on resume.
 
-## Production checklist
+## Production considerations
 
-- [ ] Each step has a typed input/output and a gate (schema, grounding, business rule)
-- [ ] Timeouts on every LLM/tool call; retries only for transient errors, with backoff + jitter
-- [ ] Idempotency keys on side effects
-- [ ] Checkpointing to a durable store; resumable by `thread_id`
-- [ ] Human-in-the-loop for money, account changes, low-confidence cases
-- [ ] Caps: rounds, steps, tokens, wall-clock
-- [ ] Tracing of each node (see section 25) and evals per step and end-to-end
+Give each step a defined input and output, then validate its schema, grounding, or business rules before continuing. Set timeouts for model and tool calls; retry only transient failures, using backoff and jitter. Make side effects idempotent and checkpoint state in durable storage so a run can resume by `thread_id`. Add human review for financial actions, account changes, and uncertain cases. Bound the number of rounds and steps, token use, and wall-clock time. Trace each node and evaluate both individual steps and the complete workflow.
 
 ## Tools and frameworks
 
@@ -99,9 +91,9 @@ Exponential backoff gives a failing dependency time to recover; jitter randomise
 **5. When would you use orchestrator-workers instead of parallel sectioning?**
 Sectioning is for sub-tasks you know in advance (always check outage, bill and SIM). Orchestrator-workers is for when the sub-tasks depend on the input — e.g. a report covering however many regions the user mentions — so an LLM plans them at runtime.
 
-## Key takeaway
+## Key idea
 
-Orchestration turns unreliable single calls into reliable systems: **gates between steps, routing, parallelism, bounded loops, retries with backoff, checkpoints, and human approval** — mostly plain, deterministic code around the model.
+Orchestration makes a sequence of model and tool calls easier to control. Gates, routing, bounded loops, transient-error retries, checkpoints, and human approval let deterministic application code manage the parts that should not be left to the model.
 
 ## Captured output
 

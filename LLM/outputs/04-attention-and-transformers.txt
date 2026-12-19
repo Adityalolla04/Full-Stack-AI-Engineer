@@ -1,0 +1,19 @@
+Attention output shape: (10, 64)
+Multi-head attention output shape: (10, 64)
+Positional encoding shape: (10, 512)
+Transformer encoder error: operands could not be broadcast together with shapes (10,512) (1,64) 
+Transformer decoder error: operands could not be broadcast together with shapes (10,512) (1,64) 
+Layer norm output shape: (10, 512)
+Embedding output shape: (5, 512)
+Attention stats: {'mean': 0.1, 'max': 0.2360897381235945, 'min': 0.0037798393927062053, 'std': 0.053857239125457985}
+Causal mask shape: (5, 5)
+Transformer stack error: operands could not be broadcast together with shapes (10,512) (1,64) 
+
+======================================================================
+ATTENTION AND TRANSFORMERS - ALL TESTS COMPLETED
+======================================================================
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\04-attention-and-transformers\attention_and_transformers.py
+
+
+
+[runner] Exit status: success

@@ -1,0 +1,19 @@
+Next word after 'the': {'cat': 0.25, 'mat': 0.5, 'dog': 0.25}
+P(sun | rain) = 0.4000
+Label for 'cat': NOUN
+Most likely state sequence: ['Sunny', 'Rainy', 'Rainy']
+RNN processed 3 timesteps
+Seq2Seq decoded 2 outputs
+Attention output shape: (5,)
+Sequence probability: 0.400000
+Generated 2 sequences
+Sequence loss: 2.1529
+
+======================================================================
+PROBABILISTIC NLP AND SEQUENCE MODELS - ALL TESTS COMPLETED
+======================================================================
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\03-probabilistic-nlp-and-sequence-models\probabilistic_nlp.py
+
+
+
+[runner] Exit status: success

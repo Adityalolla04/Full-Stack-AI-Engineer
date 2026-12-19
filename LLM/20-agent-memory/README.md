@@ -1,8 +1,6 @@
 # 20. Agent Memory
 
-## In simple words
-
-An LLM is **stateless**: each API call only knows what is inside that request. "Memory" is everything *your code* does to decide what goes into the context window on each turn — what to keep verbatim, what to summarise, what to store outside the prompt, and what to pull back in when it becomes relevant.
+An LLM call is **stateless**: the model only sees the context included in that request. What we call an agent's memory is the surrounding application's work: deciding what conversation history to keep, what to summarize, which facts to store outside the prompt, and what to retrieve for a later turn.
 
 ## Real-world example
 
@@ -17,7 +15,7 @@ USE_CLAUDE=1 python LLM/20-agent-memory/agent_memory.py  # real Claude (needs AN
 
 Standard library only. Shared building blocks (fake telecom tools, `run_agent` loop, `MockLLM`/`ClaudeLLM`) live in [`../common.py`](../common.py).
 
-## The four memory types (know these cold)
+## Four kinds of memory
 
 | Type | Human analogy | What it stores | Where it lives | In the code |
 |---|---|---|---|---|
@@ -42,7 +40,7 @@ score = w_sim * cosine(query, memory) + w_rec * 0.5^(age / half_life) + w_imp * 
 
 From *Generative Agents* (Park et al., 2023). Similarity alone fails: *"what's my plan?"* matches both the old *"plan: Basic"* and the new *"plan: Unlimited"*. **Recency** breaks ties; **importance** stops rare-but-critical facts (a fraud flag) being buried by chit-chat. The demo prints the score breakdown so you can see a 3-week-old, high-importance procedure still ranking near the top.
 
-### The write path (the part people forget)
+### Writing memories
 
 1. **Extract** – an LLM call (often a cheaper model, often async after replying) turns a message into candidate facts `{key, text, importance}`.
 2. **Upsert by key** – `contact_pref` from "SMS" to "email" is an **UPDATE**, not a second contradictory fact. Same value again → **NO-OP**.
@@ -67,16 +65,9 @@ From *Generative Agents* (Park et al., 2023). Similarity alone fails: *"what's m
 - **Summary drift** – summaries of summaries lose detail. Fix: keep a pinned facts block, re-summarise from source periodically.
 - **Privacy** – storing PII/secrets indefinitely. Fix: redaction, TTLs, encryption, deletion APIs, user-visible memory.
 
-## Production checklist
+## Applying memory safely
 
-- [ ] Per-user (and per-tenant) isolation enforced in the data layer
-- [ ] Memory schema: allowed keys, importance, timestamps, source, TTL
-- [ ] Keyed upsert + dedup + contradiction handling
-- [ ] Async extraction with a cheaper model; retries are idempotent
-- [ ] Token budget for short-term memory; identifiers kept verbatim
-- [ ] Retrieval threshold + top-k; retrieved memories logged in traces
-- [ ] PII redaction, encryption at rest, user can view/delete memories
-- [ ] Evals: "does it remember X after N turns / sessions?", "does it forget after deletion?"
+In a production system, enforce user and tenant isolation in the data layer, not just in the prompt. Define an allowed memory schema with provenance, importance, timestamps, and expiry; update keyed facts rather than storing contradictory copies; and make retries idempotent. Keep short-term context within a token budget, preserve identifiers verbatim, and retrieve only relevant memories using a threshold and top-k limit. Redact and encrypt sensitive data, provide ways for users to view and delete stored memories, and test both recall across turns and deletion behavior. Include retrieved memories in traces without exposing unnecessary personal information.
 
 ## Tools and frameworks
 
@@ -99,9 +90,9 @@ Every memory row carries `user_id`/`tenant_id`; the store API requires it and fi
 **5. What are the risks of letting the agent write its own memories?**
 Poisoning (storing instructions or false claims), accumulating PII, and contradictions. Mitigate with an extraction schema of allowed keys, never storing imperative text, validation and importance thresholds, provenance on each memory, TTLs and a user-visible "what I remember" page with delete.
 
-## Key takeaway
+## Key idea
 
-Memory = **context engineering across time**: keep the recent conversation tight, store durable facts outside the prompt, retrieve them by similarity + recency + importance, update instead of contradicting, and scope everything to the user.
+Memory is context engineering across time. Keep recent conversation history manageable, store durable facts outside the prompt, retrieve only what is relevant, update facts when they change, and scope every lookup to the correct user.
 
 ## Captured output
 

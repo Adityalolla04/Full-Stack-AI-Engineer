@@ -1,0 +1,57 @@
+================================================================================
+PROMPT ENGINEERING CONCEPTS
+================================================================================
+
+1. CHAIN-OF-THOUGHT PROMPTING
+   Concept: Chain-of-Thought
+   Benefit: Forces model to show reasoning step-by-step
+
+2. FEW-SHOT LEARNING
+   Concept: Few-Shot Learning
+   Examples Provided: 3
+   Benefit: Model learns from examples what positive/negative/neutral means
+
+3. ZERO-SHOT PROMPTING
+   Concept: Zero-Shot Prompting
+   Benefit: Model performs task without examples - good for simple tasks
+
+4. PROMPT TEMPLATING
+   Concept: Prompt Templating
+   Benefit: Reusable prompt structure for different inputs
+
+5. PERSONA-BASED PROMPTING
+   Concept: Persona-Based Prompting
+   Number of Personas: 2
+   Benefit: Same question, different depth and style based on persona
+
+6. INSTRUCTION CLARITY
+   Concept: Instruction Clarity
+   Benefit: Clear instructions lead to consistent, predictable outputs
+
+7. ROLE-BASED CLASSIFICATION
+   Concept: Role-Based Classification
+   Sample Messages: 4
+   Benefit: Model learns its role and applies consistent categorization
+
+8. PROMPT CHAINING
+   Concept: Prompt Chaining
+   Steps: 3
+   Benefit: Break complex tasks into sequential smaller steps
+
+9. OUTPUT FORMATTING
+   Concept: Output Formatting
+   Benefit: Specific format makes output easy to parse and use in code
+
+10. CONSTRAINT-BASED PROMPTING
+    Concept: Constraint-Based Prompting
+    Constraints Applied: 5
+    Benefit: Constraints ensure output meets specific requirements
+
+================================================================================
+[SUCCESS] All test cases executed successfully!
+================================================================================
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\09-prompt-engineering\prompt_engineering.py
+
+
+
+[runner] Exit status: success

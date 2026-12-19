@@ -1,6 +1,6 @@
 # Mathematics and Statistics
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ ML relies on vector operations, probability, derivatives, and statistical reason
 
 Review shapes, dot products, gradients, expectation, variance, distributions, and uncertainty.
 
-## Think through this example
+## Real-world example
 
 A gradient indicates a local direction of increasing loss; optimization usually steps against it.
 
@@ -18,11 +18,11 @@ A gradient indicates a local direction of increasing loss; optimization usually 
 
 Manipulating formulas without checking dimensions or assumptions.
 
-## Practice yourself
+## Check your understanding
 
 Explain a linear prediction and its squared-error gradient using a small numeric example.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run [math_and_statistics.py](math_and_statistics.py) from the repository root with `python ML-DL-CV/01-mathematics-and-statistics/math_and_statistics.py`. It prints predictions, squared error, the weight gradient, and a variance calculation.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/ml). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

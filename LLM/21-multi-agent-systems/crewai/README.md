@@ -1,14 +1,12 @@
-# 21b. Multi-Agent Systems with CrewAI (Agent · Task · Crew)
+# 21. Multi-Agent Systems with CrewAI
 
-## In simple words
-
-CrewAI models a multi-agent system like a team at work:
+CrewAI organizes a multi-agent workflow around three concepts:
 
 - **Agent** = *who* — a role with a goal, a backstory, tools and an LLM.
 - **Task** = *what* — an instruction with an expected output, an owner, and inputs from earlier tasks.
 - **Crew** = *how* — the team plus a **Process** (sequential or hierarchical) that decides the order and who does what.
 
-This folder rebuilds the telecom example from [`../multi_agent_systems.py`](../multi_agent_systems.py) with CrewAI, with each concept in its own file.
+This folder rebuilds the telecom example from [`../multi_agent_systems.py`](../multi_agent_systems.py) using CrewAI. Each concept is implemented in its own file.
 
 ## Folder layout
 
@@ -23,7 +21,7 @@ This folder rebuilds the telecom example from [`../multi_agent_systems.py`](../m
 | [`mock_llm.py`](mock_llm.py) | Offline LLM: a subclass of CrewAI's `BaseLLM`, so the crew runs with no API key |
 | [`main.py`](main.py) | `crew.kickoff(inputs={...})` for three scenarios |
 
-## Run it
+## Running the example
 
 CrewAI is installed **only in this folder's venv** (tested with `crewai==1.15.54`, Python 3.12):
 
@@ -37,7 +35,7 @@ python -m venv .venv
 
 Real Claude: `pip install "crewai[anthropic]"`, set `ANTHROPIC_API_KEY`, and `crew.py` switches to `LLM(model="anthropic/claude-opus-5-5")` automatically.
 
-## The scenario
+## Example scenario
 
 Inputs: `customer_phone=555-0142`, `zip_code=75001`, complaint *"No service since this morning, and I got a text that my SIM was changed."*
 
@@ -50,7 +48,7 @@ Inputs: `customer_phone=555-0142`, `zip_code=75001`, complaint *"No service sinc
 
 Run 2 uses `555-0177` in `94105` (no outage) — the same crew now rates the SIM swap **high** risk. Run 3 is the **hierarchical** crew: a manager LLM delegates each task.
 
-## CrewAI concepts in depth
+## How the CrewAI pieces fit together
 
 ### Agent
 ```python
@@ -108,7 +106,7 @@ class SupportFlow(Flow):
 ```
 Use **Crews** for autonomous collaboration and **Flows** for the deterministic skeleton around them (routing, retries, human feedback, persistence) — the same split as section 22 (workflows vs agents).
 
-## How it maps to the hand-written version
+## Comparing CrewAI with the hand-written version
 
 | Hand-written (`multi_agent_systems.py`) | CrewAI |
 |---|---|
@@ -147,39 +145,6 @@ When the control logic is known: routing, branching, retries, human approval, pe
 
 **5. How did you make a CrewAI project testable offline?**
 By subclassing `BaseLLM` with a deterministic mock: CrewAI still builds the real prompts, parses ReAct output, executes the real tools and validates the pydantic output — only the model's text is scripted. The same seam lets you record/replay real model outputs in CI.
-
-## Prompt: write the complete CrewAI concept yourself
-
-Copy this into Claude (or any assistant) to generate a full study module like this one:
-
-```text
-You are a senior AI engineer and teacher. Write a complete, runnable learning module on CrewAI
-(version-pin it and check that version's docs for exact APIs) for interview preparation.
-
-Domain: a telecom support desk with synthetic data (phones 555-xxxx; zip 75001 has a fiber-cut
-outage, 10001 has congestion). Tools: check_outage(zip), get_account(phone), get_bill(phone),
-issue_credit(phone, amount, reason) with a $15 approval limit, check_sim_swap(phone).
-
-Deliver separate files:
-1. config/agents.yaml and config/tasks.yaml with {placeholders} filled by kickoff inputs.
-2. tools.py - @tool functions and one BaseTool subclass with args_schema and a business rule.
-3. agents.py - Network Specialist, Billing Specialist, Fraud Analyst, Support Lead
-   (role, goal, backstory, least-privilege tools, llm, allow_delegation, max_iter, verbose).
-4. tasks.py - tasks with expected_output, context dependencies, and a pydantic final report
-   (output_pydantic).
-5. crew.py - a @CrewBase class with @agent/@task/@crew; Process.sequential plus a
-   Process.hierarchical variant using manager_llm (explain why tasks must be unassigned there).
-6. main.py - crew.kickoff(inputs=...) for two customers and the hierarchical run.
-7. An offline mock LLM (subclass crewai's BaseLLM) so it runs with no API key; use
-   "anthropic/claude-opus-5-5" when ANTHROPIC_API_KEY is set.
-8. A Flow example (@start, @router, @listen) that routes high-risk cases to the crew.
-9. README.md explaining: Agent, Task, Crew, Process (sequential vs hierarchical), Tools,
-   delegation, memory, knowledge, Flows, guardrails, structured outputs, token usage, how it maps
-   to a hand-written agent loop, trade-offs, failure modes, a production checklist, and
-   6 interview questions with model answers.
-Run every file, paste the real output into the README, and list any API differences you found
-between the docs and the installed version.
-```
 
 ## Captured output
 

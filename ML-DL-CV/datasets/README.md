@@ -1,5 +1,5 @@
-# Shared existing dataset
+# Optional dataset
 
-`tested.csv` is the original dataset from the imported ML_From_Scratch folder. It is stored once and referenced by the linear regression, logistic regression, decision tree, k-means, and neural-network notebooks.
+`tested.csv` is an optional Titanic sample retained for independent experiments. The numbered concept scripts use small synthetic examples instead, so they run without this file or any external downloads.
 
-Open those notebooks with their own folder as the working directory. Their dataset reference is now `../../../datasets/tested.csv`. The dataset bytes were not changed; see the [import manifest](../../docs/import-manifest.csv) for provenance.
+The dataset is not required by the learning path. Check its source and intended use before incorporating it into another project.

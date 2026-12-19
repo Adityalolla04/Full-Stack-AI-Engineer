@@ -1,14 +1,12 @@
 # 21. Multi-Agent Systems
 
-## In simple words
-
-Instead of one agent with every tool and a giant system prompt, you split the work across **specialised agents** — each with a focused prompt and only the tools it needs — and add a coordination pattern that decides who works when and how results flow between them.
+A multi-agent system divides work among **specialist agents**, each with a focused role and a limited set of tools. A coordination pattern determines which specialists run, how they share results, and which component is responsible for the final answer. This can make a large task easier to organize, but it also adds hand-offs, latency, and places where information can be lost.
 
 ## Real-world example
 
 A customer writes: *"My phone 555-0142 has no signal in 75001 since this morning, and I got a text that my SIM was changed. Can I get a credit?"* One message touches three teams: **network** (is there an outage?), **fraud** (is the SIM swap an account takeover?) and **billing** (what credit is fair?). A good answer needs all three — and the fraud verdict depends on the network facts: *a SIM swap during a local outage is usually the customer replacing a "broken" SIM, so it is lower risk.*
 
-## This folder
+## Files and examples
 
 | File | What it shows |
 |---|---|
@@ -20,22 +18,26 @@ python LLM/21-multi-agent-systems/multi_agent_systems.py               # offline
 USE_CLAUDE=1 python LLM/21-multi-agent-systems/multi_agent_systems.py  # real Claude
 ```
 
-## Patterns (the code implements the first three)
+## Coordination patterns
+
+The script implements the supervisor, hand-off, and blackboard patterns described below.
 
 ### 1. Supervisor / orchestrator ("agents as tools")
 A supervisor agent has **no data tools**; its tools are `ask_network`, `ask_billing`, `ask_fraud`. Each tool call runs a full specialist agent and returns its answer as the tool result. Independent questions are asked in parallel (one turn, two tool calls); dependent ones sequentially (billing needs the outage hours from network).
-- ✅ central control, easy to audit, one place to enforce policy
-- ❌ an extra LLM hop per delegation; the supervisor's context grows with every answer
+- Central control makes the flow easier to audit and gives one place to enforce policy.
+- Each delegation adds an LLM hop, and the supervisor's context grows as it receives answers.
 
 ### 2. Hand-off / swarm
-A triage agent **transfers** the conversation (`transfer_to_billing`). The active agent changes and talks to the user directly; history travels with the customer. A `max_handoffs` cap turns a network↔billing ping-pong into a human escalation (shown in the demo).
-- ✅ fewer hops, specialists own the conversation (OpenAI Agents SDK hand-offs, LangGraph swarm)
-- ❌ no single place that sees the whole picture; loops need caps
+A triage agent **transfers** the conversation (`transfer_to_billing`). The active agent changes and talks to the user directly; history travels with the customer. If network and billing keep passing the task back and forth, a `max_handoffs` cap returns a human escalation.
+- Specialists can take over the conversation with fewer hops (as in OpenAI Agents SDK hand-offs or a LangGraph swarm).
+- There may be no single component with the full picture, so hand-off loops need a cap.
+
+The hand-off limit returns a human escalation when it is reached. In the captured run below, the mock agent stops at its per-agent step limit before completing the hand-off examples; the hand-off cap is a separate safeguard.
 
 ### 3. Blackboard
 Agents never message each other. They **read and write a shared state**; a deterministic controller fires whichever expert's preconditions are met (`account → sim_swap → outage → risk → decision`). The same input always produces the same trace.
-- ✅ decoupled experts, replayable, easy to add a new expert
-- ❌ needs a well-designed shared schema; less conversational
+- Experts remain decoupled, the trace is replayable, and adding another expert is straightforward.
+- The shared state needs a well-designed schema, and the interaction is less conversational.
 
 ### Other patterns to name in interviews
 - **Sequential pipeline** – A → B → C with fixed order (CrewAI `Process.sequential`).
@@ -61,15 +63,9 @@ Agents never message each other. They **read and write a shared state**; a deter
 - **Runaway cost** → per-agent token budgets, max_iter, tracing of every hop.
 - **Prompt injection spreading** through agent messages → treat other agents' outputs as untrusted data.
 
-## Production checklist
+## Putting a multi-agent system into production
 
-- [ ] Clear role, goal and tool allowlist per agent
-- [ ] Hand-off payload schema (who, what, all facts needed)
-- [ ] Caps: max hand-offs, max steps per agent, token budget per request
-- [ ] One agent owns the final answer; structured output validated
-- [ ] Tracing shows every agent hop and tool call under one trace_id
-- [ ] Evals per specialist *and* end-to-end; compare against a single-agent baseline
-- [ ] Human-in-the-loop for money / account changes
+Give each agent a clear role, goal, and tool allowlist, and define a structured hand-off payload that carries the facts the next agent needs. Cap hand-offs, per-agent steps, and tokens per request. Assign one component to own and validate the final answer, and trace every agent hop and tool call under a shared trace ID. Evaluate each specialist and the full workflow against a single-agent baseline. Require human approval for money movement and account changes.
 
 ## Tools and frameworks
 
@@ -87,14 +83,14 @@ In a supervisor pattern the boss calls specialists like functions and keeps cont
 Three ways: messages (delegation input/output text), shared state (blackboard / graph state), or task context (CrewAI passes earlier task outputs). Explicit shared state is the most reliable because nothing depends on an agent remembering to repeat a fact.
 
 **4. How do you stop two agents passing a task back and forth forever?**
-A hop counter in the orchestrator with a hard cap (`max_handoffs`), escalation to a human when it is hit, per-agent `max_iter`, and tracing to see the loop. The demo shows network↔billing ping-pong ending in escalation after 4 hand-offs.
+A hop counter in the orchestrator with a hard cap (`max_handoffs`), escalation to a human when it is hit, per-agent `max_iter`, and tracing to see the loop. In the captured run, the mock agent reaches its per-agent step limit before completing the hand-offs; the hop cap is a separate safeguard.
 
 **5. How would you evaluate a multi-agent system?**
 Unit-level evals per specialist (right tool, right answer), end-to-end evals on the final output, trajectory checks (which agents were called, in what order, how many hops), cost/latency per request, and a single-agent baseline to prove the extra complexity pays off.
 
-## Key takeaway
+## Key idea
 
-Multi-agent is an **architecture for context and privilege separation**, not magic quality. Pick the coordination pattern (supervisor, hand-off, blackboard, sequential, hierarchical) by how much control vs autonomy you need — and cap every loop.
+Multi-agent design is useful for separating context and privileges, not for guaranteeing better answers. Start with one agent, then choose a supervisor, hand-off, blackboard, sequential, or hierarchical pattern only when its control and collaboration trade-offs fit the task. Bound every loop.
 
 ## Captured output
 

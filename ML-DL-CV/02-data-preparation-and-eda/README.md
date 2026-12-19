@@ -1,6 +1,6 @@
 # Data Preparation and EDA
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ Understand the data before fitting a model.
 
 Inspect missingness, duplicates, label quality, distributions, group structure, imbalance, and target leakage.
 
-## Think through this example
+## Real-world example
 
 Multiple records from one person may need to stay in the same split.
 
@@ -18,11 +18,11 @@ Multiple records from one person may need to stay in the same split.
 
 Cleaning or selecting features using information from the final test set.
 
-## Practice yourself
+## Check your understanding
 
 Create an EDA checklist for one existing dataset and list plausible leakage paths.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run [data_preparation.py](data_preparation.py) from the repository root with `python ML-DL-CV/02-data-preparation-and-eda/data_preparation.py`. The example reports missing values, duplicate rows, category counts, and a simple imputation.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/ml). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

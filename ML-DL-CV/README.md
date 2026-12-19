@@ -1,8 +1,18 @@
 # ML-DL-CV
 
-Read one concept, explain the example, then use its `practice/` folder for your own implementation. No new solution code is included.
+This learning path covers 23 concepts from foundational machine learning through deep learning, computer vision, and reinforcement learning. Each concept folder contains an explanatory README and a runnable Python example.
 
-Earlier notebooks now live inside the matching concept's `practice/existing/` folder. See the [existing-work coverage map](EXISTING-WORK.md). Original overview guides remain in [Previous-Practice](Previous-Practice/README.md) as historical references.
+## Run the Python examples
+
+From the repository root, run an individual example using the command in its concept README. The examples use small synthetic data and fixed random seeds where practical, so they do not require course helper files or external dataset downloads.
+
+Install the shared libraries with:
+
+```bash
+python -m pip install numpy pandas scikit-learn torch joblib
+```
+
+Not every concept needs every package. The examples use small synthetic datasets so they can be run without course helper files, pretrained weights, or dataset downloads. They are educational demonstrations, not production models.
 
 ## Concept index
 
@@ -32,14 +42,8 @@ Earlier notebooks now live inside the matching concept's `practice/existing/` fo
 
 ## How to study
 
-Start with the README, write a short explanation from memory, and attempt the practice task yourself. Revisit after 1, 7, and 30 days. Mark progress only after you can explain and apply the idea.
+Read the concept page, run its script, and explain the result in your own words. Change one input or hyperparameter and observe how the output changes.
 
-## Existing material and added coverage
+Study concepts 01–09 for core ML, 10–11 for neural-network training, 12–18 for deep learning and computer vision, 19–20 for evaluation and deployment, and 21–23 for anomaly detection, recommendations, and reinforcement learning.
 
-Your original [ML](Previous-Practice/Machine_learning/ML_From_Scratch/README_IMPLEMENTATION.md), [DL](Previous-Practice/DeepLearning/README_DEEPLEARNING.md), and [CV](Previous-Practice/ComputerVision/README_COMPUTERVISION.md) guides remain as historical references. Use the new coverage map for current notebook locations; old guides may still describe their original paths. Five from-scratch notebooks now use the shared dataset in [datasets](datasets/README.md).
-
-The new notes explicitly cover evaluation splits/leakage, classical alternatives such as SVM/KNN/Naive Bayes, ensembles, calibration, preprocessing pipelines, tuning, error analysis, fairness, serving, and monitoring. These fill gaps in the visible folder-level curriculum; this is not a claim that every topic was absent from every earlier notebook.
-
-Study 01–09 for ML, 10–11 for training fundamentals, 12–18 for DL/CV, then 19–20 for evaluation and delivery. Revisit only what you cannot explain or apply independently.
-
-Topics 21–23 were added because your existing coursework contains anomaly detection, a neural recommender, and Q-learning. Study them after the relevant ML/neural-network foundations. Existing labs may require unavailable course helper files; this organization does not claim that every lab runs as imported.
+The repository also retains optional historical notes in [Previous-Practice](Previous-Practice/README.md) and a shared [dataset reference](datasets/README.md). The numbered concept pages and runnable examples are the recommended learning path.

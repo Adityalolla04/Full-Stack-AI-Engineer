@@ -1,0 +1,20 @@
+Tokens: ['natural', 'language', 'processing', 'is', 'fascinating', 'and', 'powerful']
+Vocabulary size: 12
+BoW vector shape: (12,)
+TF-IDF vector shape: (12,)
+Cosine similarity: 0.4082
+Word embedding shape: (50,)
+Similar documents found: 2
+Cleaned text: machine learning is powerful indeed
+One-hot vector shape: (12,)
+Overlap similarity: 0.1667
+Vector similarity: 0.4082
+
+======================================================================
+NLP FOUNDATIONS - ALL TESTS COMPLETED
+======================================================================
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\02-nlp-foundations-and-vector-spaces\nlp_foundations.py
+
+
+
+[runner] Exit status: success

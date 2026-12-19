@@ -1,0 +1,16 @@
+FIXED:
+  | # Section 4: Income Verification Lenders must verify income using two years of W
+  | -2s or tax returns. Self-employed borrowers must also provide a profit and loss
+  | statement.  # Section 5: Debt-to-Income Limits The maximum debt-to-income ratio
+  | is 43% for qualified mortgages. Exceptions require written approval from a senio
+  | r underwriter.
+
+RECURSIVE:
+  | # Section 4: Income Verification Lenders must verify income using two years of W-2s or tax returns.
+  | Self-employed borrowers must also provide a profit and loss statement.
+  | # Section 5: Debt-to-Income Limits The maximum debt-to-income ratio is 43% for qualified mortgages.
+  | Exceptions require written approval from a senior underwriter.
+
+STRUCTURE-AWARE:
+  | {'section': 'Section 4: Income Verification'} -> Lenders must verify income using two years of W-2s or tax returns. Self-employed borrowers must also provide a profit and loss statement.
+  | {'section': 'Section 5: Debt-to-Income Limits'} -> The maximum debt-to-income ratio is 43% for qualified mortgages. Exceptions require written approval from a senior underwriter.

@@ -1,13 +1,13 @@
 # Learning progress
 
-See the [Python lessons](../Python/README.md), [ML/DL/CV coverage map](../ML-DL-CV/EXISTING-WORK.md), and [LLM coverage map](../LLM/EXISTING-WORK.md) for the current materials. Having a lesson file does not count as completing its checkpoint.
+See the [Python lessons](../Python/README.md), [ML-DL-CV curriculum](../ML-DL-CV/README.md), and [LLM curriculum](../LLM/README.md) for the current materials. Having a lesson file does not count as completing its checkpoint.
 
 Update this manually after each demonstration. Do not mark work complete merely because a folder exists.
 
 | Area | Starting status | Evidence / next checkpoint |
 |---|---|---|
 | Python | Reported complete; checkpoint pending | Run the lesson examples and complete session 1 |
-| ML/DL/CV | Reported complete; checkpoint pending | Imported coursework; explain data splits, leakage, metrics, and one inference pipeline |
+| ML/DL/CV | Reported complete; checkpoint pending | Run a concept demo; explain data splits, leakage, metrics, and one inference pipeline |
 | LLM mastery | Reported complete; checkpoint pending | Imported NLP examples and module placeholders; demonstrate retrieval + structured output + eval |
 | Backend / SQL | Not assessed | Implement persisted, validated CRUD with tests |
 | Frontend | Not assessed | Build a form that handles API loading/error/success |

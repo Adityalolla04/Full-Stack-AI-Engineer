@@ -1,0 +1,7 @@
+Trainable weights: 7
+Test prediction: [[5.0, 6.0, 1.0, -2.0]]
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\01-fine-tuning-with-lora\fine_tuning_with_lora.py
+
+
+
+[runner] Exit status: success

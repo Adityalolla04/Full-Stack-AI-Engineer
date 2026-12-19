@@ -1,6 +1,6 @@
 # Serving Monitoring and Reproducibility
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ A deployed model requires versioned preprocessing, inference contracts, and oper
 
 Track artifacts, data/model versions, latency, failures, drift, and retraining criteria. Drift alone does not prove accuracy loss.
 
-## Think through this example
+## Real-world example
 
 An inference service must apply the same feature transformations used during training.
 
@@ -18,11 +18,11 @@ An inference service must apply the same feature transformations used during tra
 
 Saving weights without the preprocessing or label mapping.
 
-## Practice yourself
+## Check your understanding
 
 Design a model-release record, monitoring plan, and rollback criteria.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [model_serving.py](model_serving.py) from the repository root with `python ML-DL-CV/20-serving-monitoring-and-reproducibility/model_serving.py`. It serializes and reloads a full preprocessing/model pipeline, then measures batch inference time.
 
 ## Recall check
 

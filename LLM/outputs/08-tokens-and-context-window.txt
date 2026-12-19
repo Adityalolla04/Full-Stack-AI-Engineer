@@ -1,0 +1,77 @@
+======================================================================
+MODULE 2: TOKENS & CONTEXT WINDOW - WRONG vs CORRECT EXAMPLES
+======================================================================
+
+❌ WRONG EXAMPLE 1: Assuming 1 Word = 1 Token
+----------------------------------------------------------------------
+Text: 'Hello, how are you?'
+Word count: 4
+Token count (WRONG): 4
+Problem: Actual tokens: 5-7 (varies by tokenizer)
+
+✅ CORRECT EXAMPLE 1: Use Model's Tokenizer
+----------------------------------------------------------------------
+Text: 'Hello, how are you today?'
+GPT-4 tokens: 8
+Claude tokens: 8
+Benefit: Accurate token count per model
+
+
+❌ WRONG EXAMPLE 2: Dump Everything Without Planning
+----------------------------------------------------------------------
+System: You are a helpful AI assistant.
+Query: Explain deep learning in detail
+Retrieved docs: 3
+Total tokens: 1804
+Problem: Likely exceeds 4096 token window!
+
+✅ CORRECT EXAMPLE 2: Strategic Budget Planning
+----------------------------------------------------------------------
+Token Budget Breakdown:
+  system: 7
+  query: 7
+  output: 500
+  docs: 1787
+  total: 2301
+  remaining: 1795
+  docs_selected: 3
+Benefit: Fits within context window, no truncation surprises
+
+
+❌ WRONG EXAMPLE 3: Blindly Truncating at Token Limit
+----------------------------------------------------------------------
+Original: 'Important finding: quantum computers break encryption. Important finding: quantum computers break en...'
+Truncated (WRONG): 'Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important findi'
+Problem: Cuts mid-sentence, loses critical info
+
+✅ CORRECT EXAMPLE 3: Smart Truncation Strategy
+----------------------------------------------------------------------
+Original: 'Important finding: quantum computers break encryption. Important finding: quantum computers break en...'
+Truncated (CORRECT): 'Important finding: quantum computers break encryption. Important finding: quantum computers break encryption. Important finding: quantum computers bre...'
+Benefit: Ends at sentence boundary, text stays coherent
+
+
+======================================================================
+KEY TAKEAWAYS - TOKENS & CONTEXT WINDOW
+======================================================================
+
+❌ WRONG APPROACHES:
+   1. Assume words = tokens
+   2. Use all data without budget planning
+   3. Blindly truncate at token limit
+   4. Ignore model-specific tokenization
+
+✅ CORRECT APPROACHES:
+   1. Use model's tokenizer
+   2. Plan budget: system + query + docs + output
+   3. Select high-priority docs first
+   4. Truncate at sentence boundaries
+
+🎯 FORMULA: Available = Max - System - Query - Output
+   Fill with docs in priority order!
+
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\08-tokens-and-context-window\tokens_and_context.py
+
+
+
+[runner] Exit status: success

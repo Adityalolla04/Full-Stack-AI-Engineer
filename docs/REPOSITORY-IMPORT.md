@@ -1,10 +1,10 @@
 # Earlier work consolidated into one repository
 
-Imported on 2026-11-07 from sibling folders in the local GitHub directory.
+Imported on 2026-11-07 from sibling folders in the local GitHub directory. This is a historical import record, not a map of current files.
 
-**Placement update:** the table below describes the initial import layout. Existing notebooks/scripts have since moved into concept folders. The [placement report](MATERIAL-PLACEMENT.md) lists current locations. The manifest's `sha256` records current bytes; `original_sha256` preserves the original import hash. Six notebooks contain only documented data-path changes.
+The table below records the first destinations. Since then, the ML-DL-CV track has been replaced with concept guides and runnable Python examples, and its imported notebook trees and coverage guides have been removed. See the [current ML-DL-CV curriculum](../ML-DL-CV/README.md) and [material update](MATERIAL-PLACEMENT.md). The import manifest records historical hashes and is not a checksum of the current worktree.
 
-| Original repository | New location | Imported files | Observed evidence |
+| Original repository | Initial destination | Imported files | Observed evidence |
 |---|---|---:|---|
 | PYTHON | `Python/Previous-Practice/` | 9 | Python Practice and NumPy/Pandas notebooks; datasets |
 | ML-DL-CV | `ML-DL-CV/Previous-Practice/` | 57 | ML, DL, CV notebooks, code, and documentation |
@@ -31,8 +31,8 @@ Empty source directories were recreated locally. Git does not track empty direct
 ## How to work from here
 
 1. Open this repository as your main workspace.
-2. Use `<Subject>/<concept>/practice/existing/` for organized prior work. Shared notebooks are linked from related concepts rather than duplicated. `Previous-Practice/` now retains historical guides and placeholders.
-3. Put your solutions under `<Subject>/<numbered-concept>/practice/`. Add personal notes beside that concept's README, and build the final application under `Capstone-Project/`.
+2. Use each subject's current README as the learning entry point. ML-DL-CV concepts keep a runnable Python example beside the lesson README and do not use `practice/` directories.
+3. Follow the exercise workflow documented by each subject. For ML-DL-CV, run and modify the companion example or add a separate experiment beside the concept README.
 4. Review imported notebooks and dataset provenance before publishing. The patient-named sample files have been preserved, but their privacy/licensing status was not assessed.
 5. Review the working tree, then commit and push through your usual workflow when ready.
 6. Once the consolidated copy is backed up remotely, you may archive old GitHub repositories and update their READMEs to point here. That has not been done automatically.

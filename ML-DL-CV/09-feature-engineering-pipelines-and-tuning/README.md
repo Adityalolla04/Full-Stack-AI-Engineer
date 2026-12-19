@@ -1,6 +1,6 @@
 # Feature Engineering Pipelines and Tuning
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ A pipeline keeps transformation and estimation steps consistent.
 
 Fit transformations inside training folds, tune against validation, and reserve the test set for final assessment.
 
-## Think through this example
+## Real-world example
 
 Imputation learned from training data should be reused consistently at inference.
 
@@ -18,11 +18,11 @@ Imputation learned from training data should be reused consistently at inference
 
 Tuning until the test score looks good.
 
-## Practice yourself
+## Check your understanding
 
 Sketch a leakage-safe preprocessing and model-selection workflow with a baseline.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [feature_pipelines.py](feature_pipelines.py) from the repository root with `python ML-DL-CV/09-feature-engineering-pipelines-and-tuning/feature_pipelines.py`. It keeps imputation, scaling, and encoding inside cross-validated model selection.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/ml). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

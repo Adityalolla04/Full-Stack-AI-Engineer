@@ -1,0 +1,19 @@
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Add of existing embedding ID: T1
+Add of existing embedding ID: T2
+Add of existing embedding ID: T3
+Add of existing embedding ID: T4
+Insert of existing embedding ID: T1
+Insert of existing embedding ID: T2
+Insert of existing embedding ID: T3
+Insert of existing embedding ID: T4
+Failed to send telemetry event CollectionAddEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+{'ids': [['T2', 'T3', 'T4']], 'distances': [[1.0788798096207084, 1.1719861076772229, 1.425967893163347]], 'metadatas': [[{'region': 'CA-W'}, {'region': 'TX-N'}, {'region': 'FL-S'}]], 'embeddings': None, 'documents': [['Power failure at SITE1300, generator did not start', 'High packet loss in TX-N after router config change', 'Cell site down due to storm damage to antenna']], 'uris': None, 'data': None, 'included': ['metadatas', 'documents', 'distances']}
+{'ids': [['T3', 'T1']], 'distances': [[1.1719861076772229, 1.4273053476237196]], 'metadatas': [[{'region': 'TX-N'}, {'region': 'TX-N'}]], 'embeddings': None, 'documents': [['High packet loss in TX-N after router config change', 'Fiber cut near SITE1042, backhaul down, crew dispatched']], 'uris': None, 'data': None, 'included': ['metadatas', 'documents', 'distances']}
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\12-vector-databases\vector_databases.py
+
+
+
+[runner] Exit status: success

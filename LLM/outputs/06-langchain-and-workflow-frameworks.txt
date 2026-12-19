@@ -1,0 +1,17 @@
+
+Question: When is the Python quiz?
+  Step: retrieve
+  Step: answer
+  Answer: The Python quiz moved to Thursday [A].
+
+Question: Who teaches calculus?
+  Step: retrieve
+  Step: abstain
+  Answer: I don't know from these notes.
+
+Both workflow checks passed.
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\06-langchain-and-workflow-frameworks\langchain_and_frameworks.py
+
+
+
+[runner] Exit status: success

@@ -1,6 +1,6 @@
 # Semantic and Instance Segmentation
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ Semantic segmentation labels pixels; instance segmentation also distinguishes in
 
 Study masks, pixel/class imbalance, IoU/Dice, boundary quality, and annotation consistency.
 
-## Think through this example
+## Real-world example
 
 Two adjacent people share a semantic class but require separate instance masks.
 
@@ -18,11 +18,11 @@ Two adjacent people share a semantic class but require separate instance masks.
 
 Using overall pixel accuracy on a background-dominated dataset as the only metric.
 
-## Practice yourself
+## Check your understanding
 
 Compare semantic and instance outputs for a crowded scene and choose evaluation measures.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [segmentation.py](segmentation.py) from the repository root with `python ML-DL-CV/15-semantic-and-instance-segmentation/segmentation.py`. It calculates mask IoU and Dice on tiny semantic and instance examples.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/dl). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

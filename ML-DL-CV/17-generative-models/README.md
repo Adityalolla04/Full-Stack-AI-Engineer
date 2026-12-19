@@ -1,6 +1,6 @@
 # Generative Models
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ Generative models learn to produce or represent samples from data distributions.
 
 Distinguish autoencoders, VAEs, GANs, and diffusion at a conceptual level; evaluate diversity and fidelity separately.
 
-## Think through this example
+## Real-world example
 
 A model producing sharp images may still repeat a narrow set of examples.
 
@@ -18,11 +18,11 @@ A model producing sharp images may still repeat a narrow set of examples.
 
 Judging quality from a few selected samples or ignoring training-data rights.
 
-## Practice yourself
+## Check your understanding
 
 Compare reconstruction and generation objectives using your existing generative-model notebook.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [generative_models.py](generative_models.py) from the repository root with `python ML-DL-CV/17-generative-models/generative_models.py`. It trains a small GAN on a synthetic 2D distribution; generated samples are illustrative only.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/dl). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

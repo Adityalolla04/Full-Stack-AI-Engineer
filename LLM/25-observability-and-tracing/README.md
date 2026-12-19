@@ -1,14 +1,12 @@
 # 25. Observability and Tracing
 
-## In simple words
-
-Observability is being able to answer **"what happened inside this request, and why?"** from data your system emits. For LLM agents that means: every model call (prompt, tokens, cost, latency, stop reason), every tool call (arguments, result, errors), and how they nest — tied together by one **trace ID**.
+Observability helps answer **what happened during a request and why** using the data an application emits. For an LLM agent, this usually means recording model calls, tool calls, errors, timing, and how each operation relates to the others under a shared **trace ID**.
 
 - **Logs** – discrete events ("tool failed").
 - **Metrics** – aggregates over time (p95 latency, tokens per day, error rate).
 - **Traces** – the tree of timed **spans** for one request.
 
-## Real-world example
+## Example: tracing a failed tool call
 
 Users say the support bot sometimes answers *"get_bill failed"*. Metrics show `tool.errors{tool=get_bill}` rising; a trace for one such request shows the `tool.get_bill` span in ERROR with *TimeoutError after 5s*, while the root `agent.turn` span is marked *answered with degraded data*. The JSON log lines carry the same `trace_id`, so support can jump from a complaint to the exact trace — with the customer's phone and email already redacted.
 
@@ -20,7 +18,7 @@ python LLM/25-observability-and-tracing/observability_and_tracing.py
 
 Standard library for the from-scratch tracer; the last section uses the real `opentelemetry-sdk` if it is installed (`pip install opentelemetry-sdk`) and otherwise prints the reference code.
 
-## What the code builds
+## What the example instruments
 
 | Piece | Details |
 |---|---|
@@ -35,7 +33,7 @@ Standard library for the from-scratch tracer; the last section uses the real `op
 | **Viewers/exporters** | ASCII trace tree with a timeline bar; JSONL exporter (one span per line, like an OTLP batch) |
 | **Real OTel** | `TracerProvider` + `SimpleSpanProcessor` + `InMemorySpanExporter`, showing the same parent/child IDs |
 
-## What to capture for LLM apps
+## What to record in an LLM application
 
 - **Per LLM call**: model, parameters, input/output tokens, cached tokens, cost, latency (and time-to-first-token for streaming), stop reason, prompt version, (opt-in, redacted) prompt/response content.
 - **Per tool call**: name, arguments, result size, error, latency.
@@ -59,16 +57,11 @@ Standard library for the from-scratch tracer; the last section uses the real `op
 - Only tracking latency, not **cost** — a looping agent quietly burns budget.
 - Swallowing tool errors so dashboards look green while answers degrade (the demo marks the root span ERROR).
 
-## Production checklist
+## Operating observability in production
 
-- [ ] One trace per request; root span with user/session/prompt-version attributes
-- [ ] GenAI semantic conventions on every LLM span; tokens and cost recorded
-- [ ] Tool spans with errors recorded; status propagated to the root
-- [ ] Structured JSON logs with `trace_id`; PII redaction before export
-- [ ] Metrics: request rate, error rate, p50/p95/p99 latency, tokens, cost per request/tenant
-- [ ] Alerts on error rate, latency, cost spikes, guardrail block rate
-- [ ] Sampling strategy (keep all errors), retention and access controls
-- [ ] Sampled traces feed online evals and the golden dataset
+Create one trace per request, with a root span that records non-sensitive user or session identifiers and the prompt version. Add GenAI semantic attributes, token counts, and cost to model spans; record tool errors and propagate request status. Correlate structured JSON logs through `trace_id`, and redact personal data before exporting telemetry.
+
+Track request and error rates, latency percentiles, token usage, and cost. Alert on error, latency, cost, and guardrail-block spikes. Choose a sampling policy that retains useful failures, set retention limits and access controls, and use sampled traces to improve online evaluations and the golden dataset.
 
 ## Tools and frameworks
 
@@ -91,9 +84,9 @@ Check p95 latency metrics to confirm and scope (which route/model/tenant), then 
 **5. How do you keep observability from becoming a privacy problem?**
 Redact PII before export, make prompt/response capture opt-in and sampled, use pseudonymous user IDs, restrict access and retention, keep sensitive data out of metric labels, and prefer self-hosted or contractually covered backends.
 
-## Key takeaway
+## Key idea
 
-Instrument the agent like any distributed system — **spans for every LLM and tool call, GenAI attributes for tokens and cost, logs joined by trace_id, p95 metrics, and redaction before anything leaves the process** — so every bad answer can be traced to its cause.
+Trace every important model and tool operation, connect logs with trace IDs, and measure latency, errors, and cost. Redact sensitive information before telemetry leaves the process so that investigations can explain failures without creating a new privacy risk.
 
 ## Captured output
 

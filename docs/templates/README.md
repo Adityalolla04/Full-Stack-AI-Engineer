@@ -1,6 +1,6 @@
 # Reusable learning templates
 
-Copy the appropriate template into a subject's numbered concept folder or its `practice/` folder. Name files descriptively, for example `my-sql-index-notes.md` or `two-sum-attempt.md`.
+Copy the appropriate template into a subject's numbered concept folder or its `practice/` folder. Name files descriptively, for example `my-sql-index-notes.md` or `two-sum-attempt.md`. ML-DL-CV concepts use a runnable Python example beside the README rather than a `practice/` folder.
 
 ## Concept note
 

@@ -1,6 +1,6 @@
 # Optimization and Regularization
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ Training choices influence convergence and generalization.
 
 Compare learning rates, SGD/momentum/Adam, schedules, weight decay, dropout, early stopping, and train/eval modes.
 
-## Think through this example
+## Real-world example
 
 A training loss falling while validation loss rises suggests a generalization problem.
 
@@ -18,11 +18,11 @@ A training loss falling while validation loss rises suggests a generalization pr
 
 Treating batch normalization and dropout as interchangeable or leaving evaluation in training mode.
 
-## Practice yourself
+## Check your understanding
 
 Diagnose three hypothetical training curves and propose one controlled experiment for each.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [optimization.py](optimization.py) from the repository root with `python ML-DL-CV/11-optimization-and-regularization/optimization.py`. It compares SGD, momentum, Adam, and an L2 penalty on a small objective.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/dl). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

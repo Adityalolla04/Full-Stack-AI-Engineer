@@ -1,0 +1,18 @@
+Failed to send telemetry event ClientStartEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event ClientCreateCollectionEvent: capture() takes 1 positional argument but 3 were given
+Failed to send telemetry event CollectionQueryEvent: capture() takes 1 positional argument but 3 were given
+No API key set, so here is the prompt that would go to the LLM:
+
+Answer using ONLY the context below. If the answer is not in it, say "I don't know".
+
+Context:
+Power failure procedure: check generator status first. If the generator failed, dispatch a field tech and switch the site to battery. Batteries last about 4 hours. Fiber cut procedure: confirm with an OTDR test, reroute traffic to the backup ring,
+
+OTDR test, reroute traffic to the backup ring, and open a ticket with the fiber vendor. Typical repair time is 6 to 8 hours. Packet loss procedure: check recent router config changes and roll back the last change if loss
+
+Question: A site lost power and the generator didn't start. What should I do?
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\13-rag-pipelines\rag_pipelines.py
+
+
+
+[runner] Exit status: success

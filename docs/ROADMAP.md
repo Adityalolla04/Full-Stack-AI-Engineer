@@ -4,11 +4,11 @@
 
 [Python](../Python/README.md) · [ML/DL/CV](../ML-DL-CV/README.md) · [LLM](../LLM/README.md) · [DSA](../DSA/README.md) · [SQL](../SQL/README.md) · [Backend](../Backend/README.md) · [React](../React/README.md) · [LLD](../System-Design-Engineer/LLD/README.md) · [HLD](../System-Design-Engineer/HLD/README.md) · [DevOps](../DevOps/README.md) · [Security](../Security/README.md) · [Capstone](../Capstone-Project/README.md).
 
-The numbered screenshot folders preserve the requested topic order. Follow the phases below for prerequisites. Notes and practice prompts are provided; you write the implementations yourself.
+The numbered folders preserve the requested topic order. Follow the phases below for prerequisites. Most tracks provide notes and practice prompts; Python and ML-DL-CV also include runnable implementation examples.
 
 ## Your starting point
 
-You report completing Python, ML/DL/CV, and LLM Mastery. Use those as prior learning and validate with short practical tasks rather than repeat entire courses. Local inspection found Python notebooks, substantial ML/DL/CV material, and a mostly scaffolded LLM curriculum. This distinguishes documented implementation from your knowledge; it does not assume you have forgotten or never studied a topic.
+You report completing Python, ML/DL/CV, and LLM Mastery. Use those as prior learning and validate with short practical tasks rather than repeat entire courses. The current ML-DL-CV track has a runnable Python example for each of its 23 concepts. This distinguishes documented material from your knowledge; it does not assume you have forgotten or never studied a topic.
 
 The seven images contain 140 topic entries: backend, DSA, high-level design (HLD), low-level design (LLD), agentic AI, DevOps, and cybersecurity. They are useful inventories, not a prerequisite order. They omit frontend development, hands-on SQL foundations, accessibility, and much of the practical delivery workflow. This plan adds those and integrates repeated topics such as caching, rate limiting, and secrets management.
 

@@ -1,6 +1,6 @@
 # SVM KNN and Naive Bayes
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ These are useful classical alternatives to trees and neural networks.
 
 SVM uses margins and possibly kernels; KNN compares neighbors; Naive Bayes uses conditional independence assumptions.
 
-## Think through this example
+## Real-world example
 
 Sparse text can suit a simple probabilistic baseline before a larger model.
 
@@ -18,11 +18,11 @@ Sparse text can suit a simple probabilistic baseline before a larger model.
 
 Ignoring scaling for distance/margin methods or treating independence assumptions as facts.
 
-## Practice yourself
+## Check your understanding
 
 Choose candidate methods for sparse text and small tabular datasets; justify preprocessing.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [classical_classifiers.py](classical_classifiers.py) from the repository root with `python ML-DL-CV/06-svm-knn-and-naive-bayes/classical_classifiers.py`. It compares scaled SVM and KNN baselines with Gaussian Naive Bayes.
 
 ## Recall check
 

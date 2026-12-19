@@ -1,0 +1,68 @@
+======================================================================
+MODULE 1: LLM FUNDAMENTALS - WRONG vs CORRECT EXAMPLES
+======================================================================
+
+❌ WRONG EXAMPLE 1: Trusting Confidence Alone
+----------------------------------------------------------------------
+Question: What is capital of France?
+Answer: {'answer': 'The capital of France is Paris', 'confidence': 0.95, 'approach': 'Just generate response without verification'}
+Problem: Model sounds confident but could be wrong!
+
+✅ CORRECT EXAMPLE 1: Verify with Ground Truth
+----------------------------------------------------------------------
+Question: What is capital of France?
+Answer: {'answer': "I don't know", 'confidence': 0.0, 'source': 'none'}
+Benefit: Only claims certainty for verified facts
+
+
+❌ WRONG EXAMPLE 2: Assuming All Outputs Are Reliable
+----------------------------------------------------------------------
+Query: Tell me about quantum computers
+Response: {'response': 'Quantum computers can break all encryption instantly', 'verified': True}
+Problem: Spreads misinformation without fact-checking!
+
+✅ CORRECT EXAMPLE 2: Fact-Check and Add Sources
+----------------------------------------------------------------------
+Query: Tell me about quantum computers
+Response: {'claim': 'Quantum computers are powerful but limited', 'verified_statement': 'Quantum computers excel at specific problems, not all tasks', 'source': 'MIT, 2024', 'confidence': 0.95}
+Benefit: Factually accurate with cited sources
+
+
+❌ WRONG EXAMPLE 3: Ignoring Provided Context (RAG)
+----------------------------------------------------------------------
+Question: How does our company use ML?
+Context provided: Our company uses machine learning for fraud detection, with 99.5% accuracy
+Answer: {'answer': 'Machine learning is a field of AI', 'used_context': False}
+Problem: Ignores company-specific information!
+
+✅ CORRECT EXAMPLE 3: Prioritize Provided Context (RAG)
+----------------------------------------------------------------------
+Question: How does our company use ML?
+Context provided: Our company uses machine learning for fraud detection, with 99.5% accuracy
+Answer: {'answer': 'Based on the provided information: Our company uses machine learning for fraud detection, with 99.5% accuracy', 'used_context': True, 'source': 'provided_context'}
+Benefit: Uses company-specific information accurately
+
+
+======================================================================
+KEY TAKEAWAYS - LLM FUNDAMENTALS
+======================================================================
+
+❌ WRONG APPROACHES:
+   1. Trust model confidence alone
+   2. Use output without verification
+   3. Ignore provided context
+   4. Assume fluent text = accurate
+
+✅ CORRECT APPROACHES:
+   1. Verify against ground truth
+   2. Fact-check and cite sources
+   3. Prioritize provided context (RAG)
+   4. Test on fixed evaluation set
+
+🎯 PRINCIPLE: Confidence ≠ Correctness
+
+Command: C:\Users\adity\AppData\Local\Programs\Python\Python312\python.exe C:\Users\adity\OneDrive\Documents\GitHub\Full-Stack-AI-Engineer\LLM\07-llm-fundamentals\llm_fundamentals.py
+
+
+
+[runner] Exit status: success

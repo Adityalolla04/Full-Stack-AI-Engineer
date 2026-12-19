@@ -1,6 +1,6 @@
 # CNNs and Image Classification
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ Convolutions learn local patterns shared across image positions.
 
 Study kernels, channels, stride, padding, pooling, receptive fields, augmentation, and classification metrics.
 
-## Think through this example
+## Real-world example
 
 A small shift in an image should not arbitrarily change a robust class prediction.
 
@@ -18,11 +18,11 @@ A small shift in an image should not arbitrarily change a robust class predictio
 
 Applying training augmentation to validation in a way that makes comparisons inconsistent.
 
-## Practice yourself
+## Check your understanding
 
 Explain the shapes through a CNN in your existing classification notebook.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [cnn_image_classification.py](cnn_image_classification.py) from the repository root with `python ML-DL-CV/12-cnns-and-image-classification/cnn_image_classification.py`. It trains a small CNN on generated line images; this is a shape/training demo, not a real image benchmark.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/dl). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

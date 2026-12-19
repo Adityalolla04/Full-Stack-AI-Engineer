@@ -1,6 +1,6 @@
 # Transfer Learning and Fine Tuning
 
-[Back to ML-DL-CV](../README.md) · [Your practice space](practice/README.md)
+[ML-DL-CV overview](../README.md)
 
 ## In simple words
 
@@ -10,7 +10,7 @@ Reuse pretrained representations rather than learning every feature from scratch
 
 Compare frozen-feature extraction with partial/full fine-tuning; align preprocessing and learning rates with the pretrained model.
 
-## Think through this example
+## Real-world example
 
 A limited image dataset may benefit from a pretrained encoder and a smaller task-specific head.
 
@@ -18,11 +18,11 @@ A limited image dataset may benefit from a pretrained encoder and a smaller task
 
 Unfreezing everything immediately without monitoring overfitting.
 
-## Practice yourself
+## Check your understanding
 
 Plan staged fine-tuning and compare it with a frozen baseline.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+Run the companion [transfer_learning.py](transfer_learning.py) from the repository root with `python ML-DL-CV/13-transfer-learning-and-fine-tuning/transfer_learning.py`. It demonstrates freezing a feature extractor and training a task head; its toy backbone is randomly initialized, not pretrained.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/dl). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

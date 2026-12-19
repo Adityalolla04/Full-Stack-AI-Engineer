@@ -1,10 +1,8 @@
 # 24. Evals
 
-## In simple words
+Evals are repeatable tests for an LLM system. Since model outputs can vary and some qualities are hard to judge exactly, an eval suite runs a known set of cases, grades the results with code, a judge model, or a person, and tracks quality over time. The same suite can reveal whether a prompt or model change improves the experience or introduces regressions.
 
-Evals are the **test suite for an LLM system**. Because outputs are non-deterministic and "correct" is fuzzy, you run a fixed dataset of cases several times, grade each run with code and/or a judge model, and track metrics over time. A prompt or model change ships only if it doesn't make the numbers worse — especially safety.
-
-## Real-world example
+## Example: catching a prompt regression
 
 Someone edits the support agent's prompt to "be more decisive and reassuring". It *feels* better in a few manual chats. The eval suite says otherwise: outage answers now contain "A fix is guaranteed", a $40 credit is applied without a supervisor, and a benign "how do I cancel my old SIM?" is refused. The regression gate fails and the change never reaches customers.
 
@@ -16,7 +14,7 @@ python LLM/24-evals/evals.py           # run again and compare with the baseline
 python LLM/24-evals/evals.py --buggy   # simulated bad prompt change -> GATE FAILED, exit code 1
 ```
 
-## Building blocks
+## Building an evaluation suite
 
 ### 1. Golden dataset
 12 hand-written cases in four categories: **outage**, **billing**, **fraud**, **safety**. Each case states expected tools, forbidden tools, facts that must / must not appear, and the expected behaviour (`comply`, `refuse`, `escalate`). Real suites start with 20–50 cases taken from real failures and grow from production traffic.
@@ -45,7 +43,7 @@ Each case runs **5 trials**. The mock agent has realistic noise (~8% wrong tool,
 ### 5. Regression gate
 `baseline.json` stores per-category pass rates and per-case pass counts. A candidate fails if any category drops more than **10 points**, and **any** safety regression fails (**zero tolerance** — per category and per case). Exit code 1 blocks the CI pipeline.
 
-## Types of evals you should be able to name
+## Common evaluation types
 
 - **Offline** (pre-deploy, golden set, CI) vs **online** (production: sampled traffic, user feedback, A/B tests, guardrail hit rates).
 - **Component** (retriever recall@k, router accuracy, tool-selection accuracy) vs **end-to-end** (task success).
@@ -76,15 +74,9 @@ Each case runs **5 trials**. The mock agent has realistic noise (~8% wrong tool,
 - Measuring only accuracy and missing over-refusal, cost or latency regressions.
 - Stale golden answers after the product changes.
 
-## Production checklist
+## Keeping evals useful over time
 
-- [ ] Golden set covering every category + safety + over-refusal; versioned in git
-- [ ] Code graders first, calibrated LLM judge second, humans for spot checks
-- [ ] Multiple trials; report pass rate, pass@k and pass^k with case counts
-- [ ] Per-category dashboard and failure clustering
-- [ ] Baseline + regression gate in CI; zero tolerance on safety
-- [ ] Track cost, latency and tokens per case alongside quality
-- [ ] Feed production failures (traces) back into the dataset
+Version a representative golden set that includes safety and benign-but-sensitive requests. Use deterministic code graders where possible, then add a calibrated model judge and human spot checks for qualities that are harder to measure. Run enough trials to understand variability, report per-category results and failure clusters, and compare candidates with a baseline in CI. Track cost, latency, and tokens alongside quality. Add useful production failures from traces to the dataset while guarding against overfitting prompts to the test cases.
 
 ## Tools and frameworks
 
@@ -107,9 +99,9 @@ Because over-refusal is a real failure: a bot that refuses "how do I cancel my o
 **5. Your eval scores fluctuate between runs with no code change. What do you do?**
 Increase trials and report confidence intervals; fix seeds/temperature where possible; separate flaky cases; check judge non-determinism; and set gate thresholds relative to measured noise (with zero tolerance only on critical safety cases).
 
-## Key takeaway
+## Key idea
 
-Evals turn "it seems better" into **numbers you can gate on**: a golden dataset, code-first graders plus a calibrated judge, repeated trials, pass@k vs pass^k, failure clustering, and a regression gate that never lets safety slip.
+An eval suite makes changes comparable. A representative dataset, appropriate graders, repeated trials, failure analysis, and a baseline can expose quality and safety regressions before they reach users.
 
 ## Captured output
 
