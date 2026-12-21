@@ -1,34 +1,30 @@
 # Command
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](command.py)
 
-## In simple words
+## Concept
 
-Represent an action as an object or record so it can be queued, logged, or retried.
+A command represents a requested action as data plus the behavior or handler that executes it. Keeping the request separate from execution lets the system queue, log, authorize, retry, or schedule it. A command often carries an identifier and the minimum inputs needed to perform one operation.
 
-## What to understand
+## When it helps
 
-Separate request description from execution. Undo and idempotency require explicit design.
+Use commands for deferred work, audit trails, user actions, or operations that need a consistent dispatch mechanism. They are useful when execution may happen later or in another process. A direct method call is clearer for simple synchronous behavior, and representing an action as an object does not automatically make it reversible.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A reindex command carries document identity rather than a live browser request.
+Define command fields, versioning, authorization context, handler ownership, and delivery semantics. If commands are retried, make effects idempotent or attach a deduplication key. Undo requires a compensating command or stored prior state; it is not guaranteed by the pattern. Durable queues add replay and monitoring needs, while in-process commands are easier but disappear on process failure.
 
-## Common mistake
+## Failure modes
 
-Assuming every command is reversible or safe to retry.
+Retries can apply an effect twice if the command is not idempotent. Persisting a live request or object reference makes replay fragile and may retain sensitive data. A command with too many unrelated fields can become a generic workflow payload, and a handler that silently ignores unsupported versions can corrupt behavior.
 
-## Practice yourself
+## Example: reindex document
 
-Define create-task and cancel-task commands with retry rules.
+A `ReindexDocument` command carries a document ID, desired index version, and command ID rather than a browser request object. A worker checks that the command has not already been applied, loads current document metadata, and indexes the latest version. Replaying a timed-out command is therefore safe and does not rely on stale request data.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Define commands for creating and cancelling a study task. Which command fields are required for later execution, what action is idempotent, and how would an undo differ from retrying the original command?
 
 ## Reference
 

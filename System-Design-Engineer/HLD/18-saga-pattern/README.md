@@ -1,34 +1,30 @@
 # Saga Pattern
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](saga_pattern.py)
 
-## In simple words
+## Concept
 
-A saga coordinates a multi-step business operation using local transactions and compensating actions.
+A saga coordinates a business operation that spans services, where each service commits its own local transaction. If a later step fails, the workflow may run compensating actions to counter earlier effects. A compensation is a new domain operation, not a rollback of the original transaction, and it may itself fail or require retry.
 
-## What to understand
+## When it helps
 
-Compensation is a new business action, not a universal database rollback. Steps and compensation must tolerate retries.
+Use a saga when an operation must span independently owned data stores and a single distributed transaction is unavailable, undesirable, or too costly. It fits workflows with meaningful recovery actions, such as reservations and payments. If the steps can live in one database transaction, a saga adds unnecessary states and failure paths.
 
-## Think through this example
+## Design decisions and trade-offs
 
-If a reservation succeeds but payment fails, release the reservation through a compensating operation.
+Choose orchestration, where a coordinator records and advances steps, or choreography, where services react to events. Track a durable workflow state, step identity, retry policy, timeout, and compensation for each effect. Idempotency keys protect against repeated commands. Define which actions are reversible, which require manual repair, and what users see while the workflow is in progress.
 
-## Common mistake
+## Failure modes
 
-Assuming every external side effect can be perfectly undone.
+Compensation can fail after a partial external side effect, and repeating a payment or reservation without idempotency can duplicate it. Delayed or reordered events may move the workflow into an invalid state. A coordinator crash must not lose progress, and a workflow that remains stuck needs alerts and an operational recovery path.
 
-## Practice yourself
+## Example: course enrollment and payment
 
-Design an enrollment-and-payment saga with failure at each step.
+Enrollment first reserves a seat, then charges the learner, then confirms access. If payment is declined, the saga releases the reservation. If the payment provider times out after charging, the workflow queries or retries with the same idempotency key before deciding whether to compensate, avoiding both a duplicate charge and an unearned enrollment.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Map the durable states and compensation for reservation, payment, and access provisioning. What if the payment response is lost after the charge succeeds, and which actions require an idempotency key or human repair?
 
 ## Reference
 

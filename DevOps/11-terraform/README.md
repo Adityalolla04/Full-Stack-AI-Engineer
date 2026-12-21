@@ -1,35 +1,28 @@
 # Terraform
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Terraform example](terraform_local.tf)
 
-## In simple words
+## In plain language
 
-Terraform manages infrastructure through declarative configuration and tracked state.
+Terraform describes infrastructure declaratively: configuration expresses what resources and relationships should exist, while Terraform compares that description with state and proposes changes. A plan is an important review boundary between writing configuration and making changes.
 
-## What to understand
+## How it works and where it helps
 
-Understand plan versus apply, state storage, locking, drift, and resource lifecycle.
+Providers translate resource declarations into operations for a target platform. Terraform records resource identities and attributes in state so later plans can compare desired and known actual values. Variables, modules, and outputs help organize reusable configurations. A reviewable plan can make infrastructure changes more predictable and auditable.
 
-## Think through this example
+Terraform is useful for repeatable provisioning across environments and for managing resources as code. It does not remove the need to protect state, review provider behavior, or coordinate changes when several people share the same resources.
 
-A plan describes the difference between declared and observed infrastructure.
+## Trade-offs and failure modes
 
-## Common mistake
+State may contain sensitive attributes even when the source configuration does not, so backend access and encryption matter. Concurrent changes can conflict if state locking is absent. A plan can become stale, providers can behave differently across versions, and manual changes create drift. Destroy or replacement operations can remove data or interrupt service; a saved plan is not a substitute for impact review.
 
-Treating state as harmless metadata or applying a destructive plan without review.
+## Practice
 
-## Practice yourself
+1. Separate configuration, state, provider, and plan in a diagram.
+2. Inspect the adjacent local-only resource and predict the kind of change a plan would show.
+3. Explain why applying a plan is a separate and consequential step from formatting or validating configuration.
+4. List the access and backup controls required before choosing a shared state backend.
 
-Describe how two collaborators share state safely and review a hypothetical change plan.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Terraform file](terraform_local.tf) uses Terraform's built-in data resource and no cloud provider. Formatting and planning can be performed locally when Terraform is installed; do not apply it or add remote backends.

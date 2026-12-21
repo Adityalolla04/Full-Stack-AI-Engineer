@@ -1,35 +1,31 @@
 # Linked List
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the linked list example](linked_list.py)
 
-## In simple words
+## Concept
 
-Nodes hold values and links rather than relying on contiguous positions.
+A linked list is a chain of nodes. Each node stores a value and a reference to the next node; a singly linked list stores no direct index into the chain. The head reference identifies the first node, and the final node points nowhere. Unlike a dynamic array, the nodes need not occupy adjacent memory positions.
 
-## What to understand
+Rewiring a known node's link can be constant time, but reaching a node by position still requires walking from the head. Reversal illustrates the main care required: save the next link before redirecting the current node, or the remaining chain becomes unreachable.
 
-Traversal is O(n). Changing a known link can be O(1), but finding that link still costs time.
+## When to use it
 
-## Think through this example
+Linked lists can be useful when an algorithm already has references to positions and must insert or remove nodes without shifting a large contiguous sequence. They also appear in pointer-manipulation exercises and some specialized structures. For general-purpose indexed collections, a Python list is usually simpler and more cache-friendly; linked lists are not automatically faster for insertion if locating the insertion point is still required.
 
-Reversing A to B to C requires saving the next link before redirecting the current one.
+## Complexity
 
-## Common mistake
+Finding a value or the node at position k takes O(n) time. Inserting or removing after a known node takes O(1); finding that node may still take O(n). Reversing n links takes O(n) time and O(1) extra space iteratively. A recursive reversal uses O(n) call-stack space.
 
-Losing the remaining list by overwriting a link too early.
+## Decisions and pitfalls
 
-## Practice yourself
+Track the head separately because it changes during reversal or a front insertion. Before changing a link, preserve any reference needed to continue traversal. Decide how to handle an empty list and whether nodes can be shared elsewhere. Cycle detection requires reasoning about node identity, not merely equal values; tests should include a self-loop as well as a multi-node cycle.
 
-Reverse a list and detect cycles; include empty, single-node, and self-loop cases.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Reverse a singly linked list iteratively while preserving every node.
+2. Detect a cycle using two references that advance at different speeds, and explain why they eventually meet if a cycle exists.
+3. Test an empty list, one node, several nodes, and a node that points back to itself.
 
-## Recall check
+## Further reading
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/linked-list-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+[AlgoMaster linked list introduction](https://algomaster.io/learn/dsa/linked-list-introduction) reviews linked-list operations and trade-offs.

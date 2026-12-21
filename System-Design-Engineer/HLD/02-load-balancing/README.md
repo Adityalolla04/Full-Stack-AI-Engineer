@@ -1,34 +1,30 @@
 # Load Balancing
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](load_balancing.py)
 
-## In simple words
+## Concept
 
-A load balancer routes requests among healthy backends.
+A load balancer distributes incoming connections or requests across a pool of backends. It can choose a destination using round robin, observed connection counts, weights, or a hash of a stable key. Health checks and routing policy determine which backends are eligible; balancing is effective only when the destinations can actually handle the work independently.
 
-## What to understand
+## When it helps
 
-Compare round robin, least connections, and hashing. Health checks, connection duration, and session state affect routing.
+Use load balancing to spread traffic over application replicas, remove unhealthy instances from service, and direct traffic during deployments or across zones. Round robin is simple when requests have similar cost. Least-connections can help with long-lived or uneven-duration work, while key-based routing is useful when requests benefit from locality or session affinity.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Three API instances can share traffic, but an unhealthy instance should stop receiving new requests.
+Decide whether balancing occurs at the network, transport, or application layer; where health is checked; how quickly an unhealthy target is withdrawn; and whether client identity must be preserved. Sticky sessions simplify local state but constrain rebalancing and failover. Least-connections needs accurate, timely observations, and request-count policies can be misleading when operations vary greatly in cost. The balancer itself needs redundancy and a safe configuration rollout.
 
-## Common mistake
+## Failure modes
 
-Ignoring the balancer's own availability or uneven request cost.
+Health checks that test only process liveness can send requests to an instance whose database dependency is unusable. Slow checks can leave dead targets in rotation; overly sensitive checks can eject healthy targets during a brief pause. Uneven request cost, persistent connections, or skewed hash keys can overload a backend despite apparently even request counts.
 
-## Practice yourself
+## Example: an answer API
 
-Sketch routing for short API calls and long-lived WebSockets; compare failure behavior.
+Three stateless answer API instances receive requests through a redundant load-balancer tier. Short requests use weighted round robin, and readiness checks confirm that each instance can reach its required dependencies. WebSocket connections remain attached to one instance, so deployments drain existing sessions gradually rather than abruptly terminating them.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Compare round robin, least-connections, and client-key hashing for short API calls and long-lived WebSockets. What should the health check test, and how should traffic behave if one zone becomes unreachable?
 
 ## Reference
 

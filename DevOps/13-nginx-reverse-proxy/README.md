@@ -1,35 +1,28 @@
 # Nginx Reverse Proxy
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Nginx configuration](nginx_reverse_proxy.conf)
 
-## In simple words
+## In plain language
 
-A reverse proxy accepts client requests and forwards them to upstream services.
+A reverse proxy accepts requests on behalf of one or more backend services and forwards them to an upstream. Nginx can route by hostname or path, add or forward headers, terminate TLS, and serve static content. Clients see the proxy as the public-facing endpoint rather than connecting directly to each application process.
 
-## What to understand
+## How it works and where it helps
 
-Study TLS termination, routing, headers, timeouts, upload limits, and trusted proxy settings.
+Nginx listens on configured addresses and ports, matches a server and location, then handles or proxies the request. Forwarded headers can communicate the original host and client context to an upstream. The proxy can centralize request limits, access logging, TLS policy, and path routing for a small service group.
 
-## Think through this example
+This is useful for a local development gateway or a controlled edge layer. It does not automatically make the upstream secure, and other products may be a better fit for service discovery, dynamic routing, or managed global traffic.
 
-The proxy serves static assets and forwards API requests to the application.
+## Trade-offs and failure modes
 
-## Common mistake
+An incorrect path rewrite can break backend routing. Missing or spoofable forwarded headers can cause the application to misidentify a client or scheme. Timeouts that are too short interrupt slow requests, while excessively long timeouts tie up connections. A proxy health endpoint can succeed even when the backend is down. Binding to a public interface or enabling an unintended upstream can expose services.
 
-Trusting forwarded headers from arbitrary clients.
+## Practice
 
-## Practice yourself
+1. Trace how a request to the API location in the configuration would reach its upstream.
+2. Explain why the health response does not test the upstream's availability.
+3. Identify which listener and upstream addresses are intentionally local-only.
+4. List the TLS, timeout, logging, and health-check decisions needed before adapting a proxy configuration.
 
-Draw proxy-to-application flow and choose request-size and timeout limits.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Nginx configuration](nginx_reverse_proxy.conf) listens on loopback and proxies only to a loopback placeholder upstream. It is a static example; it starts no server and contacts no external host.

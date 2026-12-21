@@ -1,35 +1,34 @@
 # Logging and Monitoring
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-Logs describe events; metrics summarize behavior; traces connect work across components.
+Logging records notable events and context that help explain application behavior. Monitoring continuously measures health through request rate, error rate, latency, queue depth, and resource use. Metrics summarize events, traces connect work across services, and logs provide event detail. Together they help teams detect and investigate problems.
 
-## What to understand
+## How it works
 
-Record request IDs, latency, error rate, and useful context while redacting secrets and personal content.
+Applications emit structured, timestamped events with consistent fields and correlation identifiers, while metrics aggregate counts, distributions, and gauges. Dashboards and alerts compare signals with objectives and thresholds. Instrumentation should answer operational questions, with retention and access controls appropriate to the data. A log entry is evidence, not automatically a reliable explanation of causality.
 
-## Think through this example
+## Why and when to use it
 
-A slow ingestion request can be linked to a database span rather than guessed from a generic error.
+Observability shortens incident response and reveals regressions, but high-cardinality metrics, verbose logs, and long retention cost money and create privacy exposure. Sampling and aggregation reduce volume but may hide rare events. Alerts that are too sensitive cause fatigue; broad alerts miss impact. Measure user-visible behavior and critical dependencies, not merely process uptime.
 
-## Common mistake
+## Common failure modes
 
-Logging entire prompts, tokens, or credentials by default.
+Logging passwords, access tokens, session IDs, or private notes can create an incident. Unstructured messages are hard to search, and missing correlation IDs make requests difficult to follow. Averages can hide slow tails, while alerts without an owner create noise. Consider clock skew, dropped telemetry, and monitoring outages too.
 
-## Practice yourself
+## Study Session API scenario
 
-Design a minimal dashboard and log fields for a failing upload.
+If learners report slow session saves, the team needs a request correlation ID, endpoint latency distributions, error counts, and database signals. Logs should record the operation and safe session identifier, not credentials or private notes. An alert can trigger when a latency objective is persistently missed. The neighboring script emits fake events and metrics to memory without files or a monitoring service.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Choose service indicators for session creation and explain their user impact.
+2. Design safe log fields that trace requests without secrets or private notes.
+3. Set an alert condition with a time window, owner, and first response action.
+4. Run the example and identify missing production signals and retention controls.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [logging_and_monitoring.py](logging_and_monitoring.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

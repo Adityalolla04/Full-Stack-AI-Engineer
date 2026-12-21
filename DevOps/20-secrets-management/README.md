@@ -1,35 +1,28 @@
 # Secrets Management
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Python example](secrets_management.py)
 
-## In simple words
+## In plain language
 
-Secrets require controlled storage, distribution, rotation, and revocation.
+A secret is sensitive data such as a password, API token, private key, or signing credential. Secrets management controls how those values are created, stored, delivered, used, audited, and rotated. The goal is to make the value available only to an authorized workload for the shortest practical time.
 
-## What to understand
+## How it works and where it helps
 
-Use scoped identities and managed secret access; keep secrets out of source, logs, images, and build artifacts.
+A workload should identify itself, request only the secret it needs, receive it through a protected channel, and avoid exposing it in logs or diagnostics. A secrets manager can provide access policy, encryption, version history, audit records, and rotation workflows. Short-lived credentials and workload identity can reduce the need to distribute long-lived keys.
 
-## Think through this example
+Secrets management is essential when applications depend on credentials or signing material. It complements, rather than replaces, least privilege, secure transport, incident response, and careful data handling. A secret that has been committed should be treated as exposed and rotated; deleting the visible file is not sufficient.
 
-A workload reads a scoped credential at runtime and can rotate it without a source commit.
+## Trade-offs and failure modes
 
-## Common mistake
+Central stores introduce availability and policy dependencies. Overly broad access, stale credentials, accidental logging, and secrets copied into build artifacts are common risks. Rotation can break clients that cache values or cannot accept overlapping versions. Encryption at rest alone does not protect a value from a process that is already authorized to read it.
 
-Assuming environment variables alone solve the entire secret lifecycle.
+## Practice
 
-## Practice yourself
+1. Follow the sample reference through its fake authorization check without handling any real credential.
+2. Explain why storing a secret in source control or an image layer is risky even if a later commit removes it.
+3. Design a rotation sequence that allows a service to move from one version to another without downtime.
+4. Identify where logs, crash reports, and environment dumps could accidentally reveal sensitive values.
 
-Draw credential access and rotation with least privilege and an outage recovery path.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Python simulation](secrets_management.py) uses secret names and access decisions only; it contains no credential values and stores no secret. It demonstrates authorization and redaction in memory without connecting to a vault or cloud service.

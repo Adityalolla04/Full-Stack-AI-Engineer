@@ -1,35 +1,34 @@
 # SQL vs NoSQL
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-Choose storage by data relationships, access patterns, and consistency needs.
+SQL databases organize data in relations with defined columns and use a query language to filter, join, and aggregate it. NoSQL is a broad family including document, key-value, wide-column, and graph databases; these systems do not share one data model or consistency guarantee. Compare concrete workload requirements rather than assuming one category is always faster.
 
-## What to understand
+## How it works
 
-Relational stores support structured relationships and constraints; document/key-value/other stores optimize different workloads. These labels do not determine every transaction guarantee.
+A relational model separates entities into tables and relates them with keys, constraints, and transactions. A document model often stores related fields together, making a common read convenient but potentially duplicating data. The application or database then decides how linked information is updated, how consistency is enforced, and which queries are supported.
 
-## Think through this example
+## Why and when to use it
 
-Study sessions and users fit relational constraints; a flexible document payload may fit a document model.
+Relational databases are often a good default when relationships, constraints, and flexible querying are central. Document stores can fit nested records and access patterns that read an aggregate together. Joins and schema changes have costs; duplicated document data complicates updates. Evaluate consistency, query shapes, scale, tooling, backups, and operational expertise with representative data.
 
-## Common mistake
+## Common failure modes
 
-Choosing a database based only on popularity or the claim that NoSQL always scales better.
+Choosing based on trend or a single benchmark is a common mistake. A document model gets difficult when frequently updated facts are duplicated, while a relational schema can become awkward if variable records are forced into poorly designed tables. Ignoring restore tests, growth patterns, migration strategy, transactions, and operational skills also creates risk.
 
-## Practice yourself
+## Study Session API scenario
 
-Model the same app relationally and as documents; compare three queries.
+The Study Session API could use relational tables for learners, sessions, and enrollments to enforce ownership and support reports. A document store might suit an independently read session summary with nested notes and a stable aggregate boundary. Compare actual reads, edits, and deletion before choosing. The neighboring script compares a tiny SQLite join with an in-memory document representation; it uses no external database.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. List required queries, including ownership checks and aggregate reports.
+2. Sketch relational and document representations and identify duplicated facts.
+3. Compare title edits, enrollment removal, and a consistency failure in both models.
+4. Run the comparison and name the workload assumptions it cannot test.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [sql_vs_nosql.py](sql_vs_nosql.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

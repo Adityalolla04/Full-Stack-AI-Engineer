@@ -1,34 +1,30 @@
 # Factory
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](factory.py)
 
-## In simple words
+## Concept
 
-A factory separates object creation decisions from object use.
+A factory moves object-creation decisions out of the code that uses the objects. A simple factory selects a concrete implementation from input or configuration. Factory Method lets a subclass or creator customize which product is instantiated. Both differ from Abstract Factory, which creates a compatible family of related products.
 
-## What to understand
+## When it helps
 
-A simple factory selects concrete objects; Factory Method lets subclasses customize creation. Understand that distinction.
+Use a factory when creation involves meaningful selection, validation, configuration, or dependency assembly and callers should depend on a stable product contract. A direct constructor is clearer when there is one simple concrete type and no creation policy. Factories are especially useful at boundaries where input formats or provider choices vary.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Choose a PDF or text parser while callers use the same parsing contract.
+Decide whether selection belongs in a standalone function, a factory object, or a creator hierarchy. Keep the product contract focused and make unsupported inputs explicit. A centralized creation point prevents conditionals from spreading, but a registry or plugin system should not be added unless runtime extension is needed. Avoid mixing creation with unrelated business orchestration.
 
-## Common mistake
+## Failure modes
 
-Embedding provider selection conditionals throughout the application.
+If callers still branch on concrete product types after creation, the abstraction is incomplete. A factory with a long switch can become a hidden god object, while a hierarchy of creators can overcomplicate a two-option choice. Invalid configuration should fail clearly rather than silently selecting a default implementation.
 
-## Practice yourself
+## Example: file parsers
 
-Design parser creation for two formats and describe how a third format is added.
+A document-ingestion service asks a parser factory for a parser based on the verified MIME type. PDF and plain-text parsers implement the same extraction contract, so the ingestion flow does not need format-specific branches. Adding a third format means registering a parser and its validation rules, not changing downstream chunking logic.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Design parser creation for PDF and text inputs. Where should unsupported types fail, and when would a factory method or plugin registry be worth the added indirection?
 
 ## Reference
 

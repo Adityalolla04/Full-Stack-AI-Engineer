@@ -1,35 +1,33 @@
 # OWASP Top 10
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: owasp_top_10.py](owasp_top_10.py)
 
-## In simple words
+## Explanation
 
-The OWASP Top 10 is an awareness guide to major web application risk categories.
+The OWASP Top 10 is a periodically updated awareness list of important web application risk areas. It helps teams start conversations about design and controls; it is not a complete security standard, a vulnerability scanner, or proof that an application is safe. Treat each release as a snapshot and consult the current OWASP publication when planning real work.
 
-## What to understand
+## Threat model
 
-Use it to organize threat discussion, then use concrete verification requirements and controls. It is not an exhaustive security test plan.
+The broad threat model includes people or automated clients abusing exposed application behavior, mistakes at trust boundaries, compromised dependencies, and unsafe deployment choices. Relevant assets may include user data, account actions, service availability, and the integrity of releases.
 
-## Think through this example
+## Defensive approach
 
-A document app needs checks for access control, injection, configuration, and dependency risks.
+Turn risk categories into concrete assets, entry points, owners, and verifiable controls. Prioritize using impact and likelihood for your own system, then validate controls with code review, tests, configuration review, and monitoring. The adjacent example models a small local risk-to-control inventory; it deliberately does not claim to implement or reproduce the official list.
 
-## Common mistake
+## Trade-offs
 
-Treating a checklist completion as proof that an application is secure.
+A short list is useful for awareness and prioritization but necessarily compresses context. Mapping risks to controls takes time, and controls that are strong for one architecture may be irrelevant or insufficient for another. Use the list as an entry point, not a substitute for threat modeling or applicable compliance requirements.
 
-## Practice yourself
+## Failure modes
 
-Map your planned app's entry points and data stores to relevant risk categories.
+Common failure modes include treating the list as a checklist that guarantees coverage, relying on a scanner to identify every design flaw, and using stale category names as if they were the current edition. A control can also exist on paper while routes, background jobs, or deployment paths bypass it.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Choose an application you own or a local toy project and identify its most important assets and trust boundaries.
+2. Map a few realistic risks to an owner, a preventive control, and a way to verify that control.
+3. Compare your notes with the current OWASP publication and record gaps without testing systems outside your authorization.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Reading reference; supplementary original study notes](https://owasp.org/projects/top-ten?lang=en). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

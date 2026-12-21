@@ -1,34 +1,30 @@
 # Bloom Filter
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](bloom_filter.py)
 
-## In simple words
+## Concept
 
-A Bloom filter can say definitely absent or possibly present using compact probabilistic state.
+A Bloom filter is a compact probabilistic structure for set membership. Several hash functions map each inserted item to bit positions in a bit array. A query that finds any required bit unset proves the item was never inserted; if all are set, the item may be present. Standard insert-only filters have false positives but no false negatives when implemented correctly.
 
-## What to understand
+## When it helps
 
-Standard insert-only filters have false positives but no false negatives if used correctly. Confirm positives against the real store.
+Use a Bloom filter to avoid an expensive exact lookup when most queried values are absent and a small false-positive rate is acceptable. It is commonly placed in front of a database, cache, or remote service. A positive result must still be confirmed against the authoritative store; the filter should not decide authorization or prove that a record exists.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A crawler skips an expensive lookup when a URL is definitely unseen in a membership-check context.
+Choose expected item count, bit-array size, number of hash functions, and acceptable false-positive probability. Larger filters reduce false positives but consume more memory. Standard Bloom filters do not support safe deletion because clearing a shared bit can create false negatives; counting Bloom filters support removal at greater space and complexity. Filters can be rebuilt or updated from a durable source of truth.
 
-## Common mistake
+## Failure modes
 
-Treating a positive as proof of membership or deleting bits from a standard filter.
+As more items are inserted than planned, false-positive rates rise and the filter stops saving lookups. A positive treated as exact membership can hide missing data; stale or mismatched filters can cause needless misses or incorrect assumptions. Clearing bits to delete one item corrupts membership for other items that share those positions.
 
-## Practice yourself
+## Example: duplicate-upload checks
 
-Explain how more inserted keys change false-positive probability and where an exact lookup is still needed.
+A document-ingestion service keeps a Bloom filter of known content hashes in front of a metadata database. A negative result skips a database lookup; a positive result triggers an exact query before rejecting a duplicate. The filter is rebuilt from committed records after a deployment, and database uniqueness remains the final correctness check.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Estimate how memory and false-positive probability change as the filter receives ten times its planned number of hashes. Which path performs the exact check, and how would you handle deletion or rebuilding without treating the filter as authoritative?
 
 ## Reference
 

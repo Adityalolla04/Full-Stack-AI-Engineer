@@ -1,35 +1,34 @@
 # Database Indexing
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-An index provides an alternative lookup path to stored rows.
+An index is an auxiliary data structure that helps a database find rows without scanning every row in a table. Ordered indexes can support equality lookups, ranges, and sorting. An index is separate from logical table data and must be maintained as rows are added, changed, or removed.
 
-## What to understand
+## How it works
 
-Inspect selectivity, composite-column order, write overhead, storage, and query plans.
+For an indexed filter, the database can navigate the index to find matching row references and fetch the needed data. A composite index stores values in a particular column order, so its usefulness depends on query predicates and sorting. The query planner estimates alternatives; an index existing does not guarantee that the planner will use it.
 
-## Think through this example
+## Why and when to use it
 
-An index on owner and creation time can help retrieve recent sessions for one owner.
+Indexes can reduce lookup work, especially for selective queries on large tables, but consume storage and add write work. Too many indexes slow inserts and updates, increase backup size, and add maintenance. A table scan may be cheaper for a small table or a query returning most rows. Measure with realistic data and inspect query plans.
 
-## Common mistake
+## Common failure modes
 
-Adding indexes without measuring or assuming every query will use them.
+Teams often index every field, overlook composite-column order, or assume an index guarantees speed. Low-selectivity fields may provide little benefit, and stale statistics can lead to a poor plan. Diagnose the actual filter, sort, result size, and execution plan before changing schema or query shape.
 
-## Practice yourself
+## Study Session API scenario
 
-Choose an index for a filter-and-sort query and explain its cost on writes.
+A Study Session dashboard retrieves one learner?s sessions ordered by start time. A combined learner-and-time index may help that query, while an index on rarely used notes may only raise write cost. The team checks the database plan and measures reads and creation before and after the change. The neighboring script simulates a scan and sorted lookup; it is not a production benchmark.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Describe the dashboard filter and ordering.
+2. Propose a single-field and composite index, including column order and rationale.
+3. List the storage and write costs to measure after adding an index.
+4. Run the simulation and explain why it cannot predict a production query plan.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [database_indexing.py](database_indexing.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

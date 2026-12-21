@@ -1,34 +1,30 @@
 # API Gateway
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](api_gateway.py)
 
-## In simple words
+## Concept
 
-A gateway is an entry point that routes external requests and applies shared edge policies.
+An API gateway is a managed entry point between clients and backend services. It can route requests, terminate client connections, enforce shared edge policies, and translate between external and internal API shapes. Unlike a business service, the gateway should handle cross-cutting request concerns and dispatch work rather than own the domain's source of truth.
 
-## What to understand
+## When it helps
 
-Common duties include authentication checks, rate limits, and request routing. Services still enforce resource authorization.
+Use a gateway when clients need one stable public endpoint over several services, when routing and protocol concerns should be centralized, or when edge-level limits and authentication checks must be consistent. A small application may be simpler with a reverse proxy or direct service endpoints. The gateway does not replace authorization in the service that owns the resource.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A browser calls one gateway that routes document and profile requests to different services.
+Choose which responsibilities belong at the edge, what identity context is forwarded, how timeouts and retries are bounded, and whether responses are aggregated. A gateway simplifies clients but becomes a critical dependency and can add latency or a bottleneck. Keep business-specific rules in their owning service, version public contracts deliberately, and make gateway configuration changes observable and reversible.
 
-## Common mistake
+## Failure modes
 
-Treating gateway authentication as sufficient document-level authorization.
+Authenticating a user at the gateway does not establish that the user may access a particular document. Blind retries can duplicate non-idempotent operations, and a gateway outage can block every route. Incorrect routing or header forwarding can break services or trust spoofed identity data. Overloaded aggregation can couple unrelated backend failures into one client error.
 
-## Practice yourself
+## Example: learning application API
 
-Draw request processing and decide which checks belong at the gateway versus the service.
+A browser sends profile and document requests to one gateway. The gateway validates the access token, applies a per-tenant request limit, and routes each path to its service. The document service independently checks the user's permission for the requested document before returning metadata or bytes.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Trace an authenticated document request through gateway and service. Which identity and rate-limit checks are shared edge policies, which authorization decision belongs to the service, and how should a timed-out request be handled without duplicating a write?
 
 ## Reference
 

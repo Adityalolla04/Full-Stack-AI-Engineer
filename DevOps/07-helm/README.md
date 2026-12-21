@@ -1,35 +1,28 @@
 # Helm
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Helm values](helm_values.yaml)
 
-## In simple words
+## In plain language
 
-Helm packages parameterized Kubernetes resources as charts.
+Helm packages Kubernetes resources into charts and supplies configurable values for different releases. A chart provides reusable templates; values tailor those templates for a particular installation. A release represents an installation and its revision history within a cluster.
 
-## What to understand
+## How it works and where it helps
 
-Understand templates, values, release history, upgrades, and chart dependencies. Review rendered resources before applying.
+Chart metadata describes the package, templates render Kubernetes manifests, and a values file supplies settings such as replica count, image reference, or service type. Users can inspect the rendered output before applying it. Values files can be layered, so the final result depends on defaults, supplied overrides, and chart version.
 
-## Think through this example
+Helm is useful when many environments need similar resources with controlled differences or when an application should be versioned and upgraded as a unit. For a few simple manifests, plain Kubernetes YAML may be easier to review and operate.
 
-The same chart can use different replica counts in development and production.
+## Trade-offs and failure modes
 
-## Common mistake
+Templating can hide the actual manifest and make debugging harder if teams do not inspect rendered output. Unclear value names and implicit defaults create configuration surprises. Upgrades may change immutable fields, resource names, or defaults; rollback may not undo external data changes. Charts can also include hooks or dependencies with side effects, so package provenance and rendered output require review.
 
-Hiding complex behavior in templates without inspecting the output.
+## Practice
 
-## Practice yourself
+1. Map each value in the sample to an operational decision it controls.
+2. Decide which values should be common defaults and which should be specific to an environment.
+3. Describe what you would inspect in rendered manifests before applying a chart.
+4. Add a brief note describing how a value mismatch could make an application unreachable.
 
-Plan chart values and explain a safe upgrade and rollback.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [values file](helm_values.yaml) is a values-shaped configuration sketch using a local image reference and no credentials. It does not include or install a chart and will not contact a chart repository or cluster.

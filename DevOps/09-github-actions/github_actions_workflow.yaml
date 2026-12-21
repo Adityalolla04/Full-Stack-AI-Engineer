@@ -1,0 +1,13 @@
+name: Offline learning workflow
+
+on:
+  workflow_dispatch:
+
+permissions: {}
+
+jobs:
+  explain-gate:
+    runs-on: self-hosted
+    steps:
+      - name: Report a local check placeholder
+        run: echo "This is a teaching workflow; no deployment is configured."

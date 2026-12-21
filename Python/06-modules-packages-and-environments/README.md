@@ -1,6 +1,6 @@
 # Modules Packages and Environments
 
-[Back to Python](../README.md) · [Your practice space](practice/README.md)
+[Back to Python](../README.md)
 
 ## In simple words
 
@@ -22,7 +22,7 @@ Depending on hidden notebook execution order or global package installations.
 
 Plan the files and environment needed to turn one existing notebook routine into a small package.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+The adjacent [modules-packages-environments.py](modules-packages-environments.py) script provides examples to compare with your plan.
 
 ## Recall check
 

@@ -1,35 +1,31 @@
 # Union Find
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the union find example](union_find.py)
 
-## In simple words
+## Concept
 
-Maintain groups that merge as connections are added.
+Union-find, also called disjoint-set union, maintains a collection of non-overlapping groups. Find returns a representative for the group containing an item; union merges the groups of two items. It is efficient when relationships are added over time and the main question is whether two items are now connected.
 
-## What to understand
+Path compression shortens paths during find, while union by size or rank attaches the smaller tree beneath the larger one. Together these techniques keep the structure very shallow over a sequence of operations.
 
-Find identifies a representative; union merges groups. Path compression and union by size/rank make repeated operations very efficient.
+## When to use it
 
-## Think through this example
+Use union-find for incremental connectivity, counting components, cycle detection in undirected graphs, and Kruskal's minimum spanning tree algorithm. It is not suited to arbitrary deletions, because removing an edge may split a component and cannot generally be undone from the representative alone. For dynamic connectivity with deletions, a more specialized approach is needed.
 
-Connecting A-B then B-C puts A and C in the same group.
+## Complexity
 
-## Common mistake
+With path compression and union by size or rank, a sequence of m operations over n elements takes amortized O(m α(n)) time, where α is the inverse Ackermann function and grows so slowly that it is effectively constant for practical input sizes. Storage is O(n). Without the optimizations, a chain-shaped structure can make find O(n).
 
-Trying to support arbitrary edge deletion with a basic union-find structure.
+## Decisions and pitfalls
 
-## Practice yourself
+Count a merge only when two distinct representatives are joined. Keep the representative lookup separate from the union operation, and update the component count only after a successful merge. Decide how elements are indexed or mapped to identifiers. Do not mistake the parent forest for the original graph; it stores connectivity summaries, not every edge.
 
-Count components after edge insertions and detect redundant connections.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Process edge additions and report the number of connected components after each merge.
+2. Detect the first redundant edge in an undirected graph.
+3. Test a self-connection, duplicate connection, already-connected pair, and an initially isolated element.
 
-## Recall check
+## Further reading
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/union-find-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+[AlgoMaster union-find introduction](https://algomaster.io/learn/dsa/union-find-introduction) discusses connectivity and the two optimizations.

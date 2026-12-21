@@ -22,7 +22,7 @@ Creating a class for every small helper or sharing mutable class attributes acci
 
 Model a session and its invariants, then compare a class with a dictionary.
 
-The examples live in `oop-dataclasses.py`. Change the sample values or add a method of your own to see how the class behaves.
+The examples live in [oop-dataclasses.py](oop-dataclasses.py). Change the sample values or add a method of your own to see how the class behaves.
 
 ## Recall check
 

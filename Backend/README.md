@@ -1,8 +1,8 @@
 # Backend
 
-Read one concept, explain the example, then use its `practice/` folder for your own implementation. No new solution code is included.
+This curriculum restores the original 20 backend concepts as Python-only lessons. Each topic has a substantial guide and one runnable teaching script using fake data and only the Python standard library. The scripts run offline, make no external service calls, and do not write persistent data.
 
-The first 20 numbered folders follow the corresponding screenshot order. Any later folders are supplementary foundations.
+These small examples are learning models, not production frameworks or deployment recipes. This is especially important for authentication, OAuth, and uploads: examples do not implement production security controls. Use maintained standards-compliant libraries, trusted identity providers, and reviewed infrastructure for real systems.
 
 ## Concept index
 
@@ -29,4 +29,6 @@ The first 20 numbered folders follow the corresponding screenshot order. Any lat
 
 ## How to study
 
-Start with the README, write a short explanation from memory, and attempt the practice task yourself. Revisit after 1, 7, and 30 days. Mark progress only after you can explain and apply the idea.
+Read a guide, explain the idea in your own words, and run its neighboring Python example. Each guide includes practice steps for adapting the concept to the Study Session API. No practice directories are included; keep personal experiments in your own workspace.
+
+Every example is finite and uses in-memory fake state only. Rerunning it starts clean and cannot contact a database, cache, queue, browser, cloud bucket, or other service.

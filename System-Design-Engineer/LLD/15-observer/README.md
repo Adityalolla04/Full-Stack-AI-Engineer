@@ -1,34 +1,30 @@
 # Observer
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](observer.py)
 
-## In simple words
+## Concept
 
-Notify interested listeners when an object's state changes.
+Observer defines a subject that notifies registered listeners when a relevant state change or event occurs. The subject knows the listener contract but need not know each listener's implementation. Notification can be synchronous within one process or asynchronous through a message broker; those choices have different delivery and failure guarantees.
 
-## What to understand
+## When it helps
 
-Define subscription lifetime, event payload, notification order, and failure handling.
+Use observer when multiple interested components should react to a change without making the source call each one directly. It suits UI updates, in-process lifecycle notifications, and domain events. If every listener must participate in one atomic operation, asynchronous observers are not a substitute for a transaction or explicit orchestration.
 
-## Think through this example
+## Design decisions and trade-offs
 
-When a task completes, a progress view and audit recorder both receive a notification.
+Specify how subscriptions are created and removed, what data the event carries, whether ordering matters, and how listener failures are isolated. Prefer immutable event payloads so one listener cannot mutate what another sees. Synchronous dispatch gives immediate results but couples latency and errors; asynchronous dispatch decouples work but requires durable delivery, retries, and idempotent handlers.
 
-## Common mistake
+## Failure modes
 
-Leaking listeners or allowing one listener failure to block every other one.
+Forgotten unsubscription leaks listeners and can retain objects. A slow synchronous listener delays every publisher, and one exception may prevent later listeners from running. Asynchronous events can be duplicated or arrive late; weak payload contracts and hidden subscriptions make it unclear which effects follow from a state change.
 
-## Practice yourself
+## Example: task completion
 
-Design completion notifications and explain unsubscribe behavior.
+When an ingestion task completes, a progress view updates and an audit recorder stores the outcome. Both subscribe to an immutable completion event. For an in-process observer, subscription lifetime is tied to the view; for durable audit delivery, the event is persisted and retried independently so a temporary listener outage does not lose the record.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Design task-completion notifications for a view, audit recorder, and email sender. Which listeners can be synchronous, how does a listener unsubscribe, and what delivery guarantee does each listener require?
 
 ## Reference
 

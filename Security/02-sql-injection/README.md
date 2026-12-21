@@ -1,35 +1,33 @@
 # SQL Injection
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: sql_injection.py](sql_injection.py)
 
-## In simple words
+## Explanation
 
-Injection occurs when untrusted input changes the intended structure of a database command.
+SQL injection occurs when data supplied by a caller is interpreted as part of a database command. Parameterized queries keep command structure separate from values so that input is treated as data. Parameters generally cannot stand in for identifiers such as table or column names; those require fixed choices or a strict allowlist.
 
-## What to understand
+## Threat model
 
-Use parameterized queries, constrained dynamic identifiers, least-privilege database users, and safe error handling.
+An attacker can influence a search term, identifier, or other value that reaches a database operation. The affected assets include records, account boundaries, and database availability; the impact depends heavily on the database identity and the operation exposed.
 
-## Think through this example
+## Defensive approach
 
-A username containing SQL punctuation must remain data rather than become query syntax.
+Use the database driver or ORM parameter-binding API for every value, validate and allowlist dynamic identifiers, and give the application database role only the permissions it needs. Keep error details out of client responses and test query behavior with synthetic data. The example uses an in-memory SQLite database and a bound value.
 
-## Common mistake
+## Trade-offs
 
-Attempting to fix injection solely by stripping quote characters.
+Binding values is widely supported and usually straightforward, but it does not replace authorization, input constraints, or careful handling of dynamic sort fields. Query builders and ORMs reduce some risks but raw SQL fragments can reintroduce them. Least privilege limits impact but does not prevent injection.
 
-## Practice yourself
+## Failure modes
 
-Describe safe query construction and regression cases in an isolated local lab.
+String concatenation or interpolation can mix data with query syntax. Escaping by hand is fragile across database dialects, encodings, and query contexts. A parameterized lookup can still disclose unauthorized rows if the application omits ownership checks or runs with an unnecessarily powerful database account.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the linked example and trace how the placeholder and value tuple are passed separately.
+2. In a local disposable database, add a second benign fixture and test normal, empty, long, and wrong-type values.
+3. Review each query-building path, including sorting and filtering, and verify authorization independently of parameter binding.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/SQL_Injection_Prevention_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

@@ -1,34 +1,30 @@
 # Facade
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](facade.py)
 
-## In simple words
+## Concept
 
-Offer a simpler entry point to a subsystem with several moving parts.
+A facade offers a smaller, purpose-oriented interface over a subsystem that contains several collaborators. It coordinates an operation on behalf of a caller but can leave parsing, storage, policy, and other responsibilities in their own components. Its value is a clearer entry point, not concealing every behavior in one oversized class.
 
-## What to understand
+## When it helps
 
-A facade coordinates existing components without erasing their separate responsibilities.
+Use a facade when callers repeatedly need the same multi-step interaction or when a subsystem's internal wiring should not be exposed to a particular client. It is useful for application services and integration boundaries. It is not a replacement for domain ownership, transaction design, or a public API that has distinct use cases.
 
-## Think through this example
+## Design decisions and trade-offs
 
-One ingest operation coordinates parsing, chunking, storage, and indexing.
+Define the coherent operations the facade offers, which collaborators it coordinates, and how partial failures are reported. Keep domain rules in the objects that own them; make the facade's sequencing visible enough to test. A simpler caller interface may create coupling between the facade and several internals, so do not make every internal operation available through it.
 
-## Common mistake
+## Failure modes
 
-Turning the facade into an all-purpose object that owns every rule.
+An all-purpose facade accumulates validation, persistence, retries, and business decisions until it becomes a god object. Hiding partial failure can leave callers believing an operation was atomic when only some steps succeeded. A facade that mirrors every subsystem method adds indirection without simplifying actual usage.
 
-## Practice yourself
+## Example: document ingestion
 
-Define a small ingestion facade and list the collaborators it delegates to.
+An `IngestDocument` application operation accepts an uploaded document reference, validates it, invokes a parser, chunks extracted text, stores the chunks, and requests indexing. Each collaborator owns its own rule; the facade gives an API endpoint one place to coordinate the workflow and return a clear processing status.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Define a small ingestion facade and identify each collaborator it invokes. What response should the facade return if storage succeeds but index publication fails, and which rule belongs outside the facade?
 
 ## Reference
 

@@ -1,35 +1,34 @@
 # Caching with Redis
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-Redis can store reusable values with expiry and shared access.
+A cache keeps a copy of data that is expensive to calculate or retrieve so later requests can be served faster. Redis is a widely used in-memory data store supporting cache patterns such as key-value lookup, expiration, and counters. A cache is usually an optimization, not the authoritative source of business records.
 
-## What to understand
+## How it works
 
-Define cache keys, serialization, TTL, invalidation, memory limits, and behavior when Redis is unavailable.
+The application chooses a key, checks the cache before querying its source of truth, and loads the authoritative value on a miss. It stores a copy with an expiration and returns the result. Updates need an invalidation or refresh strategy so stale copies do not outlive the product?s tolerance. TTLs, namespaces, and serialization formats shape the cache contract.
 
-## Think through this example
+## Why and when to use it
 
-A user-specific summary key avoids mixing two users' study totals.
+Caching can lower latency and reduce repeated work, but adds memory cost, operational dependencies, and temporary inconsistency. Cache-aside is easy to understand yet popular keys can stampede the database when they expire. Define behavior when the cache is unavailable, keep critical data elsewhere, and measure hit rate and tail latency as well as averages.
 
-## Common mistake
+## Common failure modes
 
-Using cache contents as the only durable source without a deliberate persistence design.
+Stale data, keys that omit user or permission context, unbounded key growth, and simultaneous misses are common problems. Caching a private response under a shared key can leak data. Incorrect TTLs can make updates appear lost or force constant reloads. Avoid secrets in cache keys and values and treat serialized content carefully.
 
-## Practice yourself
+## Study Session API scenario
 
-Plan cache-aside behavior and invalidation after edits.
+The Study Session overview may be requested repeatedly while a learner navigates. The API can cache a derived summary for a short interval under a key that includes the learner and relevant filters, then invalidate it when that learner changes a session. The source database remains authoritative. The neighboring script models miss, hit, expiry, and invalidation with an in-memory dictionary; it does not connect to Redis.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Choose a derived response that is safe to cache and identify its source of truth.
+2. Design a key that separates learners and query parameters without secrets.
+3. Set a tolerable stale-data window and describe invalidation.
+4. Run the simulation and observe a miss, hit, expiration, and invalidation.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [caching_with_redis.py](caching_with_redis.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

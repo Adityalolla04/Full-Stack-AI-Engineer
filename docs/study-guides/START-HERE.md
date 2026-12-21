@@ -1,6 +1,6 @@
 # Your first seven study sessions
 
-Allow 60–120 minutes per session; split a session if needed. Use synthetic study records, not imported datasets. Write your own code in the corresponding Backend, SQL, or DSA concept's `practice/` folder; for Python, use the lesson file or a separate script. These instructions are exercises for you, not supplied implementations.
+Allow 60–120 minutes per session; split a session if needed. Use synthetic study records, not imported datasets. Write your code in the concept's adjacent example file: Python for Backend and DSA, SQL in the related `.sql` example, and the language used by the other tracks. These instructions are exercises for you, not supplied implementations.
 
 ## Session 1 — Python from notebook to module
 

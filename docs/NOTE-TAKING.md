@@ -1,8 +1,8 @@
 # Notes workspace
 
-Use one note per concept, with a concrete example and links to runnable code. Start with `python/notebook-to-module.md`, then `backend/http-request-lifecycle.md` and `databases/transactions.md` as those lessons are completed.
+Use one note per concept, with a concrete example and links to the adjacent runnable example. Start with Python fundamentals, then HTTP/REST and SQL transactions as those lessons come up.
 
-Use [the note template](templates/README.md). Most tracks keep exercises in their concept-specific practice folders. ML-DL-CV instead has a Python example beside each concept README; its imported notebook folders and coverage maps have been retired.
+Use [the note template](templates/README.md). Practice steps belong in each concept README, and implementation examples live beside the lesson in the language used by that track. ML-DL-CV has a Python example beside each concept README; its imported notebook folders and coverage maps have been retired.
 
 ## First reference note: learning versus engineering Python
 

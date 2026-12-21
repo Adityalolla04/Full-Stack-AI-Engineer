@@ -1,34 +1,30 @@
 # Consistent Hashing
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](consistent_hashing.py)
 
-## In simple words
+## Concept
 
-Consistent hashing maps keys and servers into an ordered hash space to reduce reassignment when membership changes.
+Consistent hashing maps both data keys and nodes to positions on a circular hash space. A key is assigned to the next node on the ring; when membership changes, typically only keys near the joining or departing node need reassignment. Virtual nodes give each physical machine several ring positions, smoothing distribution and allowing different node capacities to receive different weights.
 
-## What to understand
+## When it helps
 
-Virtual nodes improve distribution; replication and failure handling are separate decisions.
+The technique is useful when many keys must be spread across a changing pool of cache servers or storage partitions and moving all keys at every membership change is costly. It is a placement strategy, not a complete storage system. Replication, failure detection, data transfer, and consistency must still be designed separately.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Adding a cache server moves a portion of keys instead of remapping almost everything.
+Choose the hash function, number of virtual nodes, node weights, and replication factor. More virtual nodes improve balance but increase ring metadata and placement work. A stable key and stable membership view are necessary for clients to agree on routing. Decide how a new node warms its assigned keys and whether reads can fall back to old owners during migration.
 
-## Common mistake
+## Failure modes
 
-Expecting perfectly even load or treating hashing as a replication strategy.
+Uneven ring positions can leave a node responsible for far more keys than expected, and a single hot key remains hot even with a well-balanced ring. Different clients using different membership views may route writes inconsistently. Removing a failed node can overload its neighbors, while rapid membership flapping repeatedly moves data.
 
-## Practice yourself
+## Example: distributed cache
 
-Draw a hash ring before and after adding a server and track five keys.
+A study-summary cache maps each learner-topic key to a ring of cache nodes. Adding a node remaps only a subset of keys instead of flushing the entire cache. Three virtual positions per physical node help distribute ownership, while a separate replication policy keeps selected entries available after one cache node fails.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Draw a ring with three nodes and track several keys before and after adding a fourth node. How do virtual nodes change distribution, and what separate policies are needed to handle a hot key or a failed owner?
 
 ## Reference
 

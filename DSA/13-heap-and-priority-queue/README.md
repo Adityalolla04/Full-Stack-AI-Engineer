@@ -1,35 +1,31 @@
 # Heap and Priority Queue
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the heap and priority queue example](heap_and_priority_queue.py)
 
-## In simple words
+## Concept
 
-A heap keeps the most urgent item easy to access without sorting every item.
+A priority queue removes the item with the most urgent priority, rather than the item that arrived first. A binary heap supports this by maintaining a partial order: its root is the smallest or largest item, but the entire backing array is not sorted. Python's standard-library heap operations provide a min-heap.
 
-## What to understand
+Heaps are valuable when priorities change as new candidates arrive or when only a small number of the best items are needed. A tuple can carry a priority, a sequence number, and a payload; the sequence number provides deterministic ordering among equal priorities without comparing payload objects.
 
-A binary heap supports O(log n) insertion/removal and O(1) root lookup. Define deterministic tie-breaking.
+## When to use it
 
-## Think through this example
+Use a heap for schedulers, repeated minimum or maximum extraction, best-first search, and streaming top-k problems. If every item must be output in sorted order and all are already present, sorting once may be simpler. A queue is preferable when arrival order alone determines service.
 
-A scheduler can process priority 1 before priority 3, preserving arrival order among equal priorities.
+## Complexity
 
-## Common mistake
+Inspecting the root takes O(1). Inserting an item or removing the root takes O(log n), and building a heap from n items can take O(n). A heap of k retained candidates uses O(k) space; sorting all items uses O(n) additional output or working space depending on the chosen method. Repeatedly extracting all n values takes O(n log n).
 
-Assuming the backing array is completely sorted.
+## Decisions and pitfalls
 
-## Practice yourself
+Decide whether smaller or larger priorities should be served first, and define a tie-break rule. Do not expect arbitrary membership checks to be efficient in a heap; they require a scan unless extra indexing is maintained. When priorities can change, a heap entry may become stale and need to be skipped or updated through a supported structure. Remember that heap order applies only between parents and children, not to all pairs in the array.
 
-Find the top K frequent values and merge sorted streams.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Keep only the k most frequent values from a collection and choose how equal frequencies are ordered.
+2. Merge several already sorted streams by repeatedly selecting the next smallest item.
+3. Simulate a scheduler with tied priorities and explain why your tie-break field makes its output repeatable.
 
-## Recall check
+## Further reading
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/heaps-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+[AlgoMaster heaps introduction](https://algomaster.io/learn/dsa/heaps-introduction) provides additional priority-queue examples.

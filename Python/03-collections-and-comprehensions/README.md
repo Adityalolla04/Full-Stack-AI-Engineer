@@ -161,7 +161,7 @@ Python provides powerful built-in data structures (lists, tuples, dicts, sets) a
 
 ## Reference Implementation
 
-Run `collections-comprehensions.py` to see comprehensive examples and exercises.
+Run [collections-comprehensions.py](collections-comprehensions.py) to see comprehensive examples and exercises.
 
 ## Recall Checklist
 

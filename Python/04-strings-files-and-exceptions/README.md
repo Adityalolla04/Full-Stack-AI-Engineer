@@ -80,53 +80,17 @@ Text processing is fundamental. File I/O requires careful resource management. E
   - Used for resource management
 
 ### 5. **Reading Files**
-- **Read entire file**:
-  ```python
-  with open('file.txt', 'r') as f:
-      content = f.read()  # String
-  ```
-
-- **Read line by line**:
-  ```python
-  with open('file.txt', 'r') as f:
-      for line in f:  # Efficient, doesn't load entire file
-          process(line)
-  ```
-
-- **Read all lines**:
-  ```python
-  with open('file.txt', 'r') as f:
-      lines = f.readlines()  # List of strings
-  ```
+- **Read entire file**: Use `with open('file.txt', 'r') as f` and assign `f.read()` to a string.
+- **Read line by line**: Iterate over `f` inside the `with` block to process each line without loading the entire file.
+- **Read all lines**: Use `f.readlines()` inside the `with` block to collect lines in a list.
 
 ### 6. **Writing Files**
-- **Write mode** (overwrites):
-  ```python
-  with open('file.txt', 'w') as f:
-      f.write("Hello, World!")
-  ```
-
-- **Append mode** (adds to end):
-  ```python
-  with open('file.txt', 'a') as f:
-      f.write("\nNew line")
-  ```
-
-- **Write multiple lines**:
-  ```python
-  lines = ["line1\n", "line2\n", "line3\n"]
-  with open('file.txt', 'w') as f:
-      f.writelines(lines)
-  ```
+- **Write mode** (overwrites): Open the file with mode `'w'` and write text with `f.write("Hello, World!")`.
+- **Append mode** (adds to end): Open the file with mode `'a'` and write the new text, adding a newline when needed.
+- **Write multiple lines**: Pass a sequence of newline-terminated strings to `f.writelines(lines)` while the file is open.
 
 ### 7. **Exception Handling**
-- **try-except block**: Catch and handle errors
-  ```python
-  try:
-      risky_code()
-  except SpecificError as e:
-      handle_error(e)
-  ```
+- **try-except block**: Put the risky operation in `try` and handle a specific error with `except SpecificError as e`.
 
 - **Exception types** (most common):
   - `ValueError`: Invalid value for operation
@@ -140,74 +104,25 @@ Text processing is fundamental. File I/O requires careful resource management. E
   - `NameError`: Variable not defined
 
 - **Multiple except blocks**:
-  ```python
-  try:
-      code()
-  except FileNotFoundError:
-      print("File not found")
-  except ValueError:
-      print("Invalid value")
-  except Exception:  # Catch all
-      print("Something went wrong")
-  ```
+  Handle `FileNotFoundError` and `ValueError` in separate `except` clauses; use `except Exception` only when a broad fallback is appropriate.
 
 - **Bare except** (don't use):
   - `except:` catches everything including KeyboardInterrupt
   - Use `except Exception:` instead
 
 ### 8. **try-except-finally**
-- **finally block**: Always runs (cleanup code)
-  ```python
-  try:
-      file = open('file.txt')
-      process(file)
-  except FileNotFoundError:
-      print("File not found")
-  finally:
-      file.close()  # Always runs
-  ```
+- **finally block**: Always runs, making it suitable for cleanup after a `try` and any matching `except`.
 
-- **Common pattern with context manager** (preferred):
-  ```python
-  with open('file.txt') as file:
-      process(file)  # Cleanup automatic
-  ```
+- **Common pattern with context manager** (preferred): Use `with open('file.txt') as file` and process the file inside the block so cleanup happens automatically.
 
-- **else block**: Runs if no exception
-  ```python
-  try:
-      risky()
-  except SpecificError:
-      handle_error()
-  else:
-      process_success()  # Only if no error
-  finally:
-      cleanup()
-  ```
+- **else block**: Runs when no exception was raised; use it for the success path, with `finally` for cleanup that must always happen.
 
 ### 9. **Raising Exceptions**
-- **Raise errors**:
-  ```python
-  if x < 0:
-      raise ValueError("x must be positive")
-  ```
+- **Raise errors**: Validate inputs and raise a specific exception, such as `ValueError("x must be positive")`, when a value is invalid.
 
-- **Re-raise exceptions**:
-  ```python
-  try:
-      code()
-  except SomeError:
-      log_error()
-      raise  # Re-raise same exception
-  ```
+- **Re-raise exceptions**: After logging or adding context in an `except SomeError` block, use `raise` to propagate the same exception.
 
-- **Custom exceptions**:
-  ```python
-  class CustomError(Exception):
-      pass
-  
-  raise CustomError("message")
-  ```
+- **Custom exceptions**: Define a domain-specific exception as a subclass of `Exception` and raise it with a helpful message.
 
 ### 10. **Best Practices**
 - **Be specific**: Catch specific exceptions, not all
@@ -243,7 +158,7 @@ Text processing is fundamental. File I/O requires careful resource management. E
 
 ## Reference Implementation
 
-Run `strings-files-exceptions.py` to see comprehensive examples and exercises.
+Run [strings-files-exceptions.py](strings-files-exceptions.py) to see comprehensive examples and exercises.
 
 ## Recall Checklist
 

@@ -1,35 +1,31 @@
 # Sliding Window
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the sliding window example](sliding_window.py)
 
-## In simple words
+## Concept
 
-Reuse information from a contiguous range as its boundaries move.
+A sliding window represents a contiguous part of a sequence. Instead of recomputing a property from scratch for every range, update the current state as the left or right boundary moves. A fixed-size window has a predetermined width. A variable-size window expands and contracts to maintain a condition such as a sum bound or a set of distinct characters.
 
-## What to understand
+The method is most effective when removing an outgoing element and adding an incoming one is cheap, and when the property has a useful monotonic relationship with the window boundaries. The maximum sum of a fixed number of consecutive values is a simple example: adjacent windows share all but two values.
 
-A fixed window removes the outgoing item and adds the incoming item; a variable window restores a defined condition.
+## When to use it
 
-## Think through this example
+Use a window for contiguous substring or subarray questions involving a length, sum, frequency, or uniqueness condition. Fixed windows are natural for averages or sums of exactly k elements. Variable windows often fit longest-valid-substring and shortest-valid-range problems when expanding or shrinking can restore validity. Non-contiguous selections and properties that cannot be updated locally may need a different method.
 
-The sums of length-two windows in 2, 5, 1 are 7 and 6; only two values change between windows.
+## Complexity
 
-## Common mistake
+When each element enters and leaves the window at most once, a sliding-window scan takes O(n) time. Maintaining counts or other state may use O(k) or O(alphabet size) space. A naive approach that recalculates each window can take O(nk), so confirm that the update really avoids rescanning.
 
-Applying a positive-number sum strategy unchanged when negative values are allowed.
+## Decisions and pitfalls
 
-## Practice yourself
+Define whether each boundary is inclusive and exactly when a window is considered complete or valid. For variable windows, prove that shrinking after a violation cannot discard a better answer. A positive-number sum strategy may fail when negative numbers are permitted because extending a range no longer predictably increases its sum. Check a window larger than the input, repeated elements, and a valid answer at either endpoint.
 
-Find the longest substring without repeated characters and the maximum sum of K consecutive values.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Find the largest sum among windows of exactly k consecutive values; test k equal to one, the full length, and larger than the input.
+2. Find the longest substring with no repeated characters, including an empty string and repeated characters separated by other text.
+3. State what changes when the left boundary moves and whether the problem's constraints justify a greedy shrink.
 
-## Recall check
+## Further reading
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/sliding-window-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+[AlgoMaster sliding window introduction](https://algomaster.io/learn/dsa/sliding-window-introduction) walks through additional fixed and variable windows.

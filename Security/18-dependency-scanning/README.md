@@ -1,35 +1,33 @@
 # Dependency Scanning
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: dependency_scanning.py](dependency_scanning.py)
 
-## In simple words
+## Explanation
 
-Dependency scanning identifies known risks in software components and their versions.
+Dependency scanning identifies direct and transitive software components so teams can assess known vulnerabilities, maintenance health, and license obligations. A scanner compares an inventory with data sources; it does not prove that a dependency is safe or that every issue is exploitable in a particular application.
 
-## What to understand
+## Threat model
 
-Track direct/transitive dependencies, lockfiles, advisories, reachability, remediation, and review exceptions.
+A vulnerable, compromised, abandoned, or unexpectedly changed package may introduce code or behavior into a build. Assets include source, build pipelines, deployed services, and users who rely on software integrity.
 
-## Think through this example
+## Defensive approach
 
-A vulnerable transitive package may arrive even when your own source has not changed.
+Maintain lockfiles and a software bill of materials, review transitive dependencies, pin reproducible versions, verify integrity where supported, and monitor trusted advisory sources. Triage findings by affected version, reachability, impact, and available fixes; update through review and tests.
 
-## Common mistake
+## Trade-offs
 
-Assuming no scanner findings means no exploitable flaws.
+Automated scans are fast but can produce false positives, duplicate findings, and noisy alerts. Pinning improves reproducibility but does not freeze risk away; updates require compatibility work. Advisory databases and package metadata may lag or disagree.
 
-## Practice yourself
+## Failure modes
 
-Plan scan frequency, triage, update testing, and a time-bounded exception process.
+Scanning only direct dependencies misses transitive packages, while an old lockfile can describe a build that is no longer deployed. A clean report does not cover private, vendored, or unrecognized components. Automatically upgrading everything without testing can introduce outages or supply-chain changes.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the local example to see a synthetic missing-pin finding; it does not access a registry or claim a real vulnerability.
+2. Generate an inventory for a project you own and check that build artifacts match its lockfile.
+3. Prioritize remediation with maintainers, test upgrades, record accepted risk, and protect the process that publishes dependency updates.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

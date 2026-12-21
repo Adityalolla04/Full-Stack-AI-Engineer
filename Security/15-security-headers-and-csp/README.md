@@ -1,35 +1,33 @@
-# Security Headers and CSP
+# Security Headers and Content Security Policy
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: security_headers_and_csp.py](security_headers_and_csp.py)
 
-## In simple words
+## Explanation
 
-Browser security headers constrain browser behavior and reduce certain attack paths.
+Security response headers let a server ask browsers to apply additional protections. Content Security Policy (CSP) constrains where selected content may load from and can reduce the impact of some injection mistakes. Headers are defense in depth: they do not replace safe rendering, access control, or correct TLS configuration.
 
-## What to understand
+## Threat model
 
-Understand CSP directives, clickjacking restrictions, MIME sniffing protection, and HTTPS-related policies.
+A browser may interpret injected content, frame a sensitive page, infer content types incorrectly, or disclose referrer information. The protected assets are page integrity, user confidence, and browser-managed data.
 
-## Think through this example
+## Defensive approach
 
-A restrictive script policy can reduce the impact of unexpected script injection.
+Set a narrowly scoped CSP, prefer per-response nonces or hashes over broad inline-script allowances, and use directives such as object-src and frame-ancestors deliberately. Add appropriate content-type and referrer policies, and deploy HSTS only for domains that are ready for HTTPS. Start CSP in report-only mode in a controlled environment before enforcement.
 
-## Common mistake
+## Trade-offs
 
-Deploying a policy without checking application compatibility or treating it as the only XSS control.
+A strict CSP can block legitimate analytics, widgets, or inline code and requires inventory of dependencies. Nonces need to be unique per response and consistently applied. Some headers have browser-specific support or deployment prerequisites.
 
-## Practice yourself
+## Failure modes
 
-Draft a policy in words and explain report-only rollout before enforcement.
+Broad source wildcards, unsafe-inline allowances, static nonces, and an overly permissive script policy weaken CSP. Sending a header from a misconfigured proxy or applying HSTS before all subdomains support HTTPS can create outages. A header does not neutralize unsafe server output.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the example to review its local header policy; it does not serve a page or contact a browser.
+2. Inventory required script and framing behavior for an application you own and trial CSP report-only in staging.
+3. Check final headers at the actual TLS-terminating edge and verify that no nonce or sensitive response value is reused or logged unnecessarily.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Content_Security_Policy_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

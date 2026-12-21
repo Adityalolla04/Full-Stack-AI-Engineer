@@ -1,6 +1,6 @@
 # Logging Configuration and Reproducibility
 
-[Back to Python](../README.md) · [Your practice space](practice/README.md)
+[Back to Python](../README.md)
 
 ## In simple words
 
@@ -22,7 +22,7 @@ Assuming a random seed alone guarantees identical results across hardware and li
 
 Design a run record for one notebook experiment and identify what must be captured.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+The adjacent [logging-configuration-reproducibility.py](logging-configuration-reproducibility.py) script provides examples to compare with your run record.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/python). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.

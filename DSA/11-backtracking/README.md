@@ -1,35 +1,31 @@
 # Backtracking
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the backtracking example](backtracking.py)
 
-## In simple words
+## Concept
 
-Explore a choice, investigate its consequences, and undo it before trying another.
+Backtracking explores a tree of choices. It extends a partial answer, checks whether that state can still lead to a valid result, and abandons the branch when it cannot. After exploring one branch, it undoes its changes before considering a different choice.
 
-## What to understand
+The technique is a disciplined form of search, not simply recursion. A clear state representation, a completion condition, and a correctness-preserving pruning rule make the search understandable. A shared mutable path can reduce copying, but every push or other mutation must be paired with the right undo.
 
-Separate candidates, state, validity checks, and completion conditions. Prune only when correctness is preserved.
+## When to use it
 
-## Think through this example
+Use backtracking to enumerate combinations, permutations, paths, or assignments when choices interact and many possible candidates must be considered. It can also find one solution to a constraint problem. If the task asks only for an optimum and many branches reach the same state, dynamic programming may avoid repeated work; if a greedy choice is provably safe, it can be much faster.
 
-For choosing two topics from three, abandon a branch once it has too many selections.
+## Complexity
 
-## Common mistake
+The number of candidates can be exponential or factorial, depending on the search tree. Producing all subsets takes at least O(2^n) time because that many results exist; permutations can produce n! results. Space for the active path is commonly O(n), excluding stored output. Pruning can reduce explored states but does not generally improve the worst-case bound.
 
-Forgetting to undo shared mutable state between branches.
+## Decisions and pitfalls
 
-## Practice yourself
+Define what one state means, which choices are legal, and exactly when a completed state should be recorded. Never prune on a guess; prove that a discarded branch cannot contain a valid answer. Restore shared state during backtracking and handle duplicate choices if duplicate outputs are not allowed. Measure the output itself when judging complexity, since emitting many answers is necessarily expensive.
 
-Generate combinations and unique permutations; test repeated inputs.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Generate all combinations of a requested size from a small set and trace the path as choices are added and removed.
+2. Generate unique permutations when input values can repeat; decide how duplicate branches are skipped.
+3. Add a constraint that safely prunes partial choices, then compare the results against an unpruned search on small cases.
 
-## Recall check
+## Further reading
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/backtracking-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+[AlgoMaster backtracking introduction](https://algomaster.io/learn/dsa/backtracking-introduction) explains common search-tree patterns.

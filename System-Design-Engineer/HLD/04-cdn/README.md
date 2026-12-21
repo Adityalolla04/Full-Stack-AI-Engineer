@@ -1,34 +1,30 @@
 # CDN
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](cdn.py)
 
-## In simple words
+## Concept
 
-A content delivery network places content near users through distributed edge locations.
+A content delivery network (CDN) serves cacheable content from edge locations closer to users instead of sending every request to the origin. On a cache miss the edge retrieves from the origin and may retain the response according to its policy. The cache key and response headers determine which requests share a cached object and for how long.
 
-## What to understand
+## When it helps
 
-Understand origin versus edge, cache keys, expiry, invalidation, and cacheable responses.
+CDNs are useful for static assets, downloads, media segments, and other content that is large, widely distributed, or expensive to retrieve repeatedly. They reduce origin bandwidth and often improve geographic latency. Dynamic or personalized responses may still benefit from edge routing or compute, but caching them safely requires much stricter key and authorization design.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A versioned course image can be served near a student rather than repeatedly from the origin.
+Define which paths and methods are cacheable, the cache key dimensions, TTL, stale-serving policy, and invalidation mechanism. Versioned asset URLs make immutable caching predictable; purge-based invalidation is useful when old content must disappear quickly but can be costly or delayed. Origin shielding can reduce duplicate miss traffic. Decide how signed URLs or cookies affect authorization without fragmenting the cache unnecessarily.
 
-## Common mistake
+## Failure modes
 
-Publicly caching private personalized responses.
+Ignoring query parameters or varying headers can return the wrong representation. Caching a private response under a shared key can expose it publicly. Purge delays leave stale objects available, while origin failure during a cold cache can make content unavailable. A popular object expiring everywhere at once can create a thundering herd at the origin.
 
-## Practice yourself
+## Example: course assets
 
-Draw the first-request and cache-hit paths and plan a new asset release.
+A course image has a content-hash version in its URL, so the CDN can keep it for a long time without a purge. The first request in a region fetches it from object storage; later requests are served from a nearby edge. A learner-specific progress response bypasses shared caching, while a public course thumbnail uses a public cache key.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Draw the request path for the first image fetch and a regional cache hit. How would you release a changed asset, and which response headers or key dimensions prevent private learner data from being shared?
 
 ## Reference
 

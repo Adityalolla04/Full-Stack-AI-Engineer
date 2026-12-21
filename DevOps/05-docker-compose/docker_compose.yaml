@@ -1,0 +1,15 @@
+services:
+  metadata-example:
+    image: devops-learning-metadata:local
+    build:
+      context: ../04-docker
+      dockerfile: docker_image.Dockerfile
+      pull: false
+    pull_policy: never
+    restart: "no"
+    networks:
+      - learning-network
+
+networks:
+  learning-network:
+    driver: bridge

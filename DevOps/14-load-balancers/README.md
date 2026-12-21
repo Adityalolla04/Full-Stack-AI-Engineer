@@ -1,35 +1,28 @@
 # Load Balancers
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Python example](load_balancers.py)
 
-## In simple words
+## In plain language
 
-Operational load balancing sends traffic to healthy capacity.
+A load balancer directs incoming requests among multiple service instances. Depending on the layer and product, it may route by network connection, protocol, hostname, path, or application state. Health checks help it avoid sending new traffic to an instance that is not ready.
 
-## What to understand
+## How it works and where it helps
 
-Configure health checks, draining, timeouts, and deployment behavior; distinguish readiness from mere process liveness.
+The balancer maintains a set of destinations and a selection policy such as round robin or least connections. It may terminate TLS, preserve client information, enforce connection limits, or distribute traffic across zones. A service can use a load balancer to spread demand and to continue serving when an individual instance becomes unhealthy.
 
-## Think through this example
+Balancing is useful when a single instance cannot meet availability or capacity needs. It does not itself make the application stateless, replicate a database, or ensure that every destination is equivalent. Session affinity can help legacy applications but reduces distribution flexibility.
 
-An instance stops receiving new requests before shutdown while current work finishes.
+## Trade-offs and failure modes
 
-## Common mistake
+A health check that is too shallow can route traffic to a broken application; one that is too strict can remove healthy but busy instances. Uneven connections, long-lived sessions, or inconsistent data can undermine round-robin assumptions. The balancer itself can be a failure point unless its availability is designed and monitored. Capacity must include the balancer and its limits, not just the backends.
 
-Killing active instances before connections drain.
+## Practice
 
-## Practice yourself
+1. Trace a request through a balancer and one backend, then explain how a failed backend is excluded.
+2. Compare round-robin selection with least-connections and identify the assumptions behind each.
+3. Run the adjacent simulation with one backend unhealthy and observe the destination sequence.
+4. Choose a health check that verifies service readiness without causing unnecessary churn.
 
-Plan a safe rolling replacement with long-running requests.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Python simulation](load_balancers.py) makes in-memory routing decisions using a fake backend list. It sends no traffic, runs no listener, and performs no health checks against real systems.

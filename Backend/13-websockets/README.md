@@ -1,35 +1,34 @@
 # WebSockets
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-WebSockets support ongoing bidirectional messages over a persistent connection.
+WebSockets provide a persistent, bidirectional connection between a client and server after an HTTP-based handshake. Either side can send messages over the open connection, useful when updates should arrive without repeated polling. Server-sent events or ordinary polling may be simpler if updates flow only from server to client or are infrequent.
 
-## What to understand
+## How it works
 
-Plan authentication, heartbeat, reconnect, backpressure, and message ordering. Compare with SSE for server-only streams.
+The client requests an upgrade, the server accepts it, and both exchange messages until one side closes. The application defines message types, authentication, room membership, heartbeat, and reconnect behavior. A multi-instance service must route messages to the instance holding the connection or use shared pub/sub so connected clients receive events consistently.
 
-## Think through this example
+## Why and when to use it
 
-A collaborative editor needs client-to-server updates while a generated answer may only need server-to-client streaming.
+Persistent connections can reduce update latency and repeated-request overhead, but consume resources and complicate balancing, authorization changes, deployments, and mobile interruptions. Backpressure and ordering matter when clients process updates slowly. Choose WebSockets for genuine two-way interaction or latency needs, not just because a screen appears live.
 
-## Common mistake
+## Common failure modes
 
-Ignoring slow clients or losing events silently on reconnect.
+Problems include unauthenticated connections, failing to recheck authorization after permission changes, stale room membership, ignored slow consumers, and assumptions that connections never drop. Reconnects can duplicate or miss events unless sequence information or a state refresh is used. Broadcast loops need limits so one noisy connection cannot overwhelm service.
 
-## Practice yourself
+## Study Session API scenario
 
-Choose WebSockets or SSE for three use cases and describe reconnection behavior.
+In a group Study Session, connected learners may see attendance and shared timer updates quickly. Each connection is authorized for its group; a reconnecting learner refreshes current state before applying newer events. The neighboring script models a room and broadcast in memory. It does not open a socket, perform a handshake, authenticate users, or scale across servers.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Choose WebSockets, server-sent events, or polling for a group timer and justify it.
+2. Define message types and identify which client may send each one.
+3. Plan for reconnects, duplicate events, slow clients, and permission changes.
+4. Run the room simulation and observe which clients receive broadcasts.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [websockets.py](websockets.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

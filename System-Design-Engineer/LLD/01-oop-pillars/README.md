@@ -1,34 +1,30 @@
 # OOP Pillars
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](oop_pillars.py)
 
-## In simple words
+## Concept
 
-OOP groups state and behavior around clear responsibilities.
+Object-oriented design groups data and behavior behind objects with clear responsibilities. Encapsulation protects an object's invariants by controlling how its state changes. Abstraction exposes the operations callers need while hiding implementation detail. Inheritance expresses a genuine subtype relationship, and polymorphism lets different implementations satisfy the same contract.
 
-## What to understand
+## When it helps
 
-Encapsulation protects invariants; abstraction hides detail; inheritance expresses specialization; polymorphism permits interchangeable behavior.
+These ideas help when a domain has entities with meaningful lifecycles or when implementations must be interchangeable. They are not requirements to wrap every value in a class. A small immutable record or a few pure functions can be clearer when state and behavior do not need a shared boundary.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Different notification senders expose the same sending operation while keeping delivery details separate.
+Decide which object owns each invariant, which behavior belongs behind its interface, and whether a subtype can honor the full contract of its parent. Polymorphism can remove caller conditionals, but too many tiny interfaces make navigation harder. Inheritance reuses behavior at the cost of tighter coupling; composition is often easier to vary. Keep public operations cohesive and avoid exposing mutable internals.
 
-## Common mistake
+## Failure modes
 
-Creating inheritance hierarchies solely to reuse a few lines.
+Using inheritance solely for code reuse can make subclasses violate parent assumptions. An anemic object with public fields does not protect its invariants, while a “god object” that owns unrelated behavior becomes difficult to change. Excessive abstraction hides simple control flow and makes tests depend on intricate mock hierarchies.
 
-## Practice yourself
+## Example: notification delivery
 
-Model a library checkout system and explain where each pillar helps or is unnecessary.
+An application asks a `NotificationSender` to deliver a message without knowing whether the implementation uses email or SMS. Each sender encapsulates provider details and validates its own delivery configuration. Both honor the same send contract, so callers can select a channel polymorphically; adding a new sender does not require the message workflow to inherit provider-specific behavior.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Model a library checkout operation and decide which object protects the loan limit and due-date rules. Where is polymorphism useful, and which of the four OOP ideas would add no value to this small design?
 
 ## Reference
 

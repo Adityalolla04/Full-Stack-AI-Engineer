@@ -1,35 +1,34 @@
 # Authentication with JWT
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-A JWT is a token format carrying claims; a signature can protect integrity.
+A JSON Web Token is a compact, signed format for carrying claims between parties. Claims may identify a subject, intended audience, issuer, and expiration time. A token is not automatically encrypted: anyone who can read a typical signed token may inspect its claims, so secrets and sensitive personal data do not belong in its payload.
 
-## What to understand
+## How it works
 
-Validate signature, allowed algorithm, issuer, audience, and expiry using a maintained library. Signed claims are not encrypted.
+In a real deployment, a trusted identity system issues a token and a receiving service verifies its cryptographic signature with an approved library and trusted key material. The service must also validate issuer, audience, expiry, and application-specific authorization rules. A valid signature shows that trusted signing material produced the token; it does not authorize access to every resource.
 
-## Think through this example
+## Why and when to use it
 
-An API accepts a token only if its intended audience matches that API.
+Signed tokens can support verification across services without a shared session lookup on every request. Their lifetime and revocation model need care: a stolen token may remain usable until expiry, while key rotation and claim design require operational discipline. Server-side sessions can be easier to revoke. Choose based on trust boundaries and revocation needs, not fashion.
 
-## Common mistake
+## Common failure modes
 
-Decoding claims and treating them as verified identity.
+Mistakes include trusting decoded claims without signature verification, accepting the wrong issuer or audience, ignoring expiry, using exposed keys, and confusing authentication with authorization. Storing bearer tokens where scripts or logs can read them increases exposure. Hand-written token parsers and cryptographic verifiers are not appropriate for production; use a maintained standards-compliant library and established identity provider.
 
-## Practice yourself
+## Study Session API scenario
 
-Draw token issuance and validation, including expiry and revocation tradeoffs.
+A learner signs into the Study Session API and receives an identity token from a trusted identity service. The API verifies it, extracts the learner identity, then separately checks whether the requested session belongs to that learner. The neighboring offline script checks fake claims only: it does not create, parse, or verify a JWT and must not be used or adapted as a production verifier.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. List the token claims the API should validate and explain why each matters.
+2. Separate identity verification from the session-ownership authorization check.
+3. Describe a safe response to expiry and a plan for signing-key rotation.
+4. Run the policy-only example and identify the security checks it intentionally omits.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [jwt_authentication.py](jwt_authentication.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

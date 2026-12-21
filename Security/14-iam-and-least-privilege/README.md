@@ -1,35 +1,33 @@
 # IAM and Least Privilege
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: iam_and_least_privilege.py](iam_and_least_privilege.py)
 
-## In simple words
+## Explanation
 
-IAM assigns identities and permissions; least privilege limits actions and resources to what is needed.
+Identity and Access Management defines who or what can perform which action on which resource. Least privilege grants only the permissions required for the current task and duration. Authorization should be enforced where the resource is accessed, not inferred from a user interface or a role label alone.
 
-## What to understand
+## Threat model
 
-Separate human and workload identities, avoid broad wildcards, and review permission changes.
+A legitimate or compromised identity may attempt an action outside its intended authority. Assets include tenant data, administrative operations, production systems, and the ability to delegate or create further access.
 
-## Think through this example
+## Defensive approach
 
-An ingestion worker can read its input objects but cannot administer the entire cloud account.
+Model permissions explicitly, deny by default, check the subject, action, resource, and ownership context on each operation, and separate duties for especially sensitive changes. Prefer short-lived workload identities and review grants periodically. The adjacent example uses a tiny local role-to-action matrix with unknown roles denied.
 
-## Common mistake
+## Trade-offs
 
-Using an administrator identity for normal application operations.
+Fine-grained permissions improve containment but can be difficult to reason about and maintain. Broad roles are simpler but accumulate excess access. Emergency access and human workflows need a controlled break-glass path rather than permanent administrator grants.
 
-## Practice yourself
+## Failure modes
 
-Build a role/resource/action matrix for API, worker, developer, and deployment jobs.
+Checking permissions only in the UI, trusting caller-supplied role names, or forgetting resource ownership checks can expose data. Wildcard grants and stale identities expand blast radius. A policy can be correct in isolation but bypassed by another service or background job.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the role checks and add a local test for each allow and deny decision.
+2. For an owned application, build a subject-action-resource matrix and include tenant boundaries and service identities.
+3. Review high-impact permissions with an owner and remove unneeded grants rather than expanding access to make tests pass.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

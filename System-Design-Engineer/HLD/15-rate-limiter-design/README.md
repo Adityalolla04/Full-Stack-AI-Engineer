@@ -1,34 +1,30 @@
 # Rate Limiter Design
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](rate_limiter_design.py)
 
-## In simple words
+## Concept
 
-A rate limiter bounds resource consumption over time.
+A rate limiter decides whether a request may proceed based on a quota over time. It can protect a service from accidental bursts, abusive clients, or disproportionate tenant usage. Policies may be keyed by user, tenant, API operation, or source address; one global request limit rarely reflects the actual cost of different operations.
 
-## What to understand
+## When it helps
 
-Compare fixed windows, sliding windows, token buckets, and leaky buckets. Shared state and atomic updates matter across replicas.
+Use a limiter to bound resource consumption, enforce contractual quotas, or provide fair sharing during overload. A fixed window is easy to implement but allows a burst at the boundary. Sliding windows smooth that boundary at added state or computation. A token bucket allows configured bursts while bounding the long-term average; a leaky bucket emits at a steadier rate.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A token bucket permits a short burst while bounding the sustained average.
+Set the key, capacity, refill rate, cost per operation, and whether the policy is local or shared across replicas. A distributed limiter needs atomic updates or carefully bounded approximation; local counters are fast but multiply the effective quota by the number of servers. Define response headers, retry guidance, and fail-open versus fail-closed behavior based on whether overload or false rejection is more costly.
 
-## Common mistake
+## Failure modes
 
-Using one in-memory counter per server and calling it a global quota.
+Race conditions can admit more requests than a limit, and per-instance counters can over-allow after scaling out. A limiter store outage may reject healthy traffic or admit an uncontrolled burst depending on policy. Incorrect keys let clients evade quotas, while coarse limits can penalize tenants whose operations are cheap and allow one costly endpoint to exhaust shared resources.
 
-## Practice yourself
+## Example: answer generation quotas
 
-Design per-user and per-tenant limits with clear behavior if the limiter store fails.
+A token bucket gives each tenant a sustained answer-generation budget and a small burst allowance. The limiter charges more tokens for a request that processes many documents. An atomic shared store keeps the quota consistent across API replicas; if that store is unavailable, the service applies a conservative local emergency limit and reports the degraded policy.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Set per-user and per-tenant limits for cheap reads and expensive answer generation. Compare token-bucket behavior with a fixed window at a boundary burst, and decide what clients see when the shared limiter store is unavailable.
 
 ## Reference
 

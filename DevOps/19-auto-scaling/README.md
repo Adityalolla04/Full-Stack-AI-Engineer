@@ -1,35 +1,28 @@
 # Auto Scaling
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Python example](auto_scaling.py)
 
-## In simple words
+## In plain language
 
-Autoscaling adjusts capacity based on measured demand and policy.
+Auto scaling adjusts the number or size of running resources in response to demand or policy. A scaling controller observes signals such as request load, queue depth, or resource utilization and compares them with targets and limits. It then requests a change in capacity.
 
-## What to understand
+## How it works and where it helps
 
-Choose signals, thresholds, cooldowns, min/max capacity, and startup behavior. Scaling does not fix every bottleneck.
+Policies define minimum and maximum capacity, evaluation windows, thresholds, and cooldown behavior. Horizontal scaling adds or removes instances; vertical scaling changes resources allocated to an instance. Good scaling signals measure a bottleneck that additional capacity can actually relieve. A readiness check and graceful draining help new and departing instances participate safely.
 
-## Think through this example
+Scaling can handle variable demand and reduce manual intervention. It works best for workloads that can add capacity predictably, such as stateless web workers or independent queue consumers. It is not a substitute for fixing inefficient code or setting a realistic baseline capacity.
 
-Queue age can be more informative than CPU for a batch worker fleet.
+## Trade-offs and failure modes
 
-## Common mistake
+Reactive scaling has delay: metrics must rise, a decision must be made, and capacity must start before it can serve work. Noisy metrics can cause oscillation and cost spikes. Scaling out may worsen a saturated database or third-party dependency. Too-low maximums cap availability; too-high maximums can exhaust quotas or budgets. Scale-in can interrupt work if draining and shutdown are not graceful.
 
-Scaling without upper cost bounds or reacting to noisy signals too quickly.
+## Practice
 
-## Practice yourself
+1. Run the local policy with both low and high demand and compare the selected capacity.
+2. Explain why a metric should reflect the actual bottleneck rather than a convenient number.
+3. Choose a cooldown and minimum capacity for a service with slow startup.
+4. Describe how you would test scale-in without discarding in-flight work.
 
-Design a worker-scaling policy and explain what happens when the database is saturated.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Python simulation](auto_scaling.py) applies a basic utilization threshold and min/max limits to fake measurements. It performs no scaling action, starts no resources, and contacts no cloud service.

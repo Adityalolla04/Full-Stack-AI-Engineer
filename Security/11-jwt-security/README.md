@@ -1,35 +1,33 @@
 # JWT Security
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: jwt_security.py](jwt_security.py)
 
-## In simple words
+## Explanation
 
-A JWT's claims are trustworthy only after correct validation.
+A JSON Web Token is a structured token format often used to carry signed claims. A signed JWT is generally readable by its holder; signing provides integrity, not confidentiality. Validation must include cryptographic verification and application claim policy, not just decoding a token-shaped string.
 
-## What to understand
+## Threat model
 
-Enforce expected algorithms, keys, issuer, audience, expiry, and relevant time checks; plan key rotation and token lifetime.
+An attacker may supply a forged, expired, misdirected, or otherwise inappropriate token, or obtain a valid token and replay it. Protected assets include API operations and identities asserted by claims.
 
-## Think through this example
+## Defensive approach
 
-A validly signed token for another API must still be rejected.
+Use a maintained JWT library and an explicit algorithm allowlist; verify the signature, trusted key, issuer, audience, expiration, not-before, and any required token type or scope. Rotate keys safely, keep token lifetimes short, and make revocation strategy explicit. The linked example checks synthetic claims only and assumes a trusted library has already verified the signature.
 
-## Common mistake
+## Trade-offs
 
-Trusting the token's algorithm choice or treating signed payloads as secret.
+Self-contained claims reduce lookup work but complicate revocation and can become stale until expiration. Short lifetimes reduce exposure but increase refresh and key-service traffic. JWTs are useful when their verification and lifecycle costs fit the system; opaque sessions may be simpler.
 
-## Practice yourself
+## Failure modes
 
-Create a rejection checklist for expired, wrong-audience, malformed, and untrusted tokens.
+Decoding without signature verification, trusting a token-selected algorithm, skipping issuer or audience checks, or treating claims as encrypted are serious mistakes. Sensitive claims remain visible. A signature-valid token can still be unauthorized for a particular resource.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the local policy checks and read the example's scope limitation before applying it elsewhere.
+2. In an owned application, configure a maintained library and test invalid signatures, wrong audience, expired tokens, and key rotation in isolation.
+3. Never paste real tokens into source control, public tools, logs, or documentation.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

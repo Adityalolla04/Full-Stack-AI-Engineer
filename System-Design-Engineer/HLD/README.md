@@ -1,8 +1,8 @@
 # HLD
 
-Read one concept, explain the example, then use its `practice/` folder for your own implementation. No new solution code is included.
+High-level design describes how a service is assembled and how it behaves as traffic, data, and failures grow. Start with the system's users and guarantees, trace the main request and data flows, and then choose components that meet those needs. A design should make its assumptions visible: expected load, latency goals, consistency requirements, availability targets, and operational limits.
 
-The first 20 numbered folders follow the corresponding screenshot order. Any later folders are supplementary foundations.
+The concepts below cover capacity and traffic distribution, data placement and consistency, asynchronous communication, service boundaries, and common resilience patterns. They are tools for answering specific constraints, not a checklist of components that every design must contain. For each one, the topic page explains the trade-offs and failure behavior, links a small synthetic simulation, and offers prompts to apply the idea to a concrete system.
 
 ## Concept index
 
@@ -29,4 +29,4 @@ The first 20 numbered folders follow the corresponding screenshot order. Any lat
 
 ## How to study
 
-Start with the README, write a short explanation from memory, and attempt the practice task yourself. Revisit after 1, 7, and 30 days. Mark progress only after you can explain and apply the idea.
+Begin with the requirement most likely to shape the architecture, such as a strict read-after-write guarantee or a bursty ingestion workload. Run the adjacent example to see a small synthetic case, then use the README prompts to test how your choices affect the request path. When comparing alternatives, state the expected benefit, the new operational cost, and what the system does when a dependency or region is unavailable.

@@ -1,6 +1,6 @@
 # Python
 
-This folder is a set of short lessons that move from the basics to everyday Python tools. Each numbered folder has a `README.md` for the topic and a runnable `.py` file with examples. Try changing the values and running the file again; that is often the quickest way to see what a concept does.
+This folder is a set of short lessons that move from the basics to everyday Python tools. Each numbered folder has a `README.md` with explanatory notes and practice prompts alongside a runnable `.py` file with examples. Try changing the values and running the file again; that is often the quickest way to see what a concept does.
 
 ## Lessons
 

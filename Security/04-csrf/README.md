@@ -1,35 +1,33 @@
 # CSRF
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: csrf.py](csrf.py)
 
-## In simple words
+## Explanation
 
-CSRF abuses credentials that a browser sends automatically to perform unwanted actions.
+CSRF abuses a browser that automatically attaches a user session to a request. A separate site may cause a victim browser to submit an unwanted state-changing action, even though the attacker cannot read the response. The key distinction is between a request carrying ambient credentials and one intentionally initiated by the application user.
 
-## What to understand
+## Threat model
 
-Use suitable anti-CSRF tokens, SameSite cookies, origin checks, and safe method semantics for the authentication design.
+The protected assets are account settings, payments, content changes, and other actions authorized by a cookie-based session. The attacker may control a separate origin and rely on a signed-in browser; cross-origin read restrictions alone do not stop every state-changing request.
 
-## Think through this example
+## Defensive approach
 
-A logged-in browser must not accept an unrelated site's forged change request.
+Require an unpredictable anti-CSRF token tied to the session or request and validate it on every state-changing action. Compare tokens safely, use SameSite cookies as a supporting control, validate Origin or Referer where appropriate, and avoid state changes on safe HTTP methods. Re-authenticate for particularly sensitive actions.
 
-## Common mistake
+## Trade-offs
 
-Assuming CORS alone prevents every cross-site request.
+Tokens require clients and forms to preserve state and can complicate multi-tab or cross-origin flows. SameSite behavior varies by browser and deployment needs; it should not be the only defense. APIs using explicit non-cookie credentials have a different threat model but still need authorization and careful browser configuration.
 
-## Practice yourself
+## Failure modes
 
-Diagram a state-changing cookie-authenticated request and its CSRF checks.
+A token that is not checked on every write, is predictable, or is not bound to the correct session can fail silently. XSS can often defeat CSRF protections by making same-origin requests. Treating CORS as CSRF prevention or accepting state changes through GET requests leaves gaps.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the example to see a generated session token accepted and a different synthetic value rejected.
+2. In an owned local application, verify token validation on every state-changing route and confirm reads do not mutate state.
+3. Test cookie attributes and origin checks in the browser flows your application actually supports; do not test another person's session.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Cross-Site_Request_Forgery_Prevention_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

@@ -1,34 +1,30 @@
 # Consistency Models
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](consistency_models.py)
 
-## In simple words
+## Concept
 
-Consistency models define which writes readers can observe and in what order.
+A consistency model specifies what values a reader may observe relative to completed writes and to other readers. Linearizability presents operations as if they occurred atomically in one real-time order. Eventual consistency allows replicas to disagree temporarily but expects convergence if updates stop. Causal consistency preserves cause-and-effect order, while session guarantees such as read-your-writes constrain what one client sees.
 
-## What to understand
+## When it helps
 
-Distinguish linearizability, eventual consistency, causal ordering, and session guarantees such as read-your-writes.
+State the model when different parts of a product can tolerate different freshness. Financial transfers, permissions, and unique reservations often need stronger coordination than analytics, likes, or feed counters. Session guarantees can offer a useful user experience without making every read globally linearizable.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A user expects to see their own edited note immediately even if others see it slightly later.
+For each operation, define the invariant and the observable guarantee, then select an implementation that can provide it: leader reads, quorum coordination, version tokens, or asynchronous replication. Stronger ordering can increase latency and reduce availability under network trouble. Eventual consistency requires a convergence rule, and causal or session guarantees require enough metadata or routing state to preserve the promised history.
 
-## Common mistake
+## Failure modes
 
-Using the vague word strong without specifying an observable guarantee.
+“Strong” is ambiguous unless it names an observable property. An eventually consistent permission update can leave revoked access visible on a stale replica, which may be unacceptable. A read routed to a lagging replica can violate read-your-writes, and concurrent updates can silently overwrite each other without a merge or conflict policy.
 
-## Practice yourself
+## Example: document editing
 
-Choose guarantees separately for profile edits, analytics, and document permissions.
+After a learner edits a note, the editing session reads from the leader or carries a version token so the learner sees that edit immediately. Other readers may see it after replication catches up. Permission revocation uses a stronger path or a short-lived authorization cache because serving stale access could expose a private document.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Define the consistency guarantee for a user's profile edit, an analytics counter, and a document permission change. For each, describe a specific sequence of writes and reads that should or should not be observable.
 
 ## Reference
 

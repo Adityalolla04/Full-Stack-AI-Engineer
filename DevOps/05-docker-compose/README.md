@@ -1,35 +1,28 @@
 # Docker Compose
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Compose example](docker_compose.yaml)
 
-## In simple words
+## In plain language
 
-Compose describes a group of local services and their connections.
+Docker Compose describes a group of related containers as one local application. The file names services, their build or image source, configuration, networks, and persistent volumes. Compose is useful when a developer needs a repeatable local arrangement of several cooperating components without manually creating each one.
 
-## What to understand
+## How it works and where it helps
 
-Understand services, networks, volumes, environment configuration, and readiness versus start order.
+Each service describes a container workload. Compose gives services a shared project network and supports dependencies, health checks, bind mounts, named volumes, and environment configuration. A service can be built from local files or use an image already available to the local engine. The file is a declarative description; commands that validate, create, or start the project are separate actions.
 
-## Think through this example
+Compose fits local development and integration testing. It is not a replacement for a cluster scheduler, production secret store, or high-availability design. Avoid copying a development file into production without reconsidering resource limits, access controls, persistence, and upgrade behavior.
 
-An API and database can share a private network while only the API is exposed to the host.
+## Trade-offs and failure modes
 
-## Common mistake
+A dependency ordering does not always mean the dependency is ready to accept requests. Containers may have different startup times, and a crashed process can leave dependent components in a bad state. Bind mounts can expose host files, persistent volumes can preserve stale state, and implicit defaults can vary across machines. Building an image that is not locally cached may attempt an external pull, so offline workflows should explicitly constrain image sources.
 
-Assuming start order guarantees the database is ready.
+## Practice
 
-## Practice yourself
+1. Draw the service graph in the neighboring file and identify which parts are local-only.
+2. Explain why starting one dependency before another does not prove that it is healthy.
+3. Decide which sample data should be ephemeral and which would need persistent storage.
+4. Compare a file-validation step with starting containers; note which one can change local runtime state.
 
-Plan a local API/database/worker setup and its restart behavior.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Compose file](docker_compose.yaml) describes a local build from the neighboring Docker topic and forbids image pulling. It is a configuration study file; do not start the service, which has no runnable process. No cloud endpoint or external image is configured.

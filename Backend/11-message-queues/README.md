@@ -1,35 +1,34 @@
 # Message Queues
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-A queue decouples producing work from processing it.
+A message queue lets one system component hand work or events to another without requiring both to complete at the same moment. A producer publishes a message and a consumer processes it later. Queues buffer bursts and separate availability, but do not make distributed work automatically reliable or exactly once.
 
-## What to understand
+## How it works
 
-Study acknowledgment, visibility/lease time, retries, dead-letter queues, and duplicate delivery.
+The producer sends a message with an identifier and useful context to a broker. A consumer receives it, performs work, and acknowledges success. If it fails before acknowledgment, redelivery may occur, so consumers are usually idempotent. Persistently failing work can be routed to a dead-letter queue for inspection and recovery.
 
-## Think through this example
+## Why and when to use it
 
-An upload request enqueues ingestion and returns before parsing finishes.
+Queues smooth load and decouple request latency from slower follow-up work, but introduce eventual consistency, ordering choices, backpressure, retries, and operational work. A broker accepting a message does not mean it will be processed promptly. Define retention, retry limits, monitoring, schema evolution, and what the user sees before completion.
 
-## Common mistake
+## Common failure modes
 
-Assuming successful enqueue means the job completed.
+Duplicate delivery, poison messages, consumer crashes, growing backlogs, and incompatible message versions are typical problems. Acknowledging before work can lose a task; acknowledging after work can repeat an effect if the process crashes in between. Exactly-once effects usually require idempotency or coordination with the data store.
 
-## Practice yourself
+## Study Session API scenario
 
-Draw a worker crash before and after acknowledgment and explain safe retries.
+After a learner schedules a session, the API can publish a notification request rather than make the learner wait for email delivery. A consumer records the message identifier so redelivery does not duplicate the effect. Session creation can succeed while notification is delayed. The neighboring script models a queue and duplicate-safe consumer in memory.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Choose one post-creation task that can be asynchronous and state what the user sees meanwhile.
+2. Define its message identity, retry policy, and dead-letter handling.
+3. Explain how a consumer prevents duplicate effects after redelivery.
+4. Run the example and trace publish, retry, acknowledgment, and duplicate delivery.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [message_queues.py](message_queues.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

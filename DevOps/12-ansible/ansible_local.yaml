@@ -1,0 +1,14 @@
+---
+- name: Explain a local Ansible run without changing the machine
+  hosts: localhost
+  connection: local
+  gather_facts: false
+  tasks:
+    - name: State the target boundary
+      ansible.builtin.debug:
+        msg: "This play is limited to localhost and performs no configuration changes."
+    - name: Assert the expected target
+      ansible.builtin.assert:
+        that:
+          - inventory_hostname == "localhost"
+        quiet: true

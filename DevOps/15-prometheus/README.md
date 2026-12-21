@@ -1,35 +1,28 @@
 # Prometheus
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Prometheus configuration](prometheus.yaml)
 
-## In simple words
+## In plain language
 
-Prometheus collects time-series metrics for querying and alerting.
+Prometheus collects numeric measurements as time series: a metric name, a set of labels, and timestamped values. It commonly scrapes instrumented endpoints at intervals, stores samples locally, and offers a query language for exploring trends and alert conditions.
 
-## What to understand
+## How it works and where it helps
 
-Know counters, gauges, histograms, labels, scrape targets, and alert rules.
+Targets are discovered or statically listed, then scraped for metrics. Labels make series filterable, while queries can aggregate or compare values over time. Recording and alerting rules can summarize signals or notify another system. Prometheus is useful for service health, request rates, latency distributions, and resource utilization when metrics are designed with operational questions in mind.
 
-## Think through this example
+Metrics are not a replacement for logs or traces. They show aggregate behavior efficiently but usually do not contain the full context of an individual request. A carefully designed metric set can answer whether a system is healthy without producing an unbounded number of unique time series.
 
-A request counter tracks volume while a latency histogram supports percentile estimation.
+## Trade-offs and failure modes
 
-## Common mistake
+High-cardinality labels, such as user IDs or arbitrary URLs, can create huge storage and memory costs. Missing targets may indicate either a scrape problem or a real service failure. Short retention increases resolution of recent incidents but limits historical comparison. Alert rules that are noisy, unactionable, or insensitive to user impact train operators to ignore them.
 
-Using user IDs as metric labels and creating unbounded cardinality.
+## Practice
 
-## Practice yourself
+1. Identify the scrape interval and local target in the example.
+2. Propose a small set of measurements for request volume, errors, and latency without labeling by unique user.
+3. Explain how a missing scrape differs from a measured zero.
+4. Design an alert with a duration and an actionable response rather than alerting on every transient sample.
 
-Choose metrics and low-cardinality labels for an ingestion API.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Prometheus configuration](prometheus.yaml) lists only a loopback scrape target. It is a static configuration sample; it does not start Prometheus or reach a cloud endpoint.

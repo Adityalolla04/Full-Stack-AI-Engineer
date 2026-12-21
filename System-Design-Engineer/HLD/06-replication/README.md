@@ -1,34 +1,30 @@
 # Replication
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](replication.py)
 
-## In simple words
+## Concept
 
-Replication maintains copies for resilience and sometimes read scaling.
+Replication keeps multiple copies of data or service state on separate nodes. A primary may accept writes and replicate them to followers, or multiple replicas may coordinate writes. Copies can improve read capacity and availability, but they introduce lag, failover, and conflict questions rather than making data automatically current.
 
-## What to understand
+## When it helps
 
-Synchronous acknowledgment can increase latency; asynchronous copying can expose lag and failover data loss.
+Use replication to survive node or zone loss, serve reads closer to users, or increase read throughput. A synchronous acknowledgment waits for selected replicas and can provide stronger durability at additional latency and reduced availability during network trouble. Asynchronous replication returns sooner but allows followers to lag behind committed writes.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A newly saved note appears on the primary before a lagging read replica sees it.
+Specify which copies must acknowledge a write, how reads are routed, what freshness guarantees apply, and how a new primary is selected. Read-after-write can be preserved by reading from the leader, tracking a session's commit position, or waiting until a replica catches up. Failover policies must account for split-brain prevention, recovery objectives, and whether acknowledged data could be lost.
 
-## Common mistake
+## Failure modes
 
-Assuming a replica always contains the latest committed write.
+Replica lag can make a just-saved value appear to vanish on a subsequent read. Promoting a stale replica can lose acknowledged writes; promoting two primaries can accept conflicting histories. Replication also propagates accidental deletes and corruption, so it is not a substitute for backups. A replica outage can increase load on the remaining nodes.
 
-## Practice yourself
+## Example: notes and dashboards
 
-Explain read-after-write behavior and define recovery objectives for an outage.
+A learner saves a note on the primary and receives confirmation once the write is committed. The detail page reads from the primary briefly to guarantee read-after-write; dashboards use asynchronous followers because a few seconds of lag is acceptable. During a zone failure, automatic promotion is permitted only after fencing the old leader to prevent concurrent writes.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+For a note service, define the write acknowledgment rule, read routing, acceptable replica lag, and recovery point objective. What should a user observe immediately after a save if a follower is behind?
 
 ## Reference
 

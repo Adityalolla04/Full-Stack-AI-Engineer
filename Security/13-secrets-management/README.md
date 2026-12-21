@@ -1,35 +1,33 @@
 # Secrets Management
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: secrets_management.py](secrets_management.py)
 
-## In simple words
+## Explanation
 
-Control who can read a secret, how it is delivered, and how it is replaced.
+Secrets include credentials and cryptographic keys that grant access or authority. Secure management covers creation, delivery, storage, access review, rotation, revocation, and incident response. A value is not safe merely because it is stored in an environment variable or an encrypted file.
 
-## What to understand
+## Threat model
 
-Prefer short-lived scoped credentials where possible; audit access and support rapid revocation.
+A developer, build step, log, artifact, or compromised runtime may expose a secret to someone who should not have it. The protected assets are downstream services and data reachable through the secret.
 
-## Think through this example
+## Defensive approach
 
-A worker only receives access needed for its queue and document storage.
+Keep secret values out of source control and logs; inject them through a platform-approved secret manager or protected runtime configuration. Grant access only to the workload that needs it, audit reads, rotate and revoke on a schedule or incident, and use short-lived credentials where possible. The example checks only a clearly synthetic injected value and never prints it.
 
-## Common mistake
+## Trade-offs
 
-Committing a secret and believing deletion from the latest file removes its history.
+Managed secret systems improve policy and auditability but add availability dependencies, permissions, and operational work. Rotation can break consumers if rollout is not coordinated. Environment injection is convenient but still requires process, dump, and deployment protections.
 
-## Practice yourself
+## Failure modes
 
-Write a rotation and accidental-exposure response checklist.
+A committed secret remains exposed even after the visible line is removed; revoke it and review use. Logging a value, baking it into an image, or providing a permissive fallback can spread exposure. Encryption at rest does not help if the same broadly available identity can decrypt everything.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the example and observe that it reports presence without revealing a value.
+2. Use a local placeholder only; never copy a real service key into a demonstration, test fixture, shell history, or repository.
+3. For a service you operate, document ownership, least-privilege access, rotation, revocation, and a response path for accidental disclosure.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Secrets_Management_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

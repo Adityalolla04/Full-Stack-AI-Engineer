@@ -1,35 +1,33 @@
 # Hashing and Encryption
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: hashing_and_encryption.py](hashing_and_encryption.py)
 
-## In simple words
+## Explanation
 
-Hashing produces a digest; encryption protects confidentiality with keys.
+A cryptographic hash maps input to a fixed-size digest and is designed to be one-way; encryption transforms data so someone with the right key can recover it. HMAC uses a shared secret key to authenticate integrity. These tools address different goals and are not interchangeable. The example demonstrates a SHA-256 integrity comparison only.
 
-## What to understand
+## Threat model
 
-Separate integrity checks, authenticated encryption, signatures, and password hashing. Choose maintained cryptographic libraries.
+An attacker may alter stored or transferred data, read data without authorization, or substitute a value and its checksum. The relevant assets include confidentiality, integrity, key material, and trust in the source of a reference digest.
 
-## Think through this example
+## Defensive approach
 
-A file digest can detect changes but cannot hide the file's contents.
+Choose a well-reviewed primitive for a stated goal, use a vetted cryptographic library for encryption and authenticated encryption, and protect keys separately from the data. A bare digest detects changes only when its reference value comes from a trusted source. Use password-specific KDFs rather than a fast general hash for passwords.
 
-## Common mistake
+## Trade-offs
 
-Inventing a custom cipher or calling encoding encryption.
+Encryption introduces key storage, distribution, rotation, and recovery responsibilities. Hashing is simpler but cannot restore data and does not authenticate a message by itself. Stronger algorithms and key management can add latency and operational complexity.
 
-## Practice yourself
+## Failure modes
 
-Compare requirements for storing documents, verifying downloads, and storing passwords.
+Treating Base64 or hashing as encryption does not protect confidentiality. Comparing data to a digest stored beside attacker-controlled data gives little assurance. Reusing keys, inventing a cipher, or using unauthenticated encryption can create integrity or disclosure risks.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the digest comparison on the synthetic manifest and observe that a changed sample fails.
+2. Write down whether a real data flow needs confidentiality, integrity, authenticity, password storage, or a combination before selecting a primitive.
+3. Use an approved library and managed key process for actual sensitive data; this example contains no encryption implementation.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

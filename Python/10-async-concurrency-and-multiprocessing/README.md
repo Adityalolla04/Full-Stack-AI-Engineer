@@ -1,6 +1,6 @@
 # Async Concurrency and Multiprocessing
 
-[Back to Python](../README.md) · [Your practice space](practice/README.md)
+[Back to Python](../README.md)
 
 ## In simple words
 
@@ -22,7 +22,7 @@ Using async syntax around blocking work and expecting automatic speedup.
 
 Choose an execution model for downloads, image preprocessing, and database calls; explain tradeoffs.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+The adjacent [async-concurrency-multiprocessing.py](async-concurrency-multiprocessing.py) script provides examples to compare with your choices.
 
 ## Recall check
 

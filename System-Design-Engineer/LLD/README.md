@@ -1,8 +1,8 @@
 # LLD
 
-Read one concept, explain the example, then use its `practice/` folder for your own implementation. No new solution code is included.
+Low-level design turns a component's responsibilities into explicit objects, APIs, and state transitions. Begin with the behavior callers need and the invariants the component must preserve; choose the smallest set of collaborators and contracts that can deliver that behavior. A good design makes invalid operations difficult to express and makes likely changes local rather than scattering conditionals through the system.
 
-The first 20 numbered folders follow the corresponding screenshot order. Any later folders are supplementary foundations.
+The concepts below cover object-oriented fundamentals, design principles, object creation and structural patterns, behavior coordination, concurrency, and timed implementation exercises. Use a pattern when it removes a real coupling or clarifies behavior, not simply because a design can be described by a pattern name. Each topic page connects its trade-offs to a small runnable example and suggests focused practice.
 
 ## Concept index
 
@@ -29,4 +29,4 @@ The first 20 numbered folders follow the corresponding screenshot order. Any lat
 
 ## How to study
 
-Start with the README, write a short explanation from memory, and attempt the practice task yourself. Revisit after 1, 7, and 30 days. Mark progress only after you can explain and apply the idea.
+For each design prompt, identify the public operations, the data each operation owns, and the invariants that must hold before and after it runs. Then sketch the collaborators and their contracts, including error behavior and any lifecycle or concurrency rules. Run the adjacent example to inspect one implementation, then use the README prompts to change a requirement and reason through the consequences.

@@ -184,7 +184,7 @@ Control flow determines which code runs and in what order. Functions organize co
 
 ## Reference Implementation
 
-Run `control-flow-functions.py` to see comprehensive examples and exercises.
+Run [control-flow-functions.py](control-flow-functions.py) to see comprehensive examples and exercises.
 
 ## Recall Checklist
 

@@ -1,35 +1,34 @@
 # Rate Limiting
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-Bound request frequency to protect capacity and fairness.
+Rate limiting controls how frequently a client can perform an operation during an interval. It protects shared capacity, reduces accidental overload, and can make abuse more expensive. A limit may apply per account, API key, IP address, endpoint, or combination, reflecting product expectations and the cost of the work.
 
-## What to understand
+## How it works
 
-Define the identity, window/bucket, burst allowance, retry response, and shared enforcement point.
+A limiter tracks usage over time and allows or rejects requests under a policy. Fixed windows are simple but can allow boundary bursts; sliding windows smooth accounting; token buckets allow a configured short burst while limiting long-term average. Distributed deployments need coordinated counters so multiple instances do not each grant the full quota.
 
-## Think through this example
+## Why and when to use it
 
-A user can make a small burst of search requests but not consume unlimited model calls.
+Limits can preserve service during bursts and provide a fairness boundary. They can also reject legitimate users behind shared networks, add latency, and create hot keys or a new dependency. Routes may need different budgets. Limits complement authentication, authorization, input bounds, and capacity planning; they do not replace them.
 
-## Common mistake
+## Common failure modes
 
-Limiting only by IP when many legitimate users share an address.
+Overly broad keys let one client consume everyone?s quota, while overly narrow keys can be evaded by creating identities. In-process counters reset on restart and disagree across replicas. Clock errors and counter-store outages need explicit policy. A generic server error encourages aggressive retries and can worsen overload.
 
-## Practice yourself
+## Study Session API scenario
 
-Specify a per-user policy and compare fixed-window and token-bucket behavior.
+The Study Session API might cap expensive calendar exports per learner while allowing normal reads more generously. The response gives retry guidance, and the key is tied to an authenticated learner rather than only a shared office IP. During a limiter-store outage, the team chooses fail-open or fail-closed based on risk. The neighboring script simulates a token bucket with a deterministic clock.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Identify expensive routes and propose separate limits for reads and exports.
+2. Choose a key and account for shared IPs, anonymous clients, and replicas.
+3. Compare fixed-window and token-bucket behavior for a burst.
+4. Run the deterministic example and inspect the effect of refill.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [rate_limiting.py](rate_limiting.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

@@ -1,39 +1,35 @@
 # Arrays and Strings
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the arrays and strings example](arrays_and_strings.py)
 
-## In simple words
+## Concept
 
-Arrays hold ordered elements; strings hold characters and are immutable in Python.
+An array-like sequence stores elements in a defined order, so an element can be addressed by its position. Python lists are dynamic arrays: indexing is direct, while inserting or removing near the beginning can require shifting later elements. A string is an ordered sequence of characters, but Python strings are immutable. Operations that appear to alter a string create a new string instead.
 
-## What to understand
+Iteration, slicing, and searching are common ways to transform or inspect sequences. Slices are convenient, but they make a new sequence rather than a live view. Repeatedly building a long string by adding one small piece at a time may copy accumulated text repeatedly; collect pieces and join them when that is clearer and more efficient.
 
-Compare indexing, traversal, insertion, slicing, and copying. List indexing is O(1); scanning and middle insertion are O(n).
+## When to use it
 
-## Think through this example
+Use sequence operations when order, positions, neighboring elements, or a full traversal matter. A list is a natural fit for indexed collections that change size. A string is appropriate for text that is read or transformed into new text. If the task is primarily fast membership or frequency counting, consider a set or dictionary instead of repeatedly scanning a list.
 
-For study minutes 10, 20, 30, the second entry is 20 and the total is 60.
+## Complexity
 
-## Common mistake
+List indexing and replacing an existing element take O(1). Traversal, searching without a useful index, copying, and slicing k elements take O(n) or O(k), respectively. Inserting or deleting near the front or middle is O(n) because elements shift. Concatenating immutable strings can cost proportional to the resulting length each time. Space for a copied slice or transformed result is proportional to its size.
 
-Confusing a copied slice with a view, or repeatedly concatenating large strings.
+## Decisions and pitfalls
 
-## Practice yourself
+Confirm whether the task needs the original order, whether mutation is allowed, and whether a copy is acceptable. Choose a loop when it makes bounds and mutation clear; choose a built-in sequence operation when it expresses the same work more simply. Check empty sequences, one-element inputs, negative indices, and slice endpoints. Do not confuse a copied slice with a view, assume insertion is constant time, or mutate a collection while traversing it without a deliberate plan.
 
-Reverse words in a sentence and rotate a list by K places. Include empty input and K larger than the length.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Reverse the order of words in a sentence while preserving each word's spelling; decide how repeated spaces should be handled.
+2. Rotate a list by a distance that can exceed its length. Test zero distance, an empty list, and a distance larger than the list.
+3. Compare a direct repeated scan with a one-pass approach and explain which input sizes would justify the extra bookkeeping.
 
-## Recall check
+## Existing study material
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+The [existing-work guide](EXISTING-WORK.md) documents imported material and its coverage.
 
-## Reference
+## Further reading
 
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/arrays-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.
+[AlgoMaster arrays introduction](https://algomaster.io/learn/dsa/arrays-introduction) is an optional reference for additional examples.

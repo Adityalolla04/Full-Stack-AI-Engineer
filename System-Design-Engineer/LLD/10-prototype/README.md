@@ -1,34 +1,30 @@
 # Prototype
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](prototype.py)
 
-## In simple words
+## Concept
 
-Create an object by copying an existing configured object.
+Prototype creates a new object by copying an existing, often preconfigured, instance instead of assembling it from scratch. Copying can be shallow, where nested references are shared, or deep, where nested mutable values are copied recursively. The correct behavior depends on which parts are immutable values and which represent identity or external resources.
 
-## What to understand
+## When it helps
 
-Distinguish shallow copies, deep copies, and shared resources that should not be copied.
+Use a prototype when many objects share a complex baseline configuration that callers customize, or when construction is more expensive than copying. It can be useful for templates, simulation scenarios, and editable plans. It is not a good fit when copying would duplicate unique resources or when an ordinary constructor is already clear and cheap.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Two lesson templates can share immutable labels but need independent mutable task lists.
+Define which fields are copied, reset, shared, or regenerated. Deep-copy mutable collections that need independent edits; preserve references to immutable values; create new identities for domain objects; and do not duplicate open handles, clients, or locks. A named clone operation can make this policy clearer than a generic copy mechanism.
 
-## Common mistake
+## Failure modes
 
-Assuming a shallow copy isolates nested lists.
+A shallow copy can make two apparently independent objects share nested mutable state. A deep copy may duplicate large graphs or copy resources that cannot be safely cloned. Copying identifiers can create collisions, and hidden constructor invariants may be bypassed if the clone path does not validate the result.
 
-## Practice yourself
+## Example: study-plan templates
 
-Explain how to clone a study plan without sharing editable tasks.
+A learner creates a study plan from a template. The new plan receives a fresh plan ID and independent task list, while immutable topic labels may be shared. Completion state and due dates are initialized for the learner rather than copied from the template's prior use.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Specify the copy rules for cloning an editable study plan, including nested tasks, identifiers, and immutable labels. What state should be reset, and which resource would make a deep copy unsafe?
 
 ## Reference
 

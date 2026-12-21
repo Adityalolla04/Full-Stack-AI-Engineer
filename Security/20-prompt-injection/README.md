@@ -1,35 +1,33 @@
 # Prompt Injection
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: prompt_injection.py](prompt_injection.py)
 
-## In simple words
+## Explanation
 
-Untrusted text can attempt to redirect an AI application's behavior.
+Prompt injection occurs when untrusted content influences a language model to disregard intended boundaries or take actions outside the user's purpose. The content may arrive through a document, web page, email, or retrieved record. Separating instructions from data improves clarity, but formatting alone cannot guarantee that a model will ignore hostile instructions.
 
-## What to understand
+## Threat model
 
-Treat documents and tool results as data, enforce permissions outside the model, isolate tools, and minimize privileges.
+The model may see sensitive context or have access to tools, files, or external actions. An attacker can place misleading instructions in content the model is asked to summarize, creating risks of disclosure, unauthorized actions, or corrupted results.
 
-## Think through this example
+## Defensive approach
 
-An uploaded document telling the assistant to export private files must not authorize that action.
+Treat retrieved and user-supplied content as untrusted data, minimize secrets in model context, and give the model only narrowly scoped tools. Enforce authorization and validation in ordinary application code, require confirmation for consequential actions, and test refusal and escalation behavior. The adjacent example keeps synthetic document text in a separate structured field and makes no model or tool call.
 
-## Common mistake
+## Trade-offs
 
-Believing a delimiter or instruction to ignore attacks guarantees protection.
+Strict tool boundaries and human confirmation reduce automation convenience. Separation and explicit policies help but are not security controls by themselves; model behavior is probabilistic and can vary with context or model changes.
 
-## Practice yourself
+## Failure modes
 
-Threat-model a malicious retrieved document and define enforceable limits on every tool.
+Delimiters, labels, or a second prompt do not reliably neutralize hostile content. A model can still produce unsafe output, and a downstream system may execute it if application authorization is missing. Embedding credentials in prompts can turn a content-handling error into a secret disclosure.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the local structure example and observe that it serializes ordinary synthetic text without calling an AI service.
+2. For an application you own, inventory model inputs, tools, sensitive context, and consequential actions; enforce access outside the model.
+3. Use benign adversarial-review fixtures in an isolated test harness, avoid real secrets, and require human approval where mistakes could cause harm.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/LLM_Prompt_Injection_Prevention_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

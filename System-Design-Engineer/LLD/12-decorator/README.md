@@ -1,34 +1,30 @@
 # Decorator
 
-[Back to LLD](../README.md) · [Your practice space](practice/README.md)
+[Back to LLD](../README.md) · [Runnable example](decorator.py)
 
-## In simple words
+## Concept
 
-Wrap an object to add behavior while preserving its interface.
+A decorator wraps an object that satisfies a contract and adds behavior while exposing that same contract. Multiple decorators can be composed around a core implementation, so concerns such as timing, logging, caching, or authorization can be layered without changing the wrapped class.
 
-## What to understand
+## When it helps
 
-Wrappers can compose logging, timing, or caching; their order changes behavior.
+Use decorators when behavior should be combined around an operation and callers should continue using the same interface. They can avoid inheritance combinations such as “cached-and-logged-and-retried client.” A decorator is less appropriate when the behavior changes the public contract or when a single explicit coordinator is easier to understand.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Timing outside a cache measures hits too, while timing inside measures only work that reaches the wrapped operation.
+Keep the wrapper substitutable for the component and define how it handles return values, exceptions, and lifecycle methods. Order matters: timing outside a cache measures every lookup, while timing inside measures only cache misses that reach the underlying operation. Name the composition in one place so operators and tests can understand the effective behavior.
 
-## Common mistake
+## Failure modes
 
-Confusing the design pattern with only Python's decorator syntax.
+Wrappers can accidentally alter exception semantics, swallow cancellation, or omit part of the wrapped interface. A cache placed outside authorization may return data without checking current access; a retry decorator may repeat a non-idempotent operation. Deep stacks make call order and telemetry difficult to trace.
 
-## Practice yourself
+## Example: document retrieval client
 
-Draw two wrapper orders and explain which calls are logged and timed.
+A retrieval client is wrapped with authorization, then caching, then timing. The chosen order ensures authorization runs on every request while timing includes both cache hits and misses. If timing should measure only remote search latency, it belongs closer to the underlying client instead.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Draw the order of logging, caching, timing, and authorization wrappers for a document client. For each ordering, say which calls are counted and whether a cached result can bypass a permission check.
 
 ## Reference
 

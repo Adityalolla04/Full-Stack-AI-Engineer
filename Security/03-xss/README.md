@@ -1,35 +1,33 @@
 # XSS
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: xss.py](xss.py)
 
-## In simple words
+## Explanation
 
-Cross-site scripting makes attacker-controlled content execute in another user's browser.
+Cross-site scripting happens when untrusted content reaches a browser context where it is interpreted as markup or executable behavior. It can expose page data, impersonate user actions, or alter what a user sees. Prevention depends on the exact output context: HTML text, an attribute, a URL, JavaScript, and CSS need different handling.
 
-## What to understand
+## Threat model
 
-Use context-appropriate output encoding, safe rendering APIs, sanitization where HTML is necessary, and defense-in-depth CSP.
+The attacker controls content that is stored, reflected, or assembled in the client. A victim browser renders the application with its authority, so exposed assets can include page content, account actions, and accessible session state. HttpOnly cookies reduce one avenue of theft but do not prevent an attacker from acting through a vulnerable page.
 
-## Think through this example
+## Defensive approach
 
-A note containing markup should display as text unless trusted sanitization explicitly permits it.
+Prefer framework templates with context-aware auto-escaping. Encode untrusted text for its destination; if rich HTML is a product requirement, use a maintained sanitizer with a narrow allowlist. Add a restrictive Content Security Policy as defense in depth and avoid unsafe DOM sinks. The example encodes one synthetic string for an HTML text context only.
 
-## Common mistake
+## Trade-offs
 
-Assuming one generic escaping rule works in HTML, JavaScript, CSS, and URLs.
+Encoding is context-specific and can make intended rich formatting appear as text. Sanitization requires maintenance and careful policy choices. A strict CSP can limit impact but may require changes to legitimate scripts and does not make unsafe rendering correct.
 
-## Practice yourself
+## Failure modes
 
-Identify rendering contexts in a notes UI and specify safe handling for each.
+HTML escaping is not a universal encoder for JavaScript, CSS, or URL contexts. Sanitizing and then modifying content can invalidate the result, while client-side code can bypass safe templates through unsafe DOM APIs. A CSP that is broad or report-only forever may give a false sense of protection.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Use harmless synthetic text and inspect the encoded output without putting it into a live website.
+2. Identify the output context for each user-controlled field and use the matching framework encoder or a vetted sanitizer.
+3. Test stored and reflected rendering in an isolated application, then confirm that CSP is an additional layer rather than the primary fix.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Cross_Site_Scripting_Prevention_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

@@ -1,34 +1,30 @@
 # Database Sharding
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](database_sharding.py)
 
-## In simple words
+## Concept
 
-Sharding divides data across independent database partitions.
+Sharding partitions a dataset across multiple database nodes so storage and query work can grow beyond one node's practical capacity. Each record maps to a shard through a partition key and routing rule. Unlike replication, which creates copies, sharding assigns different portions of the dataset to different owners.
 
-## What to understand
+## When it helps
 
-Choose a shard key based on access patterns; consider hot keys, cross-shard queries, and rebalancing.
+Consider sharding when measured storage, write throughput, or query load cannot be handled by a single database after simpler tuning and vertical scaling. It is most effective when common operations can route to one shard. If most requests need data across all partitions, the design may trade one bottleneck for frequent fan-out and coordination.
 
-## Think through this example
+## Design decisions and trade-offs
 
-Sharding documents by tenant keeps tenant-local queries together but large tenants may dominate one shard.
+Select a key based on access patterns, distribution, and growth; choose range, hash, or directory-based placement; and plan migration and rebalancing. Tenant keys make tenant-local access convenient but can make a very large tenant a hot shard. Hashing distributes keys more evenly but makes range scans harder. Cross-shard transactions, uniqueness constraints, backups, and schema changes all need explicit strategies.
 
-## Common mistake
+## Failure modes
 
-Confusing sharding with replication, which copies data.
+A poor key creates hot partitions or forces broad scatter-gather queries. Adding shards may require expensive data movement and careful dual-read or cutover logic. Routing metadata can become a critical dependency, and uneven growth can exhaust one shard early. Sharding too soon raises operational complexity and can make ordinary product changes harder.
 
-## Practice yourself
+## Example: multi-tenant documents
 
-Compare tenant-based and hash-based shard keys for a document assistant.
+For a document assistant, tenant-based sharding keeps a tenant's document metadata and common searches together. A directory assigns each tenant to a shard and allows a large tenant to be moved independently; this adds a routing lookup and migration work. If search is global across tenants, a separate search index handles that access pattern rather than asking every database shard to scan.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Compare tenant-based, hash-based, and directory-based placement for documents and queries. Which query patterns become cross-shard, how would you detect a hot tenant, and what steps would move that tenant without losing writes?
 
 ## Reference
 

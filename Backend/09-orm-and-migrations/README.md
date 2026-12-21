@@ -1,35 +1,34 @@
 # ORM and Migrations
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-An ORM maps application objects to database operations; migrations version schema changes.
+An object-relational mapper maps application objects to relational records and helps express queries in application-language terms. A migration is a versioned, ordered change to database schema or data. They solve related but distinct problems: mapping code to stored data and evolving that data structure safely over time.
 
-## What to understand
+## How it works
 
-Understand generated queries, N+1 problems, transaction scope, and backward-compatible schema rollout.
+The ORM translates object operations and queries into database work, while a migration records a transition from one schema state to another. Deployments apply migrations in a controlled order so running code and schema stay compatible. Safer changes often use expand-and-contract: add compatible structure, deploy code, migrate data, then remove obsolete structure later.
 
-## Think through this example
+## Why and when to use it
 
-Adding a nullable column before deploying readers can avoid breaking old application instances.
+An ORM can improve productivity, reduce mapping boilerplate, and provide portability for ordinary operations. It can hide expensive queries or make database-specific behavior harder to see. Migrations make history reproducible, but large rewrites or incompatible changes can lock tables and complicate rolling deploys. Inspect generated queries and production-scale migration plans.
 
-## Common mistake
+## Common failure modes
 
-Treating an ORM as a replacement for SQL knowledge.
+Failures include N-plus-one queries, editing old migrations after they have been applied, and deploying code that expects a column before migration finishes. A migration may work on an empty test database but time out on production-sized data. Rollback is not always safe after data has been transformed or discarded.
 
-## Practice yourself
+## Study Session API scenario
 
-Plan an expand-migrate-contract change and inspect the queries a list endpoint would trigger.
+The Study Session API adds a visibility choice to existing records. An ORM maps each session while a migration adds the field with a compatible default before new code depends on it. The neighboring example uses only standard-library SQLite to demonstrate mapping and an in-memory schema change, not a third-party ORM.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Map one session object to persisted columns and identify database constraints.
+2. Plan a compatible field addition while old application instances still run.
+3. Find a query that could become N-plus-one and decide how to verify it.
+4. Run the example and explain how its schema version advances.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [orm_and_migrations.py](orm_and_migrations.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

@@ -1,34 +1,30 @@
 # Caching
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](caching.py)
 
-## In simple words
+## Concept
 
-Cache reusable results to reduce repeated work and latency.
+A cache stores a copy of data or a computed result so repeated reads can avoid slower work. A cache hit returns the stored value; a miss fetches or computes it and may populate the cache. Because the cache is not the authority, its design must explain how entries expire, are evicted, and become consistent with the source.
 
-## What to understand
+## When it helps
 
-Track hits, misses, expiry, invalidation, eviction, and stampedes. The authoritative data remains elsewhere.
+Caching helps when reads repeat, the source is expensive, and the result can tolerate an explicitly defined freshness window. It may reduce database load and tail latency, but it does not repair an inefficient query or an inherently overloaded write path. Measure hit rate and latency by key class; an aggregate hit rate can conceal an uncached hot operation.
 
-## Think through this example
+## Design decisions and trade-offs
 
-A topic summary is read many times but changes only after a new study session.
+Choose the cache location, key, value, TTL, size limit, and consistency strategy. Cache-aside is simple: the application reads the cache and fills it after a miss, then invalidates or refreshes entries after writes. Write-through and refresh-ahead shift work and consistency complexity elsewhere. Keys must include tenant and authorization-relevant dimensions, and cached values should have bounded size. Stampede protection can coalesce simultaneous misses.
 
-## Common mistake
+## Failure modes
 
-Serving a cached result to the wrong user or never invalidating updates.
+An incomplete key can leak one user's data to another. Stale values can outlive permission changes; mass expiry can overload the source; and a cache outage can turn every request into a database request. Eviction churn, unbounded objects, and cache/source disagreement are common operational problems. Treat cache failure as a designed path, not an impossible event.
 
-## Practice yourself
+## Example: learner summaries
 
-Choose a key, TTL, invalidation rule, and outage behavior for per-user summaries.
+A study app caches a learner's topic summary using both tenant ID and learner ID in the key. Completing a study session invalidates that learner's summary; if invalidation is missed, a short TTL limits staleness. On cache loss, the service recomputes summaries with concurrency limits rather than letting a burst of identical misses overwhelm the database.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Choose the key, TTL, invalidation event, and cache-outage behavior for per-user study summaries. How would the design change if a summary includes permissions that can be revoked immediately?
 
 ## Reference
 

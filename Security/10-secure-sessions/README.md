@@ -1,35 +1,33 @@
 # Secure Sessions
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: secure_sessions.py](secure_sessions.py)
 
-## In simple words
+## Explanation
 
-A session must preserve identity without exposing reusable credentials unnecessarily.
+A session identifier is a bearer credential: whoever possesses it may be treated as the signed-in user. Browser cookie flags, identifier lifecycle, expiration, and server-side authorization work together to reduce theft, fixation, and misuse. Cookie settings alone do not make a session secure.
 
-## What to understand
+## Threat model
 
-Use strong random IDs, secure cookie settings, rotation after login, expiry, invalidation, and server-side access checks.
+An attacker may obtain or cause reuse of a session identifier through network exposure, browser script access, fixation, or weak lifecycle management. The assets are the user identity and all actions available to that session.
 
-## Think through this example
+## Defensive approach
 
-Logging out invalidates the relevant server session rather than only hiding the UI.
+Use framework-generated unpredictable session IDs, HTTPS, Secure and HttpOnly cookie flags, and a deliberate SameSite policy. Rotate the identifier after authentication and privilege changes, expire and revoke sessions server-side, and avoid placing session values in URLs or logs. Keep cookie scope as narrow as practical.
 
-## Common mistake
+## Trade-offs
 
-Keeping a fixed pre-login session ID after authentication.
+Strict SameSite settings may disrupt legitimate cross-site sign-in or embedded flows. Host-only cookies reduce subdomain exposure but require careful deployment planning. Short expirations improve containment while increasing reauthentication friction.
 
-## Practice yourself
+## Failure modes
 
-Define login, renewal, logout, and stolen-session response behavior.
+A Secure flag can be lost when a reverse proxy is misconfigured, and a long-lived session may remain usable after password changes if revocation is absent. Reusing an identifier across anonymous and authenticated states enables fixation risks. HttpOnly limits script reads but does not prevent same-origin malicious actions.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Review the policy object in the example and compare it with your framework defaults.
+2. Use a local application to verify rotation, expiration, logout revocation, and password-change behavior.
+3. Inspect cookie scope and flags in browser developer tools without copying session values into notes or logs.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Session_Management_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

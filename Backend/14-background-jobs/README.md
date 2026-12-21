@@ -1,35 +1,34 @@
 # Background Jobs
 
-[Back to Backend](../README.md) · [Your practice space](practice/README.md)
+[Back to Backend](../README.md)
 
-## In simple words
+## What it is
 
-Background workers perform work outside the request's immediate lifecycle.
+A background job is work performed outside the immediate request-response path. Moving slow or deferrable work out of a request lets an API respond sooner and isolates retries from the browser connection. Jobs commonly handle notifications, report generation, media processing, and cleanup, often through a queue and worker.
 
-## What to understand
+## How it works
 
-Define job identity, durable status, retries, idempotency, deadlines, and cancellation.
+The API records or enqueues a job with enough stable input, then a worker claims it, executes it, and records the result. A job needs an identifier, status, attempt count, and policies for timeout, retry, and permanent failure. Workers should tolerate duplicate execution, and database changes associated with enqueueing need to avoid a gap where data commits but work is lost.
 
-## Think through this example
+## Why and when to use it
 
-A document moves through queued, running, completed, or failed states visible to the UI.
+Background work protects request latency and lets teams scale expensive processing separately. It also makes completion eventual, requires status visibility and monitoring, and can leave users unsure whether an action succeeded. Some tasks are small enough to run synchronously; others should not be deferred if the user needs immediate confirmation.
 
-## Common mistake
+## Common failure modes
 
-Starting an untracked in-process task and assuming it survives a restart.
+A worker can crash after performing an external effect but before recording completion, so retry repeats the effect. Jobs can time out, pile up, execute with stale assumptions, or remain stuck. Infinite retries waste capacity, but early acknowledgment loses work. Use idempotency, bounded retries, timeouts, dead-letter review, and reconciliation.
 
-## Practice yourself
+## Study Session API scenario
 
-Design an ingestion lifecycle with retry and cancellation rules.
+Generating a learner?s monthly summary may exceed a normal request duration. The API accepts it and returns a job identifier; a worker prepares it and the learner later checks completion. The worker must tolerate retries without duplicating summaries or notifications. The neighboring script models states and a bounded retry in memory without starting a worker service.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice steps
 
-## Recall check
+1. Choose a report or notification task and explain why it belongs in or out of the request path.
+2. Define job input, status, timeout, retry limit, and user-visible completion behavior.
+3. Identify side effects that must remain safe if a job runs twice.
+4. Run the worker simulation and follow a job from enqueue through retry and completion.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Offline teaching example
 
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/backend). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Read this guide, then run the neighboring [background_jobs.py](background_jobs.py) script with Python. It uses only the standard library and fake data, remains local to the process, and explains the concept rather than providing a production implementation.

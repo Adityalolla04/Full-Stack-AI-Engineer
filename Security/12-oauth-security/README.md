@@ -1,35 +1,33 @@
 # OAuth Security
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: oauth_security.py](oauth_security.py)
 
-## In simple words
+## Explanation
 
-Secure OAuth requires carefully validating the authorization flow and delegated permissions.
+OAuth 2.0 delegates authorization to an authorization server and issues access tokens for selected resources. It is not, by itself, an authentication protocol; OpenID Connect adds identity claims and its own validation rules. Correct redirect handling and transaction binding are essential throughout the flow.
 
-## What to understand
+## Threat model
 
-Use current guidance for authorization code with PKCE, redirect validation, state/CSRF protection, and token handling; use OIDC when authenticating users.
+An attacker may try to substitute an authorization response, exploit an overly broad redirect, steal a code or token, or trick a client into accepting an identity or permission it did not request. Assets include user authorization, client registrations, and access to protected APIs.
 
-## Think through this example
+## Defensive approach
 
-A stolen authorization code should not be useful without the verifier bound to its request.
+Use Authorization Code with PKCE for browser and native public clients, bind requests and callbacks with a one-time state value, and validate exact registered redirect URIs. Request narrow scopes, protect refresh tokens, and validate OIDC issuer, audience, nonce, and signature when using identity. The example checks state and a PKCE challenge locally without contacting an authorization server.
 
-## Common mistake
+## Trade-offs
 
-Using broad scopes or confusing identity and access-token purposes.
+PKCE and state add transaction bookkeeping but reduce code interception and response substitution risk. Strict redirect registrations constrain deployment flexibility. Refresh-token rotation and revocation add server-side state and operational requirements.
 
-## Practice yourself
+## Failure modes
 
-Trace a login/consent flow and identify substitution and redirect threats.
+Open redirects, missing state checks, weak redirect matching, tokens in browser storage, or broad scopes undermine the flow. A successful OAuth authorization does not automatically prove the user's identity; mixing authorization and authentication assumptions creates account-linking risks.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the local state and PKCE consistency example; it creates no authorization or network request.
+2. For an application you own, use a provider-supported client library and test callback errors, exact redirect matching, state replay, and scope boundaries.
+3. Keep client secrets out of public clients and never use production accounts or tokens in local exercises.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/OAuth2_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

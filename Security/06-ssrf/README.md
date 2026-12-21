@@ -1,35 +1,33 @@
 # SSRF
 
-[Back to Security](../README.md) · [Your practice space](practice/README.md)
+[Back to Security](../README.md) | [Adjacent local example: ssrf.py](ssrf.py)
 
-## In simple words
+## Explanation
 
-SSRF tricks a server into making unintended outbound requests.
+SSRF occurs when a server makes a request using a destination that an untrusted caller can influence. Because the request originates from the server environment, an unsafe fetcher may reach internal services, metadata endpoints, or other destinations unavailable to the caller directly. URL validation is one layer, not a complete network boundary.
 
-## What to understand
+## Threat model
 
-Constrain destinations and schemes, enforce network egress policy, and handle redirects and DNS resolution carefully.
+The attacker controls a URL or part of a destination used by an image importer, webhook checker, document converter, or similar feature. The protected assets include private services, cloud identity material, and internal network availability.
 
-## Think through this example
+## Defensive approach
 
-A document-import URL must not let the server fetch internal-only resources.
+Prefer a strict allowlist of required scheme, host, and port; parse URLs with a real URL parser and reject credentials or unexpected forms. Resolve and validate addresses at connection time, re-check each redirect, and enforce outbound network policy so private and metadata ranges are unreachable. The example only validates a synthetic URL and never opens a socket.
 
-## Common mistake
+## Trade-offs
 
-Relying on a simple substring denylist for localhost or private addresses.
+Allowlisting is robust when destinations are known but can make integrations less flexible. DNS, IPv6, proxies, and redirects complicate safe validation; network egress controls add operational work but provide an important second barrier.
 
-## Practice yourself
+## Failure modes
 
-Design a URL-fetch feature's destination checks and network restrictions in a local lab.
+Substring checks can confuse hostnames, and a validated URL can resolve differently later. An allowed server may redirect to a disallowed destination, while alternate address forms and proxy settings can bypass assumptions. Checking a URL string alone does not establish where a connection will go.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Safe practice steps
 
-## Recall check
+1. Run the local allowlist checks and confirm that no request is performed.
+2. For a feature you own, inventory the intended outbound destinations and document redirects, DNS, proxy, and address-range policy.
+3. Test only with a local mock or explicitly authorized test service; enforce egress limits outside the application as well.
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+## Local example
 
-## Reference
-
-[Official OWASP reference; supplementary original security notes](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The adjacent Python file is a small standard-library demonstration using synthetic local data. Run it from this topic folder with Python and the bytecode-cache suppression flag. It makes no network requests and is not a complete production control. Read its assumptions before adapting the idea to an application you own.

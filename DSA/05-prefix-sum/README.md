@@ -1,35 +1,31 @@
 # Prefix Sum
 
-[Back to DSA](../README.md) · [Your practice space](practice/README.md)
+[Back to the DSA track](../README.md) · [Run the prefix sum example](prefix_sum.py)
 
-## In simple words
+## Concept
 
-Store cumulative totals to answer repeated range questions quickly.
+A prefix sum stores cumulative totals from the start of a sequence. With a leading zero, each prefix entry represents the total before its corresponding position. A sum over a range can then be found by subtracting the total before the range from the total through its end.
 
-## What to understand
+This technique trades a one-time preparation pass for fast repeated queries. The same idea applies to counts, frequencies, and other values that can be accumulated and subtracted. It is especially useful when the underlying sequence stays fixed while many questions ask about different ranges.
 
-An initial zero simplifies boundaries. Preparation is O(n); a range total is the difference of two prefix entries.
+## When to use it
 
-## Think through this example
+Use prefix sums when many sum queries cover contiguous ranges, or when subarray totals must be calculated repeatedly. A moving window is often simpler for one sequential query over windows; a prefix table is more convenient for many arbitrary range requests. If values change frequently, a static prefix array becomes stale, and a data structure designed for updates may be more appropriate.
 
-For 3, 2, 7 the prefixes are 0, 3, 5, 12; the last two values total 12 minus 3.
+## Complexity
 
-## Common mistake
+Building a prefix array takes O(n) time and O(n) additional space. Each range-sum query then takes O(1). Without preprocessing, q range queries may require O(qn) work in the worst case; with prefixes, the total is O(n + q). The answer's range convention does not change the asymptotic cost.
 
-Mixing inclusive endpoints with exclusive prefix positions.
+## Decisions and pitfalls
 
-## Practice yourself
+Choose one endpoint convention and use it consistently. An inclusive range needs the prefix immediately after its right endpoint; an exclusive range uses different positions. A leading zero makes ranges beginning at index zero behave uniformly. Confirm indices are in bounds, and remember that a static prefix array does not support arbitrary value updates without rebuilding or using a more advanced structure.
 
-Answer inclusive range-sum queries and then count subarrays with a target sum.
+## Practice steps
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+1. Answer multiple inclusive range-sum queries against one immutable list.
+2. Count subarrays whose total equals a target by combining prefix totals with a frequency table.
+3. Test a range that starts at the first element, a one-element range, and a range that ends at the last element.
 
-## Recall check
+## Further reading
 
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[AlgoMaster reading reference; concise original study notes](https://algomaster.io/learn/dsa/prefix-sum-introduction). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+[AlgoMaster prefix sum introduction](https://algomaster.io/learn/dsa/prefix-sum-introduction) covers common range-query variations.

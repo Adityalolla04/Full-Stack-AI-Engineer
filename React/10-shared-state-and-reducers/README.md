@@ -1,35 +1,21 @@
 # Shared State and Reducers
 
-[Back to React](../README.md) · [Your practice space](practice/README.md)
+[Back to React](../README.md) · [Example](shared_state_and_reducers.tsx)
 
-## In simple words
+## Giving information a clear owner
 
-Shared state needs one clear owner and explicit update rules.
+State is easiest to maintain when one component owns the value and the UI that changes it. When siblings need to coordinate, lift that state to their nearest common parent and pass the value and relevant actions down. This makes the relationship explicit, though it can add responsibility to a parent or require passing props through intermediate components.
 
-## What to understand
+Context can make a value available across a deeper component tree without threading it through every layer. It is useful for broadly needed values such as a theme or current account, but it does not automatically make state management simpler or prevent consumers from re-rendering when a provided value changes. A reducer centralizes transitions: an action describes what happened, and the reducer determines the next state. This can make a feature with many related transitions easier to reason about, while adding ceremony to a small interaction.
 
-Lift state when siblings coordinate; consider context/reducers for wider needs and distinguish server cache from local UI state.
+It also helps to distinguish client UI state from server data. A form draft, open dialog, or selected tab is usually local UI state. Fetched documents have freshness, caching, and synchronization concerns that may be better handled as server state rather than copied into several unrelated component states. Derived values such as counts and filtered results should generally come from their source data instead of being stored in parallel.
 
-## Think through this example
+## A shared filter
 
-A shared filter controls both a list and summary while server data has its own freshness policy.
+In a planner, a selected date filter controls both the session list and its summary. Keeping one filter value ensures those views agree. If a separate component also needs the same value, lifting it or providing it through context may help; if only one control uses it, a local state variable is simpler. A reducer can be useful if changing the date also resets a page selection and updates other related UI decisions.
 
-## Common mistake
+## Practice
 
-Duplicating derived data in several states that can disagree.
+For a planner feature, identify the owner of the filter, account information, form draft, and fetched documents. Describe which values are derived and which need independent state. For a feature with several transitions, list the events and the state each one changes; then weigh the clarity of a reducer against the extra structure it introduces. Trace how the adjacent example shares one filter between the list and summary, then adapt its transitions to your scenario.
 
-## Practice yourself
-
-Choose ownership for filters, login status, form drafts, and fetched documents.
-
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/react). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Further reading: [React roadmap reference](https://algomaster.io/roadmaps/react). The explanations and exercises here are original study notes.

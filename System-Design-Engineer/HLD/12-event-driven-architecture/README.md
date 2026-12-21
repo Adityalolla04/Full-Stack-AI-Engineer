@@ -1,34 +1,30 @@
 # Event Driven Architecture
 
-[Back to HLD](../README.md) · [Your practice space](practice/README.md)
+[Back to HLD](../README.md) · [Runnable example](event_driven_architecture.py)
 
-## In simple words
+## Concept
 
-Services react to events representing completed facts.
+Event-driven architecture communicates changes through events that describe facts that have already happened, such as `DocumentUploaded` or `PaymentCaptured`. Producers publish those facts without needing to know every consumer. Consumers update their own state or trigger further work, which makes the workflow asynchronous and can reduce direct service coupling.
 
-## What to understand
+## When it helps
 
-Specify event schemas, ownership, delivery semantics, observability, and eventual consistency. Events differ from direct commands.
+Use events when multiple parts of a system need to react independently, when work can complete later, or when a producer should not synchronously depend on downstream availability. A command asks a particular owner to do something; an event reports an outcome. Keeping that distinction clear prevents a fact stream from becoming an undocumented remote-control API.
 
-## Think through this example
+## Design decisions and trade-offs
 
-An ingestion-completed event updates search availability and a notification view.
+Define event ownership, stable identifiers, schema evolution rules, delivery expectations, and how consumers observe and recover from lag. An outbox can ensure a database change and its event are eventually published together. Choreography lets consumers react independently but can obscure the full workflow; orchestration makes steps visible but introduces a coordinator. Events usually imply eventual consistency between services.
 
-## Common mistake
+## Failure modes
 
-Hiding business dependencies in undocumented event chains.
+Undocumented chains make it difficult to know which consumer controls a business outcome. Duplicate delivery, schema drift, dead-lettered messages, and ordering changes can produce stale or inconsistent views. If the event is written separately from the source transaction, either the state change or notification may be lost. Missing correlation IDs and lag metrics make a broken flow hard to diagnose.
 
-## Practice yourself
+## Example: search readiness
 
-Draw an upload-to-index event flow with retries and dead-letter handling.
+The document service commits an upload and records an outbox event in the same transaction. A publisher sends it to the event stream; the indexer parses and indexes the document, then emits `IndexingCompleted`. Search becomes available after that event, and a notification consumer updates the user's activity view without blocking the upload response.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+## Practice prompts
 
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
+Draw the upload-to-search flow, distinguishing commands from facts at each boundary. How will consumers retry or quarantine invalid events, evolve schemas, and expose an indexing delay to the user?
 
 ## Reference
 

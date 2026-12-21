@@ -1,35 +1,25 @@
-# State Events and Rendering
+# State, Events, and Rendering
 
-[Back to React](../README.md) · [Your practice space](practice/README.md)
+[Back to React](../README.md) · [Example](state_events_and_rendering.tsx)
 
-## In simple words
+## From an interaction to a new screen
 
-State changes cause React to render a new description of the UI.
+State is information React retains between renders for a component. When a user interaction calls a state setter, React schedules another render using the updated value. The render describes what the UI should look like now; React then updates the browser DOM as needed. This model connects user actions to visible outcomes without requiring manual DOM updates for ordinary interface changes.
 
-## What to understand
+Each render has its own state snapshot. Calling a setter does not change the local value in the currently running event handler, and React may batch updates together. When a new value depends on the previous one, an updater function expresses that relationship so multiple queued changes build on the latest state. For objects and arrays, create updated values rather than mutating the existing state. Values that can be calculated from current props or state usually do not need a second state variable.
 
-Understand state snapshots, event handlers, immutable updates, and updater functions when depending on prior state.
+## Keeping updates understandable
 
-## Think through this example
+State should live in the component that owns the interaction, or be lifted to a common parent when multiple parts need to coordinate. Keeping it local reduces unnecessary coupling; lifting it makes the shared relationship explicit but can enlarge a parent component's responsibilities. Avoid storing derived totals, filtered lists, or formatted labels independently when they can be computed from the source values.
 
-A counter's next value should be derived from the relevant previous value, especially for queued updates.
+A common mistake is expecting a setter to synchronously change the current render's value. Mutating a state object is another: React may not see a new reference to render, and other code may observe an unexpected in-place change. Effects are also not a substitute for straightforward derived calculations.
 
-## Common mistake
+## A session timer
 
-Expecting a state setter to immediately change the current render's local value.
+In a study timer, starting, pausing, and resetting are user events that change the timer's state. The display is then derived from that state. If starting a session increments a count, deriving the next count from the prior state ensures that closely spaced updates do not overwrite one another.
 
-## Practice yourself
+## Practice
 
-Trace two queued state updates and explain the resulting UI.
+Describe the state a timer needs and the events that change it. Trace two quick increments and explain why each must use the latest prior value. Decide which display values can be derived instead of stored, then consider what should happen if the user resets while a session is active. Use the adjacent example to trace the queued updates, then adapt the interaction to a timer or another stateful feature.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/react). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+Further reading: [React roadmap reference](https://algomaster.io/roadmaps/react). The explanations and exercises here are original study notes.

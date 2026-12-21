@@ -196,7 +196,7 @@ Python is a dynamically-typed language where everything is an object with a type
 
 ## Reference Implementation
 
-Run `syntax-types-operators.py` to see comprehensive examples of all concepts covered above.
+Run [syntax-types-operators.py](syntax-types-operators.py) to see comprehensive examples of all concepts covered above.
 
 ## Recall Checklist
 

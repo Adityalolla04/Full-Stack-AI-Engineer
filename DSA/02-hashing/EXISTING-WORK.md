@@ -1,6 +1,6 @@
 # Existing practice: 02-hashing
 
-[Concept note](README.md) · [Your practice](practice/README.md)
+[Concept guide](README.md) · [Runnable example](hashing.py)
 
 These are your previously imported files, not newly generated solutions. Cell numbers below are **1-based notebook positions**, including Markdown cells; they are not execution counts.
 

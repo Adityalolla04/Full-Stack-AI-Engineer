@@ -1,35 +1,28 @@
 # ELK Logging
 
-[Back to DevOps](../README.md) · [Your practice space](practice/README.md)
+[Back to DevOps](../README.md) · [Offline Logstash pipeline](elk_logging.conf)
 
-## In simple words
+## In plain language
 
-Elasticsearch, Logstash, and Kibana form a log-processing and search stack.
+ELK refers to Elasticsearch, Logstash, and Kibana: a familiar set of tools for ingesting event records, transforming them, storing and searching them, and exploring results. Modern deployments may also use related products and agents, but the central idea remains a pipeline from event creation to useful investigation.
 
-## What to understand
+## How it works and where it helps
 
-Understand structured logs, collection, indexing, retention, access control, and search cost.
+Applications emit structured or plain-text events. A collector transports or buffers them; Logstash can parse, enrich, and route records; Elasticsearch indexes fields for search; Kibana presents queries and visualizations. Consistent timestamps, service names, severity, and correlation identifiers make cross-service troubleshooting more effective.
 
-## Think through this example
+Centralized logs help investigate incidents and understand behavior that aggregate metrics cannot explain. Logging has storage and privacy costs, so collect information deliberately and keep logs only as long as needed for operational or regulatory purposes.
 
-A request ID links API and worker logs during an incident.
+## Trade-offs and failure modes
 
-## Common mistake
+Unstructured messages are difficult to query consistently. A bad parser can silently drop or misclassify fields, and a high event volume can overwhelm ingestion or storage. Sensitive request data may leak into logs, while excessive retention increases cost and exposure. Logs can also be delayed or lost during buffering failures; their absence does not prove that an event did not occur.
 
-Indexing every field or keeping sensitive raw content indefinitely.
+## Practice
 
-## Practice yourself
+1. Trace an input line through the sample pipeline to its output.
+2. Propose fields for a structured error event while excluding passwords, tokens, and unnecessary personal data.
+3. Explain how parsing failure should be surfaced rather than silently ignored.
+4. Choose a retention period based on investigation needs and privacy obligations.
 
-Define a minimal log schema, retention policy, and investigation query in words.
+## Offline example
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
-
-## Recall check
-
-- Explain the concept without reading the note.
-- Explain why it fits the example and when you would choose something else.
-- Describe one boundary or failure case before implementing.
-
-## Reference
-
-[Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/devops). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
+The [Logstash pipeline](elk_logging.conf) reads from standard input, adds a tag to messages containing an error marker, and writes to standard output. It does not contact Elasticsearch, Kibana, or any network service.

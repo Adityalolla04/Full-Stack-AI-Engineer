@@ -1,6 +1,6 @@
 # Typing Testing and Debugging
 
-[Back to Python](../README.md) · [Your practice space](practice/README.md)
+[Back to Python](../README.md)
 
 ## In simple words
 
@@ -22,7 +22,7 @@ Treating annotations as automatic input validation or testing only the happy pat
 
 Write a test-case table for your earlier data-cleaning notebook without writing answers.
 
-Write your own implementation in `practice/` when ready. No solution or starter code is supplied.
+The adjacent [typing-testing-debugging.py](typing-testing-debugging.py) script provides examples to compare with your test plan.
 
 ## Recall check
 
@@ -33,7 +33,3 @@ Write your own implementation in `practice/` when ready. No solution or starter 
 ## Reference
 
 [Roadmap reference; explanations and exercises are original study notes](https://algomaster.io/roadmaps/python). Consult the linked material for the full lesson; these are concise original notes, not copied course content. References checked on 2026-11-07.
-
-## Your existing material
-
-See the [existing-work guide](EXISTING-WORK.md) for imported files, exact notebook sections, coverage, and limitations.
