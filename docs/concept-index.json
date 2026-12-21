@@ -308,6 +308,76 @@
     "source": "https://algomaster.io/roadmaps/sql"
   },
   {
+    "track": "Databases",
+    "number": 1,
+    "concept": "Choosing a Database",
+    "path": "Databases/01-choosing-a-database/README.md",
+    "source": "https://www.postgresql.org/docs/current/"
+  },
+  {
+    "track": "Databases",
+    "number": 2,
+    "concept": "PostgreSQL",
+    "path": "Databases/02-postgresql/README.md",
+    "source": "https://www.postgresql.org/docs/current/"
+  },
+  {
+    "track": "Databases",
+    "number": 3,
+    "concept": "MongoDB",
+    "path": "Databases/README.md#03-mongodb",
+    "source": "https://www.mongodb.com/docs/manual/"
+  },
+  {
+    "track": "Databases",
+    "number": 4,
+    "concept": "Redis",
+    "path": "Databases/README.md#04-redis",
+    "source": "https://redis.io/docs/latest/"
+  },
+  {
+    "track": "Databases",
+    "number": 5,
+    "concept": "Elasticsearch Search",
+    "path": "Databases/README.md#05-elasticsearch-search",
+    "source": "https://www.elastic.co/docs/solutions/search"
+  },
+  {
+    "track": "Databases",
+    "number": 6,
+    "concept": "Elasticsearch Vector Search",
+    "path": "Databases/README.md#06-elasticsearch-vector-search",
+    "source": "https://www.elastic.co/docs/solutions/search/vector"
+  },
+  {
+    "track": "Databases",
+    "number": 7,
+    "concept": "Cassandra",
+    "path": "Databases/README.md#07-cassandra",
+    "source": "https://cassandra.apache.org/doc/latest/"
+  },
+  {
+    "track": "Databases",
+    "number": 8,
+    "concept": "Keeping Stores in Sync",
+    "path": "Databases/README.md#08-keeping-stores-in-sync",
+    "source": "https://www.postgresql.org/docs/current/logicaldecoding.html"
+  },
+  {
+    "track": "Databases",
+    "number": 9,
+    "concept": "Failures and Fallbacks",
+    "path": "Databases/README.md#09-failures-and-fallbacks",
+    "source": "https://redis.io/docs/latest/operate/oss_and_stack/management/optimization/latency/"
+  },
+  {
+    "track": "Databases",
+    "number": 10,
+    "concept": "End-to-End Biryani Search",
+    "path": "Databases/README.md#10-end-to-end-biryani-search",
+    "source": "https://www.postgresql.org/docs/current/"
+  },
+  {
     "track": "React",
     "number": 1,
     "concept": "HTML CSS and Accessibility",

@@ -12,6 +12,7 @@ One place for study notes, runnable Python examples, and practice prompts for th
 | [DSA](DSA/README.md) | 20 patterns plus complexity foundations, each with a Python example |
 | [System-Design-Engineer](System-Design-Engineer/README.md) | 20 HLD and 20 LLD topics with design notes and Python examples |
 | [SQL](SQL/README.md) | 12 topics with PostgreSQL scripts |
+| [Databases](Databases/README.md) | 10 database concepts with Python examples and synthetic food-delivery data |
 | [Backend](Backend/README.md) | 20 backend topics with Python examples |
 | [DevOps](DevOps/README.md) | 20 topics with shell and infrastructure configuration examples |
 | [Security](Security/README.md) | 20 security topics with defensive examples |
@@ -41,4 +42,4 @@ Start with the [Python lessons](Python/README.md), [LLM curriculum](LLM/README.m
 
 I  followed the  screenshots and public [AlgoMaster roadmaps](https://algomaster.io/roadmaps). DSA/HLD/LLD notes link to relevant readings. Explanations and exercises are concise original study notes, not copied lessons or paid-course exports. Official references supplement other topics; see [sources](docs/SOURCES.md).
 
-There are **205 concept notes**. Each track keeps examples in the language used by that subject. No application was committed, pushed, or deployed by this reorganization.
+There are **215 concept notes**. Each track keeps examples in the language used by that subject. No application was committed, pushed, or deployed by this reorganization.

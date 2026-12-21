@@ -9,6 +9,7 @@ Update this manually after each demonstration. Do not mark work complete merely 
 | Python | Reported complete; checkpoint pending | Run the lesson examples and complete session 1 |
 | ML/DL/CV | Reported complete; checkpoint pending | Run a concept demo; explain data splits, leakage, metrics, and one inference pipeline |
 | LLM mastery | Reported complete; checkpoint pending | Imported NLP examples and module placeholders; demonstrate retrieval + structured output + eval |
+| Databases | Not assessed | Work through the food-delivery database lessons and demonstrate transactional, search, cache, and tracking access patterns |
 | Backend / SQL | Not assessed | Implement persisted, validated CRUD with tests |
 | Frontend | Not assessed | Build a form that handles API loading/error/success |
 | DSA | Not assessed | Solve arrays/hash-map baseline and explain complexity |

@@ -2,7 +2,7 @@
 
 ## Find each track
 
-[Python](../Python/README.md) · [ML/DL/CV](../ML-DL-CV/README.md) · [LLM](../LLM/README.md) · [DSA](../DSA/README.md) · [SQL](../SQL/README.md) · [Backend](../Backend/README.md) · [React](../React/README.md) · [LLD](../System-Design-Engineer/LLD/README.md) · [HLD](../System-Design-Engineer/HLD/README.md) · [DevOps](../DevOps/README.md) · [Security](../Security/README.md) · [Capstone](../Capstone-Project/README.md).
+[Python](../Python/README.md) · [ML/DL/CV](../ML-DL-CV/README.md) · [LLM](../LLM/README.md) · [DSA](../DSA/README.md) · [SQL](../SQL/README.md) · [Databases](../Databases/README.md) · [Backend](../Backend/README.md) · [React](../React/README.md) · [LLD](../System-Design-Engineer/LLD/README.md) · [HLD](../System-Design-Engineer/HLD/README.md) · [DevOps](../DevOps/README.md) · [Security](../Security/README.md) · [Capstone](../Capstone-Project/README.md).
 
 The numbered folders preserve the requested topic order. Follow the phases below for prerequisites. Most tracks provide notes and practice prompts; Python and ML-DL-CV also include runnable implementation examples.
 
@@ -31,7 +31,7 @@ The estimate assumes 12–15 focused hours/week, roughly 336–420 hours total. 
 | 4: Python design | 11–12 | OOP → composition → SOLID pragmatically → diagrams → strategy/factory/adapter → remaining pattern comparisons → thread safety | Refactor model/retriever providers behind interfaces; add a provider without changing callers; test concurrency-sensitive state |
 | 5: Applied AI | 13–16 | LLM checkpoint → structured output → embeddings → chunking/retrieval → reranking → evals → tool calling → bounded agent loop → MCP | Knowledge Assistant with source citations, abstention, persistent ingestion, evaluation dataset, cost/latency report, and tool authorization |
 | 6: Delivery and operations | 17–20 | Linux/networking refresh → Docker → Compose → CI → secrets → reverse proxy/TLS → cloud deployment → logs/metrics → rollback | Reproducible deployment, passing CI, backup/restore drill, health checks, dashboard, load test, and rollback demonstration |
-| 7: System design | 21–24 | Workload estimates → bottlenecks → cache/load balance/storage → replication/consistency → queues/events → sharding → failure patterns | Design and benchmark the Knowledge Assistant; produce two architecture decisions and a failure-recovery report |
+| 7: System design | 21–24 | Workload estimates → database selection and access patterns → PostgreSQL transactions and query plans → cache/load balance/storage → replication/consistency → queues/events → sharding → failure patterns | Design and benchmark the Knowledge Assistant; produce two architecture decisions and a failure-recovery report |
 | 8: Advanced topics and portfolio | 25–28 | Kubernetes/Helm overview and lab → Terraform/Ansible comparison → advanced events/sagas → multi-agent comparison → LoRA experiment if useful → security review | Polished capstone, demo, runbook, threat model, reproducible evals, and three mock interviews; advanced lab notes even when not used in capstone |
 
 Throughout phases 1–8: spend 2–3 hours/week on DSA, following [the practice sequence](study-guides/PROBLEM-BANK.md). Apply security and test failure cases in every phase. Do not postpone authentication/authorization or input validation until the security review.
