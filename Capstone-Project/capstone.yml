@@ -1,0 +1,93 @@
+# CI/CD for Capstone-Project (FrontDesk).
+# Every push and pull request: tests, evals and a Docker build.
+# Push to main: deploy to Cloud Run, but only after the GCP variables are set
+# (see Capstone-Project/docs/07-ci-cd.md). Until then the deploy job is skipped.
+
+name: Capstone CI/CD
+
+on:
+  push:
+    branches: [main]
+    paths: ["Capstone-Project/**", ".github/workflows/capstone.yml"]
+  pull_request:
+    paths: ["Capstone-Project/**", ".github/workflows/capstone.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: capstone-${{ github.ref }}
+  # Cancel superseded pull request runs, but never stop a deploy halfway.
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
+
+defaults:
+  run:
+    working-directory: Capstone-Project
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: Capstone-Project/requirements*.txt
+
+      - name: Install dependencies
+        run: python -m pip install -r requirements-dev.txt
+
+      - name: Unit and API tests
+        run: python -m pytest
+
+      - name: Customer pack evals (fail below the gates)
+        run: python -m evals.run_evals
+
+      - name: Docker image builds
+        run: docker build --tag frontdesk:ci .
+
+  deploy:
+    needs: test
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && vars.GCP_PROJECT_ID != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    # Add a required reviewer to this environment to approve each deploy by hand.
+    environment: production
+    permissions:
+      contents: read
+      id-token: write  # lets GitHub prove its identity to Google; no key is stored
+    env:
+      REGION: ${{ vars.GCP_REGION || 'us-central1' }}
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: google-github-actions/auth@v2
+        with:
+          workload_identity_provider: ${{ vars.GCP_WIF_PROVIDER }}
+          service_account: ${{ vars.GCP_SERVICE_ACCOUNT }}
+
+      - uses: google-github-actions/setup-gcloud@v2
+
+      - name: Deploy to Cloud Run
+        run: >-
+          gcloud run deploy frontdesk
+          --project "${{ vars.GCP_PROJECT_ID }}"
+          --region "$REGION"
+          --source .
+          --port 8000
+          --allow-unauthenticated
+          --max-instances 1
+          --memory 512Mi
+          --set-env-vars DRAFTER=offline
+          --quiet
+
+      - name: Smoke test
+        run: |
+          url=$(gcloud run services describe frontdesk --project "${{ vars.GCP_PROJECT_ID }}" \
+                --region "$REGION" --format='value(status.url)')
+          echo "Deployed to $url"
+          curl --fail --silent --show-error --retry 5 --retry-delay 5 "$url/health"

@@ -1,5 +1,7 @@
 # Capstone: FrontDesk
 
+[![Capstone CI/CD](https://github.com/Adityalolla04/Full-Stack-AI-Engineer/actions/workflows/capstone.yml/badge.svg)](https://github.com/Adityalolla04/Full-Stack-AI-Engineer/actions/workflows/capstone.yml)
+
 **A forward deployed engineering project.** One small product, set up for three very different customers without changing its code.
 
 ![FrontDesk review screen](docs/screenshot.png)
@@ -119,6 +121,7 @@ This mode is tested with a stand-in for the API. Run the evals with it switched 
 4. [Runbook](docs/04-runbook.md): running it and fixing it
 5. [Handover](docs/05-handover.md): what the customer owns afterwards
 6. [Demo script](docs/06-demo-script.md): a five-minute walkthrough
+7. [CI/CD](docs/07-ci-cd.md): tests, evals and deploys with GitHub Actions
 
 ## Where the curriculum shows up
 
