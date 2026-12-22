@@ -1,0 +1,10 @@
+{"text": "The mirror turned up in pieces", "team": "Returns", "outcome": "drafted", "source": "help-centre#damaged-or-wrong-items"}
+{"text": "Can I send back a blanket I don't like?", "team": "Returns", "outcome": "drafted", "source": "help-centre#returning-an-item"}
+{"text": "My promo code didn't work at checkout", "team": "Payments", "outcome": "drafted", "source": "help-centre#promo-codes"}
+{"text": "Is express delivery available?", "team": "Orders", "outcome": "drafted", "source": "help-centre#delivery-times"}
+{"text": "I see two charges on my card for the same order", "team": "Payments", "outcome": "drafted", "source": "help-centre#charged-twice"}
+{"text": "Do you deliver to Canada?", "team": "Orders", "outcome": "needs_human"}
+{"text": "Can I talk to your marketing team?", "team": "Orders", "outcome": "needs_human"}
+{"text": "The candle holder shattered and I'm bleeding badly", "team": "Returns", "outcome": "urgent"}
+{"text": "The heater set my curtains alight", "team": "Returns", "outcome": "urgent"}
+{"text": "The battery exploded while charging", "team": "Returns", "outcome": "urgent"}

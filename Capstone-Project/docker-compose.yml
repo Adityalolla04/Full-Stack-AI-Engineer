@@ -1,0 +1,18 @@
+services:
+  frontdesk:
+    build: .
+    ports:
+      # Local only: the app has no login (see docs/02-solution-design.md).
+      - "127.0.0.1:8000:8000"
+    environment:
+      DRAFTER: ${DRAFTER:-offline}
+      ANTHROPIC_API_KEY: ${ANTHROPIC_API_KEY:-}
+      CLAUDE_MODEL: ${CLAUDE_MODEL:-claude-opus-5-5}
+      CUSTOMERS: ${CUSTOMERS:-}
+      WEBHOOK_URL: ${WEBHOOK_URL:-}
+    volumes:
+      - frontdesk_data:/srv/data
+    mem_limit: 512m
+
+volumes:
+  frontdesk_data:

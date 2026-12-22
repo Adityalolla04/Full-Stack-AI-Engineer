@@ -1,0 +1,81 @@
+# Fictional customer. Wording is sample text, not medical guidance.
+name: Sunrise Family Clinic
+industry: healthcare
+greeting: Hello,
+sign_off: |-
+  Kind regards,
+  Sunrise Family Clinic front desk
+
+teams:
+  - name: Scheduling
+    keywords: [appointment, reschedule, cancel, booking, slot, visit, late, new patient]
+  - name: Billing
+    keywords: [bill, invoice, payment, insurance, charge, copay, cost, payment plan, balance]
+  - name: Records
+    keywords: [records, form, release, copy, portal, password, test results]
+  - name: Nursing
+    keywords: [refill, prescription, medication, symptom, pain, dose, fever, rash]
+default_team: Scheduling
+urgent_team: Nursing
+
+# Matched as whole phrases. Deliberately over-cautious: "no chest pain" also escalates.
+urgent_phrases:
+  - chest pain
+  - cant breathe
+  - cannot breathe
+  - trouble breathing
+  - difficulty breathing
+  - short of breath
+  - unconscious
+  - passed out
+  - collapsed
+  - fainted
+  - not waking up
+  - wont wake up
+  - unresponsive
+  - seizure
+  - allergic reaction
+  - throat is swelling
+  - face is drooping
+  - severe bleeding
+  - wont stop bleeding
+  - overdose
+  - suicidal
+  - kill myself
+  - stroke
+  - emergency
+urgent_reply: |-
+  If this may be a medical emergency, call 911 or go to the nearest emergency room now. Do not wait for a reply to this message.
+
+  Our nursing team has read your message and will follow up.
+
+# Clinical questions are never drafted, even when a policy mentions medication.
+people_only_phrases:
+  - can i take
+  - should i take
+  - is it safe
+  - side effect
+  - side effects
+  - how much should i
+  - dose
+  - diagnosis
+  - my results mean
+
+synonyms:
+  rebook: reschedule
+  move: reschedule
+  meds: medication
+  close: opening
+  open: opening
+  balance: bill
+  months: plan
+  medicine: medication
+  invoice: bill
+  charged: bill
+
+min_match: 0.3
+samples:
+  - I need to move my appointment on Thursday, is there a fee?
+  - My dad has chest pain and feels dizzy
+  - Can I have more time to pay my bill? Call me on 314-555-0142
+  - Do you offer acupuncture?

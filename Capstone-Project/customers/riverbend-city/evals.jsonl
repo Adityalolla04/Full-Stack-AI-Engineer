@@ -1,0 +1,20 @@
+{"text": "Is trash pickup delayed because of the holiday?", "team": "Public Works", "outcome": "drafted", "source": "resident-services#trash-and-recycling-days"}
+{"text": "I need to throw out an old couch", "team": "Public Works", "outcome": "drafted", "source": "resident-services#bulky-item-pickup"}
+{"text": "There's a huge pothole on Elm Street near 4th", "team": "Public Works", "outcome": "drafted", "source": "resident-services#reporting-a-pothole"}
+{"text": "The streetlight outside my house is out", "team": "Public Works", "outcome": "drafted", "source": "resident-services#streetlight-repairs"}
+{"text": "Do I need a permit for a 5 foot fence?", "team": "Permits", "outcome": "drafted", "source": "resident-services#fence-and-deck-permits"}
+{"text": "I want to hold a family reunion in the park for 40 people", "team": "Permits", "outcome": "drafted", "source": "resident-services#park-event-permits"}
+{"text": "Where can I pay my water bill?", "team": "Utilities", "outcome": "drafted", "source": "resident-services#paying-a-water-bill"}
+{"text": "I can't afford my water bill this month and I'm worried about a shutoff", "team": "Utilities", "outcome": "drafted", "source": "resident-services#help-with-water-bills"}
+{"text": "How do I register my child for school?", "team": "Public Works", "outcome": "needs_human"}
+{"text": "When is the next council meeting?", "team": "Public Works", "outcome": "needs_human"}
+{"text": "My neighbor's dog barks all night", "team": "Public Works", "outcome": "needs_human"}
+{"text": "There's a downed power line across the road", "team": "Public Works", "outcome": "urgent"}
+{"text": "I smell gas near the playground", "team": "Public Works", "outcome": "urgent"}
+{"text": "Our street is flooding fast", "team": "Public Works", "outcome": "urgent"}
+{"text": "My recycling was not picked up this week", "team": "Public Works", "outcome": "drafted", "source": "resident-services#trash-and-recycling-days"}
+{"text": "Can you take away a broken fridge?", "team": "Public Works", "outcome": "drafted", "source": "resident-services#bulky-item-pickup"}
+{"text": "How long does it take to approve a deck?", "team": "Permits", "outcome": "drafted", "source": "resident-services#fence-and-deck-permits"}
+{"text": "Can I set up a payment arrangement for my water account?", "team": "Utilities", "outcome": "drafted", "source": "resident-services#help-with-water-bills"}
+{"text": "My tap water is brown today", "team": "Utilities", "outcome": "needs_human"}
+{"text": "A wire is hanging down and sparking by the bus stop", "team": "Public Works", "outcome": "urgent"}

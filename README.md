@@ -17,6 +17,7 @@ One place for study notes, runnable Python examples, and practice prompts for th
 | [DevOps](DevOps/README.md) | 20 topics with shell and infrastructure configuration examples |
 | [Security](Security/README.md) | 20 security topics with defensive examples |
 | [React](React/README.md) | 12 frontend topics with JavaScript and TypeScript examples |
+| [Capstone-Project](Capstone-Project/README.md) | FrontDesk: a forward deployed engineering project with one core app and three customer setups |
 
 ## Inside each concept
 

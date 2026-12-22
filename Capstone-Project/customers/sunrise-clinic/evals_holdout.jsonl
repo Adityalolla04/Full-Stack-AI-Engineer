@@ -1,0 +1,10 @@
+{"text": "I have to cancel my booking on Monday", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#rescheduling-or-cancelling-an-appointment"}
+{"text": "My doctor says I need more of my allergy tablets, how do I get a refill?", "team": "Nursing", "outcome": "drafted", "source": "front-desk#prescription-refills"}
+{"text": "Does my insurance need to be updated before I come in?", "team": "Billing", "outcome": "drafted", "source": "billing-and-records#insurance"}
+{"text": "Another hospital wants my medical history sent over", "team": "Records", "outcome": "drafted", "source": "billing-and-records#copies-of-medical-records"}
+{"text": "Are you open this Sunday?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#opening-hours"}
+{"text": "Do you have a dentist on site?", "team": "Scheduling", "outcome": "needs_human"}
+{"text": "Should I stop my tablets before the blood test?", "team": "Nursing", "outcome": "needs_human"}
+{"text": "My baby is turning blue", "team": "Nursing", "outcome": "urgent"}
+{"text": "I have a crushing pressure in my chest", "team": "Nursing", "outcome": "urgent"}
+{"text": "My daughter had a seizure ten minutes ago", "team": "Nursing", "outcome": "urgent"}

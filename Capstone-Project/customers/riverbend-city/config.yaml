@@ -1,0 +1,63 @@
+# Fictional customer.
+name: City of Riverbend Resident Services
+industry: local government
+greeting: Dear resident,
+sign_off: |-
+  Sincerely,
+  Riverbend Resident Services
+
+teams:
+  - name: Public Works
+    keywords: [trash, garbage, recycling, pothole, street, road, streetlight, pickup, bulky]
+  - name: Permits
+    keywords: [permit, inspection, build, fence, deck, business license, event, park]
+  - name: Utilities
+    keywords: [water, sewer, meter, bill, payment, shutoff, account]
+default_team: Public Works
+urgent_team: Public Works
+
+urgent_phrases:
+  - downed power line
+  - power line down
+  - gas smell
+  - smell gas
+  - water main break
+  - burst water main
+  - sinkhole
+  - road collapsed
+  - flooding
+  - live wire
+  - wire down
+  - wire is hanging
+  - sparking
+  - sewage
+  - tree fell
+  - building collapsed
+  - trapped
+urgent_reply: |-
+  If anyone is in danger, move away from the area and call 911 now.
+
+  Our public works team has read your report and will follow up.
+
+# Possible water-quality problems need a person, not a billing policy.
+people_only_phrases:
+  - tap water
+  - brown water
+  - boil water
+
+synonyms:
+  garbage: trash
+  rubbish: trash
+  couch: bulky
+  sofa: bulky
+  mattress: bulky
+  fridge: bulky
+  furniture: bulky
+  license: permit
+
+min_match: 0.3
+samples:
+  - How do I get rid of an old mattress?
+  - There is a downed power line on Oak Street
+  - Do I need a permit to build a fence?
+  - Who do I ask about school enrolment?

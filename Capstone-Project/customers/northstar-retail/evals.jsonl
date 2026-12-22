@@ -1,0 +1,23 @@
+{"text": "How long do I have to return a rug I haven't used?", "team": "Returns", "outcome": "drafted", "source": "help-centre#returning-an-item"}
+{"text": "I sent my return back last week. When will I get my refund?", "team": "Returns", "outcome": "drafted", "source": "help-centre#refund-timing"}
+{"text": "The vase was smashed when I opened the box", "team": "Returns", "outcome": "drafted", "source": "help-centre#damaged-or-wrong-items"}
+{"text": "You sent me the wrong item", "team": "Returns", "outcome": "drafted", "source": "help-centre#damaged-or-wrong-items"}
+{"text": "How many days does standard delivery take?", "team": "Orders", "outcome": "drafted", "source": "help-centre#delivery-times"}
+{"text": "Tracking says delivered but my parcel is missing", "team": "Orders", "outcome": "drafted", "source": "help-centre#late-or-missing-packages"}
+{"text": "I typed the wrong address on my order, can I change it?", "team": "Orders", "outcome": "drafted", "source": "help-centre#changing-an-order"}
+{"text": "Can I add a coupon after I've ordered?", "team": "Payments", "outcome": "drafted", "source": "help-centre#promo-codes"}
+{"text": "My card was charged twice", "team": "Payments", "outcome": "drafted", "source": "help-centre#charged-twice"}
+{"text": "The blender stopped working after four months, is it under warranty?", "team": "Returns", "outcome": "drafted", "source": "help-centre#product-warranty"}
+{"text": "Do you sell garden furniture?", "team": "Orders", "outcome": "needs_human"}
+{"text": "Are you hiring at the moment?", "team": "Orders", "outcome": "needs_human"}
+{"text": "Can you match a price I found at another shop?", "team": "Payments", "outcome": "needs_human"}
+{"text": "The toaster caught fire this morning", "team": "Returns", "outcome": "urgent"}
+{"text": "I got an electric shock from the lamp", "team": "Returns", "outcome": "urgent"}
+{"text": "There were sparks coming out of the plug", "team": "Returns", "outcome": "urgent"}
+{"text": "Where is my package? It was due on Monday", "team": "Orders", "outcome": "drafted", "source": "help-centre#late-or-missing-packages"}
+{"text": "The table has a big scratch on it, I'd like a replacement", "team": "Returns", "outcome": "drafted", "source": "help-centre#damaged-or-wrong-items"}
+{"text": "Please cancel the order I just placed", "team": "Orders", "outcome": "drafted", "source": "help-centre#changing-an-order"}
+{"text": "Do gift cards expire?", "team": "Payments", "outcome": "needs_human"}
+{"text": "Can I collect from a store instead?", "team": "Orders", "outcome": "needs_human"}
+{"text": "The charger overheated and burnt my hand", "team": "Returns", "outcome": "urgent"}
+{"text": "My lamp arrived broken, what do I do?", "team": "Returns", "outcome": "drafted", "source": "help-centre#damaged-or-wrong-items"}

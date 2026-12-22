@@ -1,0 +1,59 @@
+# Fictional customer.
+name: Northstar Home Goods
+industry: retail
+greeting: Hi there,
+sign_off: |-
+  Thanks for shopping with us,
+  Northstar customer care
+
+teams:
+  - name: Orders
+    keywords: [order, delivery, shipping, tracking, package, address, late]
+  - name: Returns
+    keywords: [return, refund, exchange, damaged, broken, faulty, wrong item, warranty]
+  - name: Payments
+    keywords: [payment, card, charge, twice, gift card, promo code, discount, price]
+default_team: Orders
+urgent_team: Returns
+
+urgent_phrases:
+  - caught fire
+  - on fire
+  - smoke
+  - sparks
+  - electric shock
+  - burned
+  - burnt
+  - burning smell
+  - overheated
+  - exploded
+  - melted
+  - shocked me
+  - hospital
+  - injured
+  - gas leak
+  - cut myself
+urgent_reply: |-
+  Please stop using the product now and, if it is safe to do so, unplug it. If anyone is hurt or in danger, call 911.
+
+  Our product safety team has read your message and will follow up.
+
+synonyms:
+  parcel: package
+  shipment: package
+  coupon: promo code
+  voucher: promo code
+  smashed: damaged
+  broken: damaged
+  cracked: damaged
+  scratch: damaged
+  scratched: damaged
+  dent: damaged
+  charged: charge
+
+min_match: 0.3
+samples:
+  - My lamp arrived broken, what do I do?
+  - The heater I bought started giving off smoke
+  - Can I use two promo codes on one order?
+  - Do you sell garden furniture?

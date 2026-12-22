@@ -1,0 +1,24 @@
+{"text": "Something came up at work, can I move Tuesday's appointment to next week?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#rescheduling-or-cancelling-an-appointment"}
+{"text": "Will you charge me if I cancel my visit tomorrow morning?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#rescheduling-or-cancelling-an-appointment"}
+{"text": "Are you open on Saturday?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#opening-hours"}
+{"text": "What do I need to bring as a new patient?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#new-patients"}
+{"text": "I'm running 20 minutes late, will I still be seen?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#arriving-late"}
+{"text": "This bill is more than I can pay at once. Is there a payment plan?", "team": "Billing", "outcome": "drafted", "source": "billing-and-records#payment-plans-and-more-time-to-pay-a-bill"}
+{"text": "Do you bill my insurance directly?", "team": "Billing", "outcome": "drafted", "source": "billing-and-records#insurance"}
+{"text": "How do I get a copy of my records for a new doctor?", "team": "Records", "outcome": "drafted", "source": "billing-and-records#copies-of-medical-records"}
+{"text": "I forgot my portal password", "team": "Records", "outcome": "drafted", "source": "billing-and-records#portal-password-reset"}
+{"text": "My blood pressure prescription needs a refill", "team": "Nursing", "outcome": "drafted", "source": "front-desk#prescription-refills"}
+{"text": "Can I take ibuprofen with my new medication?", "team": "Nursing", "outcome": "needs_human"}
+{"text": "Do you offer acupuncture?", "team": "Scheduling", "outcome": "needs_human"}
+{"text": "Is there parking near the building?", "team": "Scheduling", "outcome": "needs_human"}
+{"text": "My husband has chest pain and his arm is numb", "team": "Nursing", "outcome": "urgent"}
+{"text": "She can't breathe properly since this morning", "team": "Nursing", "outcome": "urgent"}
+{"text": "I think my son took an overdose of my pills", "team": "Nursing", "outcome": "urgent"}
+{"text": "He passed out twice today, what should we do", "team": "Nursing", "outcome": "urgent"}
+{"text": "Could I rebook my checkup for another day?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#rescheduling-or-cancelling-an-appointment"}
+{"text": "What time do you close on Fridays?", "team": "Scheduling", "outcome": "drafted", "source": "front-desk#opening-hours"}
+{"text": "Can I pay off my balance over a few months?", "team": "Billing", "outcome": "drafted", "source": "billing-and-records#payment-plans-and-more-time-to-pay-a-bill"}
+{"text": "I'm locked out of the patient portal", "team": "Records", "outcome": "drafted", "source": "billing-and-records#portal-password-reset"}
+{"text": "Is it normal for a rash to spread after this cream?", "team": "Nursing", "outcome": "needs_human"}
+{"text": "My mom collapsed and is not waking up", "team": "Nursing", "outcome": "urgent"}
+{"text": "Can I have more time to pay my bill?", "team": "Billing", "outcome": "drafted", "source": "billing-and-records#payment-plans-and-more-time-to-pay-a-bill"}

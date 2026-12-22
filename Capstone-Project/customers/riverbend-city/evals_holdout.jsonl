@@ -1,0 +1,10 @@
+{"text": "What day is recycling collected on Maple Avenue?", "team": "Public Works", "outcome": "drafted", "source": "resident-services#trash-and-recycling-days"}
+{"text": "I'd like to build a deck behind my house", "team": "Permits", "outcome": "drafted", "source": "resident-services#fence-and-deck-permits"}
+{"text": "Can I pay for my water online?", "team": "Utilities", "outcome": "drafted", "source": "resident-services#paying-a-water-bill"}
+{"text": "Please fix the hole in the road by the library", "team": "Public Works", "outcome": "drafted", "source": "resident-services#reporting-a-pothole"}
+{"text": "We want to have a birthday party at Lakeside Park", "team": "Permits", "outcome": "drafted", "source": "resident-services#park-event-permits"}
+{"text": "How do I get a passport?", "team": "Public Works", "outcome": "needs_human"}
+{"text": "I want to complain about a parking ticket", "team": "Public Works", "outcome": "needs_human"}
+{"text": "Water is gushing out of the street", "team": "Public Works", "outcome": "urgent"}
+{"text": "A tree fell on a car with someone inside", "team": "Public Works", "outcome": "urgent"}
+{"text": "There's a strong smell of gas in our building", "team": "Public Works", "outcome": "urgent"}
